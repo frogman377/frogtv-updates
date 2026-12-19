@@ -17,6 +17,14 @@
    "version": "0.1.5"
   },
   {
+   "file": "zips/plugin.video.twitch/plugin.video.twitch-4.0.0~beta1+frogtv.1.zip",
+   "id": "plugin.video.twitch",
+   "install": false,
+   "sha256": "26fbe6d27fa72d296c829277a63481fbd3439be4ec7581b20b9190fe8b12b611",
+   "size": 267365,
+   "version": "4.0.0~beta1+frogtv.1"
+  },
+  {
    "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.1.zip",
    "id": "plugin.video.youtube",
    "install": false,
@@ -115,6 +123,6 @@
  ],
  "channel": "beta",
  "format": 1,
- "published": "2026-12-19T14:35:57Z",
- "serial": 10
+ "published": "2026-12-19T14:48:41Z",
+ "serial": 11
 }
