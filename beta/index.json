@@ -49,6 +49,14 @@
    "version": "1.0.2"
   },
   {
+   "file": "zips/screensaver.frogtv/screensaver.frogtv-0.1.0.zip",
+   "id": "screensaver.frogtv",
+   "install": true,
+   "sha256": "49280803f60c68297b3143ca2ddf1420de3eced28d85ee9bf2648dc8eb8c465b",
+   "size": 72835,
+   "version": "0.1.0"
+  },
+  {
    "file": "zips/script.frogtv.feedback/script.frogtv.feedback-0.1.1.zip",
    "id": "script.frogtv.feedback",
    "install": true,
@@ -139,6 +147,6 @@
  ],
  "channel": "beta",
  "format": 1,
- "published": "2026-12-19T15:49:34Z",
- "serial": 16
+ "published": "2026-12-19T19:31:41Z",
+ "serial": 17
 }
