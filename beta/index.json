@@ -1,12 +1,20 @@
 {
  "addons": [
   {
-   "file": "zips/plugin.program.frogtv.apps/plugin.program.frogtv.apps-0.1.2.zip",
+   "file": "zips/plugin.program.frogtv.apps/plugin.program.frogtv.apps-0.1.7.zip",
    "id": "plugin.program.frogtv.apps",
    "install": false,
-   "sha256": "5352124dd9773db2fa597b86148e37e61d1aa00f91e2ba43f5ae97c25c59f3be",
-   "size": 252073,
-   "version": "0.1.2"
+   "sha256": "65359f705e66e8297743cba486e4f0ebae203ca431daa2e3bf3e3fc9ad178ae2",
+   "size": 299582,
+   "version": "0.1.7"
+  },
+  {
+   "file": "zips/plugin.program.frogtv.games/plugin.program.frogtv.games-0.1.0.zip",
+   "id": "plugin.program.frogtv.games",
+   "install": true,
+   "sha256": "ca3a2f80bb048a22563f7cd7c74845dbd10ec912c235038a2538d6d286b443ed",
+   "size": 214780,
+   "version": "0.1.0"
   },
   {
    "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.1.5.zip",
@@ -15,6 +23,14 @@
    "sha256": "651a963bb0d97d5385d1bdb90b0b4074e18614c74670771c3093cd4810bd3c1f",
    "size": 124324,
    "version": "0.1.5"
+  },
+  {
+   "file": "zips/plugin.video.frogtv.news/plugin.video.frogtv.news-0.1.0.zip",
+   "id": "plugin.video.frogtv.news",
+   "install": true,
+   "sha256": "10103925987f5af2cafd9ea30eded36a15fd1b5d4d83ac1e2d9fc5d7f2e09589",
+   "size": 300736,
+   "version": "0.1.0"
   },
   {
    "file": "zips/plugin.video.kick/plugin.video.kick-0.3.0.zip",
@@ -49,12 +65,12 @@
    "version": "1.0.2"
   },
   {
-   "file": "zips/screensaver.frogtv/screensaver.frogtv-0.1.1.zip",
+   "file": "zips/screensaver.frogtv/screensaver.frogtv-0.1.2.zip",
    "id": "screensaver.frogtv",
    "install": true,
-   "sha256": "83954bfbab91cac64391170375ab29e811cb36185f0142f81e784d4f5ca45e74",
-   "size": 79785,
-   "version": "0.1.1"
+   "sha256": "f8525f873040ee3ff88dc0f87d2fc3951b2bf47cd3efe045e620e0d46cbb8411",
+   "size": 79788,
+   "version": "0.1.2"
   },
   {
    "file": "zips/script.frogtv.feedback/script.frogtv.feedback-0.1.1.zip",
@@ -63,6 +79,14 @@
    "sha256": "86423f4aec9348c2b2f2344cfb9490c1c0535c52183cd1b6ce52bc2634026efa",
    "size": 88699,
    "version": "0.1.1"
+  },
+  {
+   "file": "zips/script.frogtv.gamestream/script.frogtv.gamestream-0.1.0.zip",
+   "id": "script.frogtv.gamestream",
+   "install": true,
+   "sha256": "471d3019f1abd582fecf5527ea1602e04c3d683bf794880b9f63df52e8b24572",
+   "size": 24698,
+   "version": "0.1.0"
   },
   {
    "file": "zips/script.frogtv.livetv/script.frogtv.livetv-0.1.1.zip",
@@ -81,12 +105,12 @@
    "version": "0.1.4"
   },
   {
-   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.3.zip",
+   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.4.zip",
    "id": "script.frogtv.remotedesktop",
    "install": false,
-   "sha256": "ed418aa68d02c597393dd42dc43e8c93258000a5165c10ebf0ecbb66da8b8676",
-   "size": 806614,
-   "version": "0.3.3"
+   "sha256": "53da84529bc2f7e031785f5af779aaf7f70a8311c02b315e2162c575e971d59e",
+   "size": 807502,
+   "version": "0.3.4"
   },
   {
    "file": "zips/script.frogtv.report/script.frogtv.report-0.1.1.zip",
@@ -105,12 +129,12 @@
    "version": "0.1.7"
   },
   {
-   "file": "zips/script.frogtv.spotify/script.frogtv.spotify-0.2.0.zip",
+   "file": "zips/script.frogtv.spotify/script.frogtv.spotify-0.3.0.zip",
    "id": "script.frogtv.spotify",
    "install": true,
-   "sha256": "c4656469a07d6a9f1ce811b5ac81f473e49bf510a1169ee3c70f3f010b09bdd2",
-   "size": 157818,
-   "version": "0.2.0"
+   "sha256": "66d898ff44ea43a8aceca0c8e8b6c589933827206a4365c95721ea0341dd84a8",
+   "size": 163796,
+   "version": "0.3.0"
   },
   {
    "file": "zips/script.module.pyqrcode/script.module.pyqrcode-1.2.1.zip",
@@ -137,16 +161,16 @@
    "version": "0.1.2"
   },
   {
-   "file": "zips/skin.frogtv/skin.frogtv-0.2.4.zip",
+   "file": "zips/skin.frogtv/skin.frogtv-0.2.5.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "cb7ff859a5535674ecf625f59c11c78cc51bc461a52e81eeb10e1bf462e41a5d",
-   "size": 4959675,
-   "version": "0.2.4"
+   "sha256": "25232d21caa8463268a8f2d1372f82456505d16551938538e73b116b0329ad14",
+   "size": 4960370,
+   "version": "0.2.5"
   }
  ],
  "channel": "beta",
  "format": 1,
- "published": "2026-12-19T19:59:47Z",
- "serial": 19
+ "published": "2026-12-19T22:08:12Z",
+ "serial": 26
 }
