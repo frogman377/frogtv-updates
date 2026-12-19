@@ -73,12 +73,12 @@
    "version": "0.1.1"
   },
   {
-   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.1.4.zip",
+   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.1.5.zip",
    "id": "script.frogtv.setup",
-   "install": false,
-   "sha256": "9cdbd5ef5054ac0846ebfe41c4c1cebcaa324f89c29367c3cf1a1534a36d9504",
-   "size": 147942,
-   "version": "0.1.4"
+   "install": true,
+   "sha256": "08be5568e55f05e9022d3d1107dbe034a880fa14a9657d3dba3a4dbcb4ba2592",
+   "size": 151576,
+   "version": "0.1.5"
   },
   {
    "file": "zips/script.module.pyqrcode/script.module.pyqrcode-1.2.1.zip",
@@ -115,6 +115,6 @@
  ],
  "channel": "beta",
  "format": 1,
- "published": "2026-12-19T14:30:25Z",
- "serial": 9
+ "published": "2026-12-19T14:35:57Z",
+ "serial": 10
 }
