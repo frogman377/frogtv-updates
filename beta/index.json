@@ -1,12 +1,12 @@
 {
  "addons": [
   {
-   "file": "zips/plugin.program.frogtv.apps/plugin.program.frogtv.apps-0.1.1.zip",
+   "file": "zips/plugin.program.frogtv.apps/plugin.program.frogtv.apps-0.1.2.zip",
    "id": "plugin.program.frogtv.apps",
    "install": false,
-   "sha256": "b0ac544816404045906ebf6adb247eb8bde6238ad644df556ce3d23ed8e0aa7a",
-   "size": 252016,
-   "version": "0.1.1"
+   "sha256": "5352124dd9773db2fa597b86148e37e61d1aa00f91e2ba43f5ae97c25c59f3be",
+   "size": 252073,
+   "version": "0.1.2"
   },
   {
    "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.1.5.zip",
@@ -89,12 +89,20 @@
    "version": "0.1.1"
   },
   {
-   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.1.5.zip",
+   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.1.6.zip",
    "id": "script.frogtv.setup",
    "install": true,
-   "sha256": "08be5568e55f05e9022d3d1107dbe034a880fa14a9657d3dba3a4dbcb4ba2592",
+   "sha256": "c09ec17492be4755424cd4baaca446bcbbf837c312e074a09971fd73a466f3f0",
    "size": 151576,
-   "version": "0.1.5"
+   "version": "0.1.6"
+  },
+  {
+   "file": "zips/script.frogtv.spotify/script.frogtv.spotify-0.1.0.zip",
+   "id": "script.frogtv.spotify",
+   "install": true,
+   "sha256": "a2ac2249277888b55a3319ad30ee1a3e5fd0828c67f0e8d9bb9d051aad193f3b",
+   "size": 145079,
+   "version": "0.1.0"
   },
   {
    "file": "zips/script.module.pyqrcode/script.module.pyqrcode-1.2.1.zip",
@@ -121,16 +129,16 @@
    "version": "0.1.2"
   },
   {
-   "file": "zips/skin.frogtv/skin.frogtv-0.2.3.zip",
+   "file": "zips/skin.frogtv/skin.frogtv-0.2.4.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "13f8e45a8e5bb419c0455ed754bdb487e446e1883f398a9e9a4ef6495379afc0",
-   "size": 4959600,
-   "version": "0.2.3"
+   "sha256": "cb7ff859a5535674ecf625f59c11c78cc51bc461a52e81eeb10e1bf462e41a5d",
+   "size": 4959675,
+   "version": "0.2.4"
   }
  ],
  "channel": "beta",
  "format": 1,
- "published": "2026-12-19T15:22:18Z",
- "serial": 13
+ "published": "2026-12-19T15:33:07Z",
+ "serial": 14
 }
