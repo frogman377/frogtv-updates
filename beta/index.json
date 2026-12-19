@@ -129,12 +129,12 @@
    "version": "0.1.7"
   },
   {
-   "file": "zips/script.frogtv.spotify/script.frogtv.spotify-0.2.0.zip",
+   "file": "zips/script.frogtv.spotify/script.frogtv.spotify-0.3.0.zip",
    "id": "script.frogtv.spotify",
    "install": true,
-   "sha256": "c4656469a07d6a9f1ce811b5ac81f473e49bf510a1169ee3c70f3f010b09bdd2",
-   "size": 157818,
-   "version": "0.2.0"
+   "sha256": "66d898ff44ea43a8aceca0c8e8b6c589933827206a4365c95721ea0341dd84a8",
+   "size": 163796,
+   "version": "0.3.0"
   },
   {
    "file": "zips/script.module.pyqrcode/script.module.pyqrcode-1.2.1.zip",
@@ -171,6 +171,6 @@
  ],
  "channel": "beta",
  "format": 1,
- "published": "2026-12-19T22:07:43Z",
- "serial": 25
+ "published": "2026-12-19T22:08:12Z",
+ "serial": 26
 }
