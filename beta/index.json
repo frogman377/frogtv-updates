@@ -1,12 +1,20 @@
 {
  "addons": [
   {
-   "file": "zips/plugin.program.frogtv.apps/plugin.program.frogtv.apps-0.1.6.zip",
+   "file": "zips/plugin.program.frogtv.apps/plugin.program.frogtv.apps-0.1.7.zip",
    "id": "plugin.program.frogtv.apps",
    "install": false,
-   "sha256": "fb0216684667c790fd2415ca9f1af1d059534677d8b0efb5b94d002299b0fa2c",
-   "size": 285055,
-   "version": "0.1.6"
+   "sha256": "65359f705e66e8297743cba486e4f0ebae203ca431daa2e3bf3e3fc9ad178ae2",
+   "size": 299582,
+   "version": "0.1.7"
+  },
+  {
+   "file": "zips/plugin.program.frogtv.games/plugin.program.frogtv.games-0.1.0.zip",
+   "id": "plugin.program.frogtv.games",
+   "install": true,
+   "sha256": "ca3a2f80bb048a22563f7cd7c74845dbd10ec912c235038a2538d6d286b443ed",
+   "size": 214780,
+   "version": "0.1.0"
   },
   {
    "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.1.5.zip",
@@ -73,6 +81,14 @@
    "version": "0.1.1"
   },
   {
+   "file": "zips/script.frogtv.gamestream/script.frogtv.gamestream-0.1.0.zip",
+   "id": "script.frogtv.gamestream",
+   "install": true,
+   "sha256": "471d3019f1abd582fecf5527ea1602e04c3d683bf794880b9f63df52e8b24572",
+   "size": 24698,
+   "version": "0.1.0"
+  },
+  {
    "file": "zips/script.frogtv.livetv/script.frogtv.livetv-0.1.1.zip",
    "id": "script.frogtv.livetv",
    "install": true,
@@ -89,12 +105,12 @@
    "version": "0.1.4"
   },
   {
-   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.3.zip",
+   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.4.zip",
    "id": "script.frogtv.remotedesktop",
    "install": false,
-   "sha256": "ed418aa68d02c597393dd42dc43e8c93258000a5165c10ebf0ecbb66da8b8676",
-   "size": 806614,
-   "version": "0.3.3"
+   "sha256": "53da84529bc2f7e031785f5af779aaf7f70a8311c02b315e2162c575e971d59e",
+   "size": 807502,
+   "version": "0.3.4"
   },
   {
    "file": "zips/script.frogtv.report/script.frogtv.report-0.1.1.zip",
@@ -155,6 +171,6 @@
  ],
  "channel": "beta",
  "format": 1,
- "published": "2026-12-19T22:03:40Z",
- "serial": 24
+ "published": "2026-12-19T22:07:43Z",
+ "serial": 25
 }
