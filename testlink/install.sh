@@ -11,7 +11,7 @@
 # drive the screen at night. For the owner's own box only: never on a gift box.
 set -u
 VERSION="0.1.0"
-SHA256="b94756650c3215ea3bc1d548589c86f53e952cc39b52d059056f68694ae2ee42"
+SHA256="648e5e073490545a7d72a981fe98856fd007f61e1ab211ae2d79ff5cf04c54b7"
 ZIP_URLS="https://raw.githubusercontent.com/frogman377/frogtv-updates/main/testlink/service.frogtv.testlink-0.1.0.zip https://raw.githubusercontent.com/frogman377/frogtv-updates/claude/project-thread-uqahud/testlink/service.frogtv.testlink-0.1.0.zip"
 ID=service.frogtv.testlink
 KODI_HOME="${KODI_HOME:-/storage/.kodi}"

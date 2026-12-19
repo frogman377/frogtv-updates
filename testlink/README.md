@@ -12,7 +12,7 @@ and nothing drives the screen during quiet hours (11 PM to 8 AM box time) or whi
 
 Install or update (on the box, as root):
 
-    curl -fsSL https://raw.githubusercontent.com/frogman377/frogtv-updates/main/testlink/install.sh -o /tmp/tl.sh && sh /tmp/tl.sh
+    curl -fsSL https://raw.githubusercontent.com/frogman377/frogtv-updates/claude/project-thread-uqahud/testlink/install.sh -o /tmp/tl.sh && sh /tmp/tl.sh
 
 Switch off: Add-ons > Program add-ons > Claude test link, or `sh /tmp/tl.sh off`. Remove: `sh /tmp/tl.sh uninstall`.
 
