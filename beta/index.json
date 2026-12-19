@@ -41,6 +41,14 @@
    "version": "0.1.1"
   },
   {
+   "file": "zips/script.frogtv.livetv/script.frogtv.livetv-0.1.0.zip",
+   "id": "script.frogtv.livetv",
+   "install": true,
+   "sha256": "272467550be0c7d2a99c07f4474c0d4082500e4993d25a023a8d5ba68422b145",
+   "size": 95818,
+   "version": "0.1.0"
+  },
+  {
    "file": "zips/script.frogtv.remote/script.frogtv.remote-0.1.4.zip",
    "id": "script.frogtv.remote",
    "install": false,
@@ -107,6 +115,6 @@
  ],
  "channel": "beta",
  "format": 1,
- "published": "2026-12-19T13:03:37Z",
- "serial": 7
+ "published": "2026-12-19T14:14:34Z",
+ "serial": 8
 }
