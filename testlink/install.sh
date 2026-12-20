@@ -10,9 +10,9 @@
 # test versions. Sound stays off while Claude tests, it stops as soon as someone uses the remote, and it does not
 # drive the screen at night. For the owner's own box only: never on a gift box.
 set -u
-VERSION="0.1.1"
-SHA256="5341816cc2c092ae8c0303e9746d38da7f1ba971f4563fe51838272c0134dc7c"
-ZIP_URLS="https://raw.githubusercontent.com/frogman377/frogtv-updates/main/testlink/service.frogtv.testlink-0.1.1.zip https://raw.githubusercontent.com/frogman377/frogtv-updates/claude/project-thread-uqahud/testlink/service.frogtv.testlink-0.1.1.zip"
+VERSION="0.1.2"
+SHA256="1d0b5c8b69bcce8c463eedefbafe4681128b5472416ac6b6dad85c8f8e2d09b5"
+ZIP_URLS="https://raw.githubusercontent.com/frogman377/frogtv-updates/main/testlink/service.frogtv.testlink-0.1.2.zip https://raw.githubusercontent.com/frogman377/frogtv-updates/claude/project-thread-uqahud/testlink/service.frogtv.testlink-0.1.2.zip"
 ID=service.frogtv.testlink
 KODI_HOME="${KODI_HOME:-/storage/.kodi}"
 ADDON_DIR="$KODI_HOME/addons"
