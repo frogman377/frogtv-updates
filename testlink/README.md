@@ -153,6 +153,11 @@ the cloud player). For a clean screenshot without the banner, `end` the session 
   "the screen saver is still on: left alone"); woken by a press, `end` right after: saver back 3.1 s after `end`
   (one call); its window closed with `Action(back,13000)` (the stuck state): back 3.7 s after `end`. The saver window
   shows 0.1-0.3 s after the call there.
+* **Checked on Mitchell's box (Kodi 21, 20 Dec 15:46 UTC, no button pressed, TV never woken):** a session of
+  built-ins under the saver, then `end`: "the screen saver is still on: left alone", saver and its window still up
+  (`end` 1.05 s through the relay); 0.1.6 stopped it here. Its window closed with `Action(back,13001)` (the saver is
+  window 13001 there; 13000 is CoreELEC's settings): `screen_saver` true, `frogtv_saver_shown` false, then `end`:
+  saver back about 4 s later (3 s of looking first, then under a second to start; `end` 4.78 s).
 
 ## What Mitchell should know (told when it was installed)
 
@@ -172,7 +177,7 @@ the cloud player). For a clean screenshot without the banner, `end` the session 
   (name FrogTV), installed 20 Dec 00:25 UTC, 0.1.2 from 01:32 UTC, 0.1.3 02:57 UTC, 0.1.4 03:35 UTC (after the
   reboot that cleared the 20 Dec driver crash), 0.1.5 (volume not mute, frozen-player restart, banner) 20 Dec ~05:15
   UTC, 0.1.6 (web server channel, after the 03:23 CST player crashes) 20 Dec 09:54 UTC, 0.1.7 (screen saver left on at
-  the end) 20 Dec. The banner needs skin.frogtv 0.3.2+ (window 1140); an older skin simply shows none.
+  the end) 20 Dec 15:45 UTC. The banner needs skin.frogtv 0.3.2+ (window 1140); an older skin simply shows none.
 * New agent version: bump `addon.xml`, `tools/build.py --key keys/testlink-signing-key.pem --extra-key
   keys/connector-public-key.pem` (the box must keep accepting the connector), then
   `frogtv-testlink.py selfupdate dist/service.frogtv.testlink-X.zip` (it restarts itself); also commit the zip and
