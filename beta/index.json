@@ -49,12 +49,12 @@
    "version": "4.0.0~beta1+frogtv.2"
   },
   {
-   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.2.zip",
+   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.3.zip",
    "id": "plugin.video.youtube",
    "install": false,
-   "sha256": "c8290968649748107c4d0454e220dd12e97846677e28e4b04d6e12e51e01a9d7",
-   "size": 892364,
-   "version": "8.0.0~beta20+frogtv.2"
+   "sha256": "5e27af93ebbaa88a2296474fa08502291e80f76dc6874fd554dea7f4776f1d64",
+   "size": 892538,
+   "version": "8.0.0~beta20+frogtv.3"
   },
   {
    "file": "zips/resource.language.en_frogtv/resource.language.en_frogtv-1.0.2.zip",
@@ -187,6 +187,6 @@
  ],
  "channel": "beta",
  "format": 1,
- "published": "2026-12-20T01:40:34Z",
- "serial": 39
+ "published": "2026-12-20T01:44:17Z",
+ "serial": 40
 }
