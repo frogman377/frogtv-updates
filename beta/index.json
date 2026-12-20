@@ -9,12 +9,12 @@
    "version": "0.2.0"
   },
   {
-   "file": "zips/plugin.program.frogtv.games/plugin.program.frogtv.games-0.1.0.zip",
+   "file": "zips/plugin.program.frogtv.games/plugin.program.frogtv.games-0.1.1.zip",
    "id": "plugin.program.frogtv.games",
    "install": true,
-   "sha256": "ca3a2f80bb048a22563f7cd7c74845dbd10ec912c235038a2538d6d286b443ed",
-   "size": 214780,
-   "version": "0.1.0"
+   "sha256": "610480e6f8a1a97bb38329923d9659a2157d6a49329a383b8382dfa74b1dcd49",
+   "size": 214977,
+   "version": "0.1.1"
   },
   {
    "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.1.6.zip",
@@ -195,6 +195,6 @@
  ],
  "channel": "beta",
  "format": 1,
- "published": "2026-12-20T04:40:08Z",
- "serial": 55
+ "published": "2026-12-20T04:50:25Z",
+ "serial": 56
 }
