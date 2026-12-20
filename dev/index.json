@@ -105,12 +105,12 @@
    "version": "0.1.1"
   },
   {
-   "file": "zips/script.frogtv.remote/script.frogtv.remote-0.1.5.zip",
+   "file": "zips/script.frogtv.remote/script.frogtv.remote-0.1.6.zip",
    "id": "script.frogtv.remote",
    "install": false,
-   "sha256": "00cd9108bd0a77788ff1074fd53bf78911800e48a9cafad92c4ab518c04d51f5",
-   "size": 113403,
-   "version": "0.1.5"
+   "sha256": "bb429cd4944c8ad61e05771106222fa500161fdba01c3ffe21663e8e8f88fa06",
+   "size": 114696,
+   "version": "0.1.6"
   },
   {
    "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.4.zip",
@@ -187,6 +187,6 @@
  ],
  "channel": "dev",
  "format": 1,
- "published": "2026-12-20T03:30:16Z",
- "serial": 9
+ "published": "2026-12-20T03:53:37Z",
+ "serial": 10
 }
