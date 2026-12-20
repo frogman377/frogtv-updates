@@ -1,12 +1,12 @@
 {
  "addons": [
   {
-   "file": "zips/plugin.program.frogtv.apps/plugin.program.frogtv.apps-0.2.0.zip",
+   "file": "zips/plugin.program.frogtv.apps/plugin.program.frogtv.apps-0.2.1.zip",
    "id": "plugin.program.frogtv.apps",
    "install": false,
-   "sha256": "2c17efd083c27a3c14f208475f4485d7e974c2bb3d15d4527f37d0ba1e0486bf",
-   "size": 308276,
-   "version": "0.2.0"
+   "sha256": "42e4f5b4cbd4cb5177800e99ab799b15e6055f8996676d4b54189730a70e642c",
+   "size": 308447,
+   "version": "0.2.1"
   },
   {
    "file": "zips/plugin.program.frogtv.games/plugin.program.frogtv.games-0.1.1.zip",
@@ -89,6 +89,14 @@
    "version": "0.1.1"
   },
   {
+   "file": "zips/script.frogtv.emby/script.frogtv.emby-0.1.0.zip",
+   "id": "script.frogtv.emby",
+   "install": true,
+   "sha256": "30fbf92521d96db893cf0addb62843e9ce7805ead990b74ef7f19d51379a3239",
+   "size": 360782,
+   "version": "0.1.0"
+  },
+  {
    "file": "zips/script.frogtv.feedback/script.frogtv.feedback-0.1.1.zip",
    "id": "script.frogtv.feedback",
    "install": true,
@@ -102,6 +110,14 @@
    "install": true,
    "sha256": "471d3019f1abd582fecf5527ea1602e04c3d683bf794880b9f63df52e8b24572",
    "size": 24698,
+   "version": "0.1.0"
+  },
+  {
+   "file": "zips/script.frogtv.jellyfin/script.frogtv.jellyfin-0.1.0.zip",
+   "id": "script.frogtv.jellyfin",
+   "install": true,
+   "sha256": "ebfd1651e0f667615f34ee2f4bfdfa952c158c7a0259bc05f7138e9b7cf395e5",
+   "size": 373984,
    "version": "0.1.0"
   },
   {
@@ -203,6 +219,6 @@
  ],
  "channel": "beta",
  "format": 1,
- "published": "2026-12-20T05:18:07Z",
- "serial": 60
+ "published": "2026-12-20T05:33:58Z",
+ "serial": 61
 }
