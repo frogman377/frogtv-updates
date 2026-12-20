@@ -9,6 +9,8 @@ key and reaches Claude through the owner's own relay (a Cloudflare Worker); noth
 Since 0.1.3 it also accepts jobs signed by the owner's Claude connector (Worker `frogtv-box`, its key made inside
 Cloudflare), so the owner's own Claude apps can use the box with the same rules after signing in with a code shown
 on the TV.
+Since 0.1.4 its screenshots are always the player's own: it never reads the screen memory while anything plays (on
+this box's kernel that read crashed the screen driver as a video started, 20 Dec).
 
 While Claude tests, the sound is off (mute and passthrough), the session ends the moment someone picks up the remote,
 and nothing drives the screen during quiet hours (11 PM to 8 AM box time) or while something is playing.
