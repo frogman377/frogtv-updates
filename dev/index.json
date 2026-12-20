@@ -129,12 +129,12 @@
    "version": "0.1.1"
   },
   {
-   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.1.8.zip",
+   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.1.9.zip",
    "id": "script.frogtv.setup",
    "install": true,
-   "sha256": "4d5ee54da5e36c668ef1ce6365d5254d0efdb84ead249d90a577131ba217b486",
-   "size": 159620,
-   "version": "0.1.8"
+   "sha256": "15e8c77feb53ba83151ecdafd1391741c1048bb890f5e9c0f46e2ac74dd789f0",
+   "size": 160822,
+   "version": "0.1.9"
   },
   {
    "file": "zips/script.frogtv.spotify/script.frogtv.spotify-0.3.1.zip",
@@ -187,6 +187,6 @@
  ],
  "channel": "dev",
  "format": 1,
- "published": "2026-12-20T01:58:06Z",
- "serial": 4
+ "published": "2026-12-20T02:07:36Z",
+ "serial": 5
 }
