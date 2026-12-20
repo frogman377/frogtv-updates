@@ -81,12 +81,12 @@
    "version": "0.1.3"
   },
   {
-   "file": "zips/script.frogtv.busy/script.frogtv.busy-0.1.0.zip",
+   "file": "zips/script.frogtv.busy/script.frogtv.busy-0.1.1.zip",
    "id": "script.frogtv.busy",
    "install": true,
-   "sha256": "a4f63269ca3fa2d81e6d79a681e52f4f213ae8f4bd860de29b272c93c46c565a",
-   "size": 233310,
-   "version": "0.1.0"
+   "sha256": "c19f61d2157e76e6e302ae6157690c517abf0fa2ab5dd2fcb6422109408f4c16",
+   "size": 234209,
+   "version": "0.1.1"
   },
   {
    "file": "zips/script.frogtv.feedback/script.frogtv.feedback-0.1.1.zip",
@@ -195,6 +195,6 @@
  ],
  "channel": "beta",
  "format": 1,
- "published": "2026-12-20T04:32:54Z",
- "serial": 53
+ "published": "2026-12-20T04:38:17Z",
+ "serial": 54
 }
