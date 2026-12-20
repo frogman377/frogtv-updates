@@ -11,9 +11,13 @@ Cloudflare), so the owner's own Claude apps can use the box with the same rules 
 on the TV.
 Since 0.1.4 its screenshots are always the player's own: it never reads the screen memory while anything plays (on
 this box's kernel that read crashed the screen driver as a video started, 20 Dec).
+Since 0.1.5 a small banner at the top right of the TV says when Claude is testing and what it is doing (FrogTV skin
+0.3.3 or newer), the sound goes off by turning the player's own volume to 0 (never the player's mute, which a box on
+a receiver sends to the receiver over HDMI), and a player that freezes during a test is restarted after 90 seconds
+so the owner gets the box back with the sound on.
 
-While Claude tests, the sound is off (mute and passthrough), the session ends the moment someone picks up the remote,
-and nothing drives the screen during quiet hours (11 PM to 8 AM box time) or while something is playing.
+While Claude tests, the sound is off (volume 0 and passthrough off), the session ends the moment someone picks up the
+remote, and nothing drives the screen during quiet hours (11 PM to 8 AM box time) or while something is playing.
 
 Install or update (on the box, as root):
 
