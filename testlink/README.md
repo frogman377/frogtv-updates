@@ -67,7 +67,8 @@ the cloud player). For a clean screenshot without the banner, `end` the session 
   `Application.SetVolume` with a number only changes the player's own level and never goes over CEC.
 * **The owner wins:** any button by someone else ends the session at once (sound back) and Claude waits 5 minutes.
 * A session ends 5 minutes after Claude's last job, or with `end`: playback Claude started is stopped, sound and the
-  screen saver go back as they were. What it changed is saved first, so a crash or power cut puts it back too.
+  screen saver go back as they were (a saver still on is left alone, see below). What it changed is saved first, so
+  a crash or power cut puts it back too.
 * `--force` skips the waiting rules and `--sound-ok` leaves the sound alone: only when Mitchell said so in the thread,
   for that test. Never play sound he has not agreed to (his rule after a loud test tone).
 * **A frozen player gives the box back by itself (0.1.5, after 20 Dec 22:15 CST):** switching Jellyfin/Emby off
@@ -130,6 +131,29 @@ the cloud player). For a clean screenshot without the banner, `end` the session 
   (`devtools/perf/probe.py` already keeps one open). A desktop Kodi started from a shell (not systemd) also dies of
   SIGPIPE when it writes a notice to a client that just left; systemd ignores SIGPIPE for kodi.service on the box.
 
+## The screen saver at the end of a session (0.1.7)
+
+* **Why (20 Dec 2026, ~15:05 UTC, found by the thread "Request movies and shows in Frogflix"):** 0.1.6 ended every
+  session that began under the screen saver with the `ActivateScreensaver` built-in. On Kodi 21 that call starts a
+  Python screen saver and also stops one that still runs (`ApplicationPowerHandling.cpp`, `ActivateScreenSaver`:
+  `if (!CScriptInvocationManager::Stop(libPath)) ExecuteAsync(...)`), and Kodi then counts the saver as on with
+  nothing on the screen: a still Home screen lit on his OLED TV until someone presses a button. A session that only
+  looks and sends built-ins (they do not wake the saver) hit it every time. Kodi 20 (the cloud player) hides it: it
+  dims instead while any dialog is open, and the saver is one.
+* **0.1.7:** the call is only made when no saver is on the screen. FrogTV's saver is looked for by its window
+  (`Window.IsActive(frogtv-saver.xml)`): left alone while it is up or comes up within 3 s; started when a press or
+  playback woke it during the session (after waiting the rest of 3 s from Claude's last job, because a woken saver
+  needs a moment to finish and the call would stop it instead), or when Kodi counts it as on but its window is gone
+  (a Back sent straight to the saver window closes it under Kodi's feet). If Kodi counts it as on after the call but
+  no window comes in 6 s, the call met a saver that was still finishing, and it is made once more. Never when a
+  button woke the saver meanwhile or someone pressed one since Claude's last: the owner is using the box. Kodi's own
+  Dim/Black and other Python savers: only when Kodi counts the saver as off. `hello`/`status` show
+  `frogtv_saver_shown`: `screen_saver` true with it false is the stuck state.
+* **Checked on the cloud player (Kodi 20.5, FrogTV saver 0.1.3):** saver still on: `end` 0.21 s, saver untouched (log
+  "the screen saver is still on: left alone"); woken by a press, `end` right after: saver back 3.1 s after `end`
+  (one call); its window closed with `Action(back,13000)` (the stuck state): back 3.7 s after `end`. The saver window
+  shows 0.1-0.3 s after the call there.
+
 ## What Mitchell should know (told when it was installed)
 
 * Claude's first button press ends the screen saver, and Kodi's CEC settings then turn the TV on and switch it to
@@ -147,7 +171,8 @@ the cloud player). For a clean screenshot without the banner, `end` the session 
   `pair --minutes 0`, and write its id to `keys/box.txt`. `forget BOX_ID` removes one. Mitchell's box: `68f3cfa6d764b87b`
   (name FrogTV), installed 20 Dec 00:25 UTC, 0.1.2 from 01:32 UTC, 0.1.3 02:57 UTC, 0.1.4 03:35 UTC (after the
   reboot that cleared the 20 Dec driver crash), 0.1.5 (volume not mute, frozen-player restart, banner) 20 Dec ~05:15
-  UTC, 0.1.6 (web server channel, after the 03:23 CST player crashes) 20 Dec ~10:10 UTC. The banner needs skin.frogtv 0.3.2+ (window 1140); an older skin simply shows none.
+  UTC, 0.1.6 (web server channel, after the 03:23 CST player crashes) 20 Dec 09:54 UTC, 0.1.7 (screen saver left on at
+  the end) 20 Dec. The banner needs skin.frogtv 0.3.2+ (window 1140); an older skin simply shows none.
 * New agent version: bump `addon.xml`, `tools/build.py --key keys/testlink-signing-key.pem --extra-key
   keys/connector-public-key.pem` (the box must keep accepting the connector), then
   `frogtv-testlink.py selfupdate dist/service.frogtv.testlink-X.zip` (it restarts itself); also commit the zip and
@@ -201,7 +226,7 @@ Claude app --MCP over HTTPS, OAuth--> connector Worker frogtv-box --signed job--
 ## Source and tests
 
 Source: repo `frogman377/frogtv`, folder `devtools/testlink` (add-on, relay, connector, CLI, build scripts, tests).
-75 unit tests: `python3 -m unittest discover -s tests` (also under python3.11, the box's version). Cloud checks done on a Kodi 20.5 test player through the
+91 unit tests: `python3 -m unittest discover -s tests` (also under python3.11, the box's version). Cloud checks done on a Kodi 20.5 test player through the
 real relay: screenshots (1.3 MB, several parts), 3 MB files both ways, key presses, sound off and back, owner
 takeover, quiet hours, forged and replayed jobs, installing an add-on and its update, self-update, a new box waiting
 for pairing. 0.1.5 (20 Dec, Kodi 20.5 with the FrogTV skin): banner up 52-77 ms after a job (median 65), gone with the session (owner press ~3 s, `end` at once), buttons still reach the screen under it, idle processor use the same with it up; volume 72 -> 0 -> 72, raised volume back to 0 within one tick. Connector (local, 20 Dec): every sign-in and token rule, all 14 tools, a 2.5 MB upload, an install
