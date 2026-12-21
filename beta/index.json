@@ -137,12 +137,12 @@
    "version": "0.1.8"
   },
   {
-   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.7.zip",
+   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.8.zip",
    "id": "script.frogtv.remotedesktop",
    "install": false,
-   "sha256": "58ea613bef2bc67f9a12fc80f003152dee97734a06ca591a2e6a2bdfe578cee7",
-   "size": 811958,
-   "version": "0.3.7"
+   "sha256": "84e37c73525ebec9c632c5255e3c61a38bfd23804fe3c096af74b213fc5e951e",
+   "size": 832967,
+   "version": "0.3.8"
   },
   {
    "file": "zips/script.frogtv.report/script.frogtv.report-0.1.1.zip",
@@ -219,6 +219,6 @@
  ],
  "channel": "beta",
  "format": 1,
- "published": "2026-12-21T16:36:55Z",
- "serial": 95
+ "published": "2026-12-21T17:58:41Z",
+ "serial": 96
 }
