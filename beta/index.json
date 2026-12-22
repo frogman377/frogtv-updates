@@ -1,12 +1,12 @@
 {
  "addons": [
   {
-   "file": "zips/plugin.program.frogtv.apps/plugin.program.frogtv.apps-0.2.5.zip",
+   "file": "zips/plugin.program.frogtv.apps/plugin.program.frogtv.apps-0.2.6.zip",
    "id": "plugin.program.frogtv.apps",
    "install": false,
-   "sha256": "1c23613bd5203188070350288f6c5a7e0393b8ed12c80000873c975b5ca7965a",
-   "size": 336296,
-   "version": "0.2.5"
+   "sha256": "7e0a0863888371de382de5e384ca35b727cd62a06749afdcfb8a5aea555a37f1",
+   "size": 349110,
+   "version": "0.2.6"
   },
   {
    "file": "zips/plugin.program.frogtv.games/plugin.program.frogtv.games-0.1.2.zip",
@@ -65,12 +65,12 @@
    "version": "1.0.3"
   },
   {
-   "file": "zips/screensaver.frogtv/screensaver.frogtv-0.1.3.zip",
+   "file": "zips/screensaver.frogtv/screensaver.frogtv-0.1.4.zip",
    "id": "screensaver.frogtv",
    "install": true,
-   "sha256": "4b695b2e7ba37c35c2c601b7b5e552cd0be0095a62a1e243266704a79cad5379",
-   "size": 68538,
-   "version": "0.1.3"
+   "sha256": "563670c95981a5e54a7c12c26ab31773cd67c2dbc508990c5ec6ffe8b85e4fe7",
+   "size": 70076,
+   "version": "0.1.4"
   },
   {
    "file": "zips/script.frogtv.browser/script.frogtv.browser-0.1.3.zip",
@@ -127,6 +127,14 @@
    "sha256": "4b3bed2e4ae67a94c8588858a21b1833cf985588200dc48913f9bbd4a577617e",
    "size": 192723,
    "version": "0.1.18"
+  },
+  {
+   "file": "zips/script.frogtv.photos/script.frogtv.photos-0.1.0.zip",
+   "id": "script.frogtv.photos",
+   "install": true,
+   "sha256": "8c8ea43dff4061ed35fd0ff977c634c9bf115a001b0b585ae2c98428533bf053",
+   "size": 102358,
+   "version": "0.1.0"
   },
   {
    "file": "zips/script.frogtv.remote/script.frogtv.remote-0.1.8.zip",
@@ -193,6 +201,14 @@
    "version": "0.3.3"
   },
   {
+   "file": "zips/script.frogtv.usb/script.frogtv.usb-0.1.0.zip",
+   "id": "script.frogtv.usb",
+   "install": true,
+   "sha256": "35815d848c19d1c5429214ecd4b6099d76b5817ed515ca14005289838e9a525b",
+   "size": 39610,
+   "version": "0.1.0"
+  },
+  {
    "file": "zips/script.module.pyqrcode/script.module.pyqrcode-1.2.1.zip",
    "id": "script.module.pyqrcode",
    "install": false,
@@ -235,6 +251,6 @@
  ],
  "channel": "beta",
  "format": 1,
- "published": "2026-12-22T22:32:33Z",
- "serial": 101
+ "published": "2026-12-22T22:34:39Z",
+ "serial": 102
 }
