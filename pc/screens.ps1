@@ -14,7 +14,7 @@
 # It talks only to this PC (localhost) and to the FrogTV box on your network.
 
 $ErrorActionPreference = 'Stop'
-$FrogTV = if ($env:FROGTV_URL) { $env:FROGTV_URL } else { 'https://raw.githubusercontent.com/frogman377/frogtv-updates/36b9f04bb753b56f9a3f609865940cdd9680aa02/pc' }
+$FrogTV = if ($env:FROGTV_URL) { $env:FROGTV_URL } else { 'https://raw.githubusercontent.com/frogman377/frogtv-updates/ffb1dc5b70347c2513e5f36f017f6abc3ac27e9a/pc' }
 $Only = if ($env:FROGTV_ONLY) { $env:FROGTV_ONLY } else { 'screens' }
 if ($Only -notmatch '^[a-z]+$') { $Only = '' }
 $Sunshine = if ($env:SUNSHINE_URL) { $env:SUNSHINE_URL } else { 'https://localhost:47990' }
@@ -307,6 +307,10 @@ function Set-Screens {
     }
     [IO.File]::WriteAllText((Join-Path $ProgramDir 'screens.json'), (@{ screens = $known } | ConvertTo-Json -Depth 5),
                             (New-Object Text.UTF8Encoding($false)))
+    if ($names.Count -eq 0) {
+        Say "Screens: Sunshine took none of the screen entries, so the TV shows this PC's main screen."
+        return
+    }
     Say ("The TV can now show any of this PC's {0} screens:" -f $names.Count)
     foreach ($name in $names) { Write-Host "   $name" }
     Write-Host 'While the TV shows one, it is the main screen and every window is brought to it; all of it goes'
