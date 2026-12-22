@@ -1,12 +1,12 @@
 {
  "addons": [
   {
-   "file": "zips/plugin.program.frogtv.apps/plugin.program.frogtv.apps-0.2.6.zip",
+   "file": "zips/plugin.program.frogtv.apps/plugin.program.frogtv.apps-0.2.7.zip",
    "id": "plugin.program.frogtv.apps",
    "install": false,
-   "sha256": "7e0a0863888371de382de5e384ca35b727cd62a06749afdcfb8a5aea555a37f1",
-   "size": 349110,
-   "version": "0.2.6"
+   "sha256": "0e8146a21d8c79246dd0dec051e18c7a611dcfb55ef0c249f6a73554dc5594ee",
+   "size": 362696,
+   "version": "0.2.7"
   },
   {
    "file": "zips/plugin.program.frogtv.games/plugin.program.frogtv.games-0.1.2.zip",
@@ -110,6 +110,14 @@
    "install": true,
    "sha256": "471d3019f1abd582fecf5527ea1602e04c3d683bf794880b9f63df52e8b24572",
    "size": 24698,
+   "version": "0.1.0"
+  },
+  {
+   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.0.zip",
+   "id": "script.frogtv.help",
+   "install": true,
+   "sha256": "1818fc4f936df690a07eaef03a9bdb0b731c82ed3fb0682c79fcdff265240a76",
+   "size": 51174,
    "version": "0.1.0"
   },
   {
@@ -241,16 +249,16 @@
    "version": "0.1.9"
   },
   {
-   "file": "zips/skin.frogtv/skin.frogtv-0.4.5.zip",
+   "file": "zips/skin.frogtv/skin.frogtv-0.4.6.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "24eb115d3409558692fe8e060f00749ebfbfd19ba4e46f369216f2b175c3d06f",
-   "size": 5329535,
-   "version": "0.4.5"
+   "sha256": "8cf2bba89b69bbd244fd20ae3b53a46873d36e9c899ebf030fee8fad5f7d36fb",
+   "size": 5335366,
+   "version": "0.4.6"
   }
  ],
  "channel": "dev",
  "format": 1,
- "published": "2026-12-22T22:34:39Z",
- "serial": 65
+ "published": "2026-12-22T23:19:19Z",
+ "serial": 66
 }
