@@ -1,12 +1,12 @@
 {
  "addons": [
   {
-   "file": "zips/plugin.program.frogtv.apps/plugin.program.frogtv.apps-0.2.4.zip",
+   "file": "zips/plugin.program.frogtv.apps/plugin.program.frogtv.apps-0.2.7.zip",
    "id": "plugin.program.frogtv.apps",
    "install": false,
-   "sha256": "c92c54b6506e38da6cd3d3a11f5e670140b0379888899678fed1ec24151393fb",
-   "size": 315791,
-   "version": "0.2.4"
+   "sha256": "0e8146a21d8c79246dd0dec051e18c7a611dcfb55ef0c249f6a73554dc5594ee",
+   "size": 362696,
+   "version": "0.2.7"
   },
   {
    "file": "zips/plugin.program.frogtv.games/plugin.program.frogtv.games-0.1.2.zip",
@@ -17,12 +17,12 @@
    "version": "0.1.2"
   },
   {
-   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.1.9.zip",
+   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.2.1.zip",
    "id": "plugin.video.frogflix",
    "install": false,
-   "sha256": "fb8d714ce5961fa28a306eaec81ff62af27f39b7d8e60b53e0104c5786d3b2b3",
-   "size": 106929,
-   "version": "0.1.9"
+   "sha256": "04ed43e70bf7817aaf5dee60a2b7135644e6219682260f84c4f3376272742851",
+   "size": 117994,
+   "version": "0.2.1"
   },
   {
    "file": "zips/plugin.video.frogtv.news/plugin.video.frogtv.news-0.2.2.zip",
@@ -65,12 +65,12 @@
    "version": "1.0.3"
   },
   {
-   "file": "zips/screensaver.frogtv/screensaver.frogtv-0.1.3.zip",
+   "file": "zips/screensaver.frogtv/screensaver.frogtv-0.1.4.zip",
    "id": "screensaver.frogtv",
    "install": true,
-   "sha256": "4b695b2e7ba37c35c2c601b7b5e552cd0be0095a62a1e243266704a79cad5379",
-   "size": 68538,
-   "version": "0.1.3"
+   "sha256": "563670c95981a5e54a7c12c26ab31773cd67c2dbc508990c5ec6ffe8b85e4fe7",
+   "size": 70076,
+   "version": "0.1.4"
   },
   {
    "file": "zips/script.frogtv.browser/script.frogtv.browser-0.1.3.zip",
@@ -89,12 +89,12 @@
    "version": "0.1.3"
   },
   {
-   "file": "zips/script.frogtv.emby/script.frogtv.emby-0.1.4.zip",
+   "file": "zips/script.frogtv.emby/script.frogtv.emby-0.1.6.zip",
    "id": "script.frogtv.emby",
    "install": true,
-   "sha256": "dd881e8921c1f1176a52e81ad3ca7d450455e418bc89c159a425728bb62e065f",
-   "size": 366521,
-   "version": "0.1.4"
+   "sha256": "dffc8089f160334a7b3f07bd7127b039c83f215f42b0eaa819d6c20567271d12",
+   "size": 373016,
+   "version": "0.1.6"
   },
   {
    "file": "zips/script.frogtv.feedback/script.frogtv.feedback-0.1.2.zip",
@@ -113,20 +113,36 @@
    "version": "0.1.0"
   },
   {
-   "file": "zips/script.frogtv.jellyfin/script.frogtv.jellyfin-0.1.4.zip",
-   "id": "script.frogtv.jellyfin",
+   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.0.zip",
+   "id": "script.frogtv.help",
    "install": true,
-   "sha256": "7b19c75e5f0958833ee9042f05db5ffba9e08454f4332f66349cd11407190094",
-   "size": 379771,
-   "version": "0.1.4"
+   "sha256": "1818fc4f936df690a07eaef03a9bdb0b731c82ed3fb0682c79fcdff265240a76",
+   "size": 51174,
+   "version": "0.1.0"
   },
   {
-   "file": "zips/script.frogtv.livetv/script.frogtv.livetv-0.1.17.zip",
+   "file": "zips/script.frogtv.jellyfin/script.frogtv.jellyfin-0.1.6.zip",
+   "id": "script.frogtv.jellyfin",
+   "install": true,
+   "sha256": "49e319413a442d8ee946530ca9a91cbcfbdc73be53e6f577f792b79ebbb647be",
+   "size": 386283,
+   "version": "0.1.6"
+  },
+  {
+   "file": "zips/script.frogtv.livetv/script.frogtv.livetv-0.1.18.zip",
    "id": "script.frogtv.livetv",
    "install": true,
-   "sha256": "6123b34c07ab4180f711d4a1cc1c363307f500c7b7aa8a63d68ded42462a36b9",
-   "size": 176058,
-   "version": "0.1.17"
+   "sha256": "4b3bed2e4ae67a94c8588858a21b1833cf985588200dc48913f9bbd4a577617e",
+   "size": 192723,
+   "version": "0.1.18"
+  },
+  {
+   "file": "zips/script.frogtv.photos/script.frogtv.photos-0.1.0.zip",
+   "id": "script.frogtv.photos",
+   "install": true,
+   "sha256": "8c8ea43dff4061ed35fd0ff977c634c9bf115a001b0b585ae2c98428533bf053",
+   "size": 102358,
+   "version": "0.1.0"
   },
   {
    "file": "zips/script.frogtv.remote/script.frogtv.remote-0.1.8.zip",
@@ -137,12 +153,12 @@
    "version": "0.1.8"
   },
   {
-   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.9.zip",
+   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.10.zip",
    "id": "script.frogtv.remotedesktop",
    "install": false,
-   "sha256": "dbf87eb185b23a17d969b1a3bffff53333ffb3ab28b290e6c0ee2775409dccf0",
-   "size": 833934,
-   "version": "0.3.9"
+   "sha256": "d9a0e2fef63f302f93908f44280403412569a8b293f5cde9b8a63cb8ef604c27",
+   "size": 838341,
+   "version": "0.3.10"
   },
   {
    "file": "zips/script.frogtv.report/script.frogtv.report-0.1.1.zip",
@@ -161,12 +177,28 @@
    "version": "0.1.1"
   },
   {
-   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.3.zip",
+   "file": "zips/script.frogtv.search/script.frogtv.search-0.1.0.zip",
+   "id": "script.frogtv.search",
+   "install": true,
+   "sha256": "15362fe8ce93dc440d0d06ecf4436ac4132488e51ac9ae08067098eb491ba6e0",
+   "size": 44744,
+   "version": "0.1.0"
+  },
+  {
+   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.5.zip",
    "id": "script.frogtv.setup",
    "install": true,
-   "sha256": "a8e117559b29c2eceae9effb1f876e95d313256e40a55b17942f501df243d200",
-   "size": 185061,
-   "version": "0.2.3"
+   "sha256": "2a81e252030d422a5ad1d41144362dd1e76dc5136577de1a04aa698af46995c5",
+   "size": 185890,
+   "version": "0.2.5"
+  },
+  {
+   "file": "zips/script.frogtv.sleeptimer/script.frogtv.sleeptimer-0.1.0.zip",
+   "id": "script.frogtv.sleeptimer",
+   "install": true,
+   "sha256": "c871549d63166d9a19e86f8f1bb771b47af8de948361893f790d5a58c59a0a41",
+   "size": 29072,
+   "version": "0.1.0"
   },
   {
    "file": "zips/script.frogtv.spotify/script.frogtv.spotify-0.3.3.zip",
@@ -175,6 +207,14 @@
    "sha256": "94b4cef5d07bceedab7778dcf1635f684221b5f54a42384329755537e36b009b",
    "size": 167208,
    "version": "0.3.3"
+  },
+  {
+   "file": "zips/script.frogtv.usb/script.frogtv.usb-0.1.0.zip",
+   "id": "script.frogtv.usb",
+   "install": true,
+   "sha256": "35815d848c19d1c5429214ecd4b6099d76b5817ed515ca14005289838e9a525b",
+   "size": 39610,
+   "version": "0.1.0"
   },
   {
    "file": "zips/script.module.pyqrcode/script.module.pyqrcode-1.2.1.zip",
@@ -209,16 +249,16 @@
    "version": "0.1.9"
   },
   {
-   "file": "zips/skin.frogtv/skin.frogtv-0.4.4.zip",
+   "file": "zips/skin.frogtv/skin.frogtv-0.4.6.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "c12724b69d27313fc7f6a326440444dbc624fc1853a9818e8be8625f3316e5f1",
-   "size": 5328722,
-   "version": "0.4.4"
+   "sha256": "8cf2bba89b69bbd244fd20ae3b53a46873d36e9c899ebf030fee8fad5f7d36fb",
+   "size": 5335366,
+   "version": "0.4.6"
   }
  ],
  "channel": "dev",
  "format": 1,
- "published": "2026-12-21T18:07:01Z",
- "serial": 60
+ "published": "2026-12-22T23:49:09Z",
+ "serial": 68
 }
