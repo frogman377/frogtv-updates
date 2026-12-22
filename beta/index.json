@@ -17,12 +17,12 @@
    "version": "0.1.2"
   },
   {
-   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.2.0.zip",
+   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.2.1.zip",
    "id": "plugin.video.frogflix",
    "install": false,
-   "sha256": "a7245220986061996623b916ec6f3f3495bc583e730e83a5260b9699efd0b650",
-   "size": 107022,
-   "version": "0.2.0"
+   "sha256": "04ed43e70bf7817aaf5dee60a2b7135644e6219682260f84c4f3376272742851",
+   "size": 117994,
+   "version": "0.2.1"
   },
   {
    "file": "zips/plugin.video.frogtv.news/plugin.video.frogtv.news-0.2.2.zip",
@@ -235,6 +235,6 @@
  ],
  "channel": "beta",
  "format": 1,
- "published": "2026-12-22T21:11:26Z",
- "serial": 98
+ "published": "2026-12-22T21:18:06Z",
+ "serial": 99
 }
