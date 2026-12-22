@@ -9,11 +9,17 @@
 #                           makes screen N the main one (Sunshine shows the main screen), and
 #                           brings every window to it. While the TV shows it, Ctrl+Alt+Shift+Home
 #                           brings over windows that opened somewhere else.
-#   -Mode end               puts the main screen and every window back where they were.
+#   -Mode end               puts the main screen and every window back where they were. Each window
+#                           goes back to its place on its own screen. If Windows will not move the
+#                           screens back, what they were like is kept, and the next end tries again
+#                           (the end of the next stream, or this file run by hand with -Mode end).
 #
 # Other modes: list (this PC's screens, as JSON), gather (bring every window to the main screen
 # now), build (prepare the compiled part once), listen (the Ctrl+Alt+Shift+Home key; begin starts
 # it and end stops it).
+#
+# The screens are set the way Windows' own Settings does it, in one step; if Windows refuses that,
+# screen by screen. Either way the helper checks afterwards that the screens stand as asked.
 #
 # It never stops a stream: problems go to %LOCALAPPDATA%\FrogTV\screens.log and the TV then shows
 # the PC's main screen as it is.
@@ -35,6 +41,8 @@ $ScreensPath = Join-Path $Here 'screens.json'
 $KeyText = 'Ctrl+Alt+Shift+Home'
 #: Seconds the listener waits between checks that the stream it belongs to is still on.
 $ListenCheck = 15
+#: How many stream ends try to put the screens back before the record of how they were is dropped.
+$EndTries = 3
 
 $NativeSource = @'
 using System;
@@ -78,6 +86,10 @@ namespace FrogTVScreens
         public int Right;
         public int Bottom;
         public string Monitor = "";
+        public int MonitorX = int.MinValue;   // its screen's corner when the window was noted (MinValue: not known)
+        public int MonitorY = int.MinValue;
+        public int OriginX;                   // what Windows counted the normal place from at that time
+        public int OriginY;
     }
 
     public static class Screens
@@ -177,6 +189,17 @@ namespace FrogTVScreens
         static extern int ChangeDisplaySettingsEx(string device, ref DEVMODE info, IntPtr hwnd, uint flags, IntPtr param);
         [DllImport("user32.dll", CharSet = CharSet.Unicode, EntryPoint = "ChangeDisplaySettingsExW")]
         static extern int ApplyDisplaySettings(IntPtr device, IntPtr info, IntPtr hwnd, uint flags, IntPtr param);
+        // Windows' newer display calls. Their lists are handled as plain bytes: only a screen's place is
+        // changed in them, everything else goes back to Windows exactly as it came.
+        [DllImport("user32.dll")]
+        static extern int GetDisplayConfigBufferSizes(uint flags, out uint paths, out uint modes);
+        [DllImport("user32.dll")]
+        static extern int QueryDisplayConfig(uint flags, ref uint paths, [In, Out] byte[] pathList, ref uint modes,
+                                             [In, Out] byte[] modeList, IntPtr topology);
+        [DllImport("user32.dll")]
+        static extern int SetDisplayConfig(uint paths, [In] byte[] pathList, uint modes, [In] byte[] modeList, uint flags);
+        [DllImport("user32.dll")]
+        static extern int DisplayConfigGetDeviceInfo([In, Out] byte[] packet);
         [DllImport("user32.dll")]
         static extern bool EnumDisplayMonitors(IntPtr dc, IntPtr clip, MonitorEnumProc callback, IntPtr data);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
@@ -242,6 +265,25 @@ namespace FrogTVScreens
         const uint CDS_UPDATEREGISTRY = 0x1;
         const uint CDS_SET_PRIMARY = 0x10;
         const uint CDS_NORESET = 0x10000000;
+        const uint QDC_ONLY_ACTIVE_PATHS = 0x2;
+        const uint QDC_VIRTUAL_MODE_AWARE = 0x10;
+        const uint SDC_USE_SUPPLIED_DISPLAY_CONFIG = 0x20;
+        const uint SDC_APPLY = 0x80;
+        const uint SDC_SAVE_TO_DATABASE = 0x200;
+        const uint SDC_VIRTUAL_MODE_AWARE = 0x8000;
+        const int ERROR_INSUFFICIENT_BUFFER = 122;
+        const int PATH_BYTES = 72;            // sizeof(DISPLAYCONFIG_PATH_INFO)
+        const int MODE_BYTES = 64;            // sizeof(DISPLAYCONFIG_MODE_INFO)
+        const int MODE_ID = 4;                //   .id
+        const int MODE_ADAPTER = 8;           //   .adapterId (8 bytes)
+        const int MODE_SOURCE_X = 28;         //   .sourceMode.position.x
+        const int MODE_SOURCE_Y = 32;         //   .sourceMode.position.y
+        const int MODE_IS_SOURCE = 1;         // DISPLAYCONFIG_MODE_INFO_TYPE_SOURCE
+        const int NAME_BYTES = 84;            // sizeof(DISPLAYCONFIG_SOURCE_DEVICE_NAME)
+        const int NAME_ADAPTER = 8;           //   .header.adapterId
+        const int NAME_ID = 16;               //   .header.id
+        const int NAME_TEXT = 20;             //   .viewGdiDeviceName (32 UTF-16 characters)
+        const int GET_SOURCE_NAME = 1;        // DISPLAYCONFIG_DEVICE_INFO_GET_SOURCE_NAME
         const uint MONITOR_DEFAULTTONEAREST = 2;
         const int MONITORINFOF_PRIMARY = 1;
         const int GWL_STYLE = -16;
@@ -357,33 +399,165 @@ namespace FrogTVScreens
             return found.ToArray();
         }
 
-        //: Put the screens at these places, with "primary" as the main screen. "" when Windows took it.
-        public static string Apply(string[] gdi, int[] x, int[] y, string primary)
+        static int Find(string[] names, string name)
         {
-            Aware();
-            StringBuilder problems = new StringBuilder();
+            for (int i = 0; i < names.Length; i++)
+                if (string.Equals(names[i], name, StringComparison.OrdinalIgnoreCase)) return i;
+            return -1;
+        }
+
+        static void Put(byte[] bytes, int at, int value)
+        {
+            Buffer.BlockCopy(BitConverter.GetBytes(value), 0, bytes, at, 4);
+        }
+
+        //: Every screen in one step, the way Windows' own Settings does it: Windows takes all of it or
+        //: nothing. "" when Windows took it.
+        static string AtOnce(string[] gdi, int[] x, int[] y, bool virtualModes)
+        {
+            uint query = QDC_ONLY_ACTIVE_PATHS | (virtualModes ? QDC_VIRTUAL_MODE_AWARE : 0);
+            uint pathCount = 0, modeCount = 0;
+            byte[] paths = null, modes = null;
+            int result = ERROR_INSUFFICIENT_BUFFER;
+            for (int go = 0; go < 3 && result == ERROR_INSUFFICIENT_BUFFER; go++)   // the list can grow between the two calls
+            {
+                result = GetDisplayConfigBufferSizes(query, out pathCount, out modeCount);
+                if (result != 0) return "asking how many screens there are said " + result;
+                paths = new byte[(int)Math.Max(pathCount, 1) * PATH_BYTES];
+                modes = new byte[(int)Math.Max(modeCount, 1) * MODE_BYTES];
+                result = QueryDisplayConfig(query, ref pathCount, paths, ref modeCount, modes, IntPtr.Zero);
+            }
+            if (result != 0) return "asking where the screens are said " + result;
+            bool[] placed = new bool[gdi.Length];
+            for (int i = 0; i < (int)modeCount; i++)
+            {
+                int at = i * MODE_BYTES;
+                if (BitConverter.ToInt32(modes, at) != MODE_IS_SOURCE) continue;
+                byte[] packet = new byte[NAME_BYTES];
+                Put(packet, 0, GET_SOURCE_NAME);
+                Put(packet, 4, NAME_BYTES);
+                Buffer.BlockCopy(modes, at + MODE_ADAPTER, packet, NAME_ADAPTER, 8);
+                Buffer.BlockCopy(modes, at + MODE_ID, packet, NAME_ID, 4);
+                result = DisplayConfigGetDeviceInfo(packet);
+                if (result != 0) return "asking for a screen's name said " + result;
+                string name = Encoding.Unicode.GetString(packet, NAME_TEXT, NAME_BYTES - NAME_TEXT);
+                int zero = name.IndexOf('\0');
+                if (zero >= 0) name = name.Substring(0, zero);
+                int index = Find(gdi, name);
+                if (index < 0) return name + " was not given a place";
+                Put(modes, at + MODE_SOURCE_X, x[index]);
+                Put(modes, at + MODE_SOURCE_Y, y[index]);
+                placed[index] = true;
+            }
             for (int i = 0; i < gdi.Length; i++)
+                if (!placed[i]) return gdi[i] + " is not among Windows' screens";
+            uint flags = SDC_APPLY | SDC_USE_SUPPLIED_DISPLAY_CONFIG | SDC_SAVE_TO_DATABASE |
+                         (virtualModes ? SDC_VIRTUAL_MODE_AWARE : 0);
+            result = SetDisplayConfig(pathCount, paths, modeCount, modes, flags);
+            return result == 0 ? "" : "Windows said " + result;
+        }
+
+        //: Screen by screen, the older way, for when the one step is refused. The screen that becomes
+        //: the main one goes first. Named after the old main screen had been given its new place, a PC
+        //: with five screens and Windows 11 refused it and every screen after it (-1) and then changed
+        //: nothing at all; newer Windows 11 is known to be picky with these calls. "" when Windows took it.
+        static string OneByOne(string[] gdi, int[] x, int[] y)
+        {
+            int main = -1;
+            for (int i = 0; i < gdi.Length; i++)
+                if (x[i] == 0 && y[i] == 0) main = i;
+            List<int> order = new List<int>();
+            if (main >= 0) order.Add(main);
+            for (int i = 0; i < gdi.Length; i++)
+                if (i != main) order.Add(i);
+            StringBuilder problems = new StringBuilder();
+            foreach (int i in order)
             {
                 DEVMODE mode = NewMode();
                 if (!EnumDisplaySettings(gdi[i], ENUM_CURRENT_SETTINGS, ref mode))
                 {
-                    problems.Append(gdi[i] + " is gone; ");
+                    problems.Append(gdi[i] + " is gone, ");
                     continue;
                 }
                 mode.dmFields = DM_POSITION;
                 mode.dmPositionX = x[i];
                 mode.dmPositionY = y[i];
                 uint flags = CDS_UPDATEREGISTRY | CDS_NORESET;
-                if (string.Equals(gdi[i], primary, StringComparison.OrdinalIgnoreCase)) flags |= CDS_SET_PRIMARY;
+                if (i == main) flags |= CDS_SET_PRIMARY;
                 int result = ChangeDisplaySettingsEx(gdi[i], ref mode, IntPtr.Zero, flags, IntPtr.Zero);
-                if (result != 0) problems.Append(gdi[i] + " said " + result + "; ");
+                if (result != 0) problems.Append(gdi[i] + " said " + result + ", ");
             }
             int applied = ApplyDisplaySettings(IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, 0, IntPtr.Zero);
             if (applied != 0) problems.Append("applying said " + applied);
-            return problems.ToString();
+            return problems.ToString().TrimEnd(' ', ',');
+        }
+
+        //: True once the screens stand at these places, the one at 0,0 as the main screen.
+        public static bool Stands(string[] gdi, int[] x, int[] y, int milliseconds)
+        {
+            DateTime until = DateTime.UtcNow.AddMilliseconds(milliseconds);
+            while (true)
+            {
+                Display[] now = List();
+                bool all = true;
+                for (int i = 0; i < gdi.Length && all; i++)
+                {
+                    all = false;
+                    foreach (Display display in now)
+                    {
+                        if (!string.Equals(display.Gdi, gdi[i], StringComparison.OrdinalIgnoreCase)) continue;
+                        all = display.X == x[i] && display.Y == y[i] && display.Primary == (x[i] == 0 && y[i] == 0);
+                    }
+                }
+                if (all) return true;
+                if (DateTime.UtcNow >= until) return false;
+                Thread.Sleep(100);
+            }
+        }
+
+        //: Put the screens at these places; the one at 0,0 becomes the main screen. Every screen that is
+        //: part of the desktop has to be named. Says what was tried, ending in "ok" when the screens stand
+        //: as asked.
+        public static string SetLayout(string[] gdi, int[] x, int[] y)
+        {
+            Aware();
+            if (Stands(gdi, x, y, 0)) return "ok";
+            StringBuilder said = new StringBuilder();
+            for (int round = 0; round < 2; round++)
+            {
+                if (round > 0)
+                {
+                    Thread.Sleep(1500);
+                    said.Append("; again: ");
+                }
+                // 1. In one step, as Windows 10 and 11 describe their screens; if Windows refuses that
+                //    (Windows 7 and 8 do), as older Windows describes them.
+                string way = "in one step";
+                string problem;
+                try
+                {
+                    problem = AtOnce(gdi, x, y, true);
+                    if (problem.Length > 0)
+                    {
+                        said.Append(way + ": " + problem + "; ");
+                        way = "in one step, the older form";
+                        problem = AtOnce(gdi, x, y, false);
+                    }
+                }
+                catch (EntryPointNotFoundException) { problem = "this Windows cannot"; }
+                catch (DllNotFoundException) { problem = "this Windows cannot"; }
+                if (problem.Length == 0 && Stands(gdi, x, y, 3000)) return said + way + ": ok";
+                said.Append(way + ": " + (problem.Length > 0 ? problem : "Windows took it, but the screens did not move") + "; ");
+                // 2. Screen by screen.
+                problem = OneByOne(gdi, x, y);
+                if (Stands(gdi, x, y, problem.Length == 0 ? 3000 : 500)) return said + "screen by screen: ok";
+                said.Append("screen by screen: " + (problem.Length > 0 ? problem : "Windows took it, but the screens did not move"));
+            }
+            return said.ToString();
         }
 
         //: Make this screen the main one, keeping the screens where they are relative to each other.
+        //: Says how it went, as SetLayout does.
         public static string MakePrimary(string gdi)
         {
             Display[] displays = List();
@@ -391,7 +565,6 @@ namespace FrogTVScreens
             foreach (Display display in displays)
                 if (string.Equals(display.Gdi, gdi, StringComparison.OrdinalIgnoreCase)) target = display;
             if (target == null) return gdi + " is not part of the desktop";
-            if (target.Primary && target.X == 0 && target.Y == 0) return "";
             string[] names = new string[displays.Length];
             int[] xs = new int[displays.Length];
             int[] ys = new int[displays.Length];
@@ -401,7 +574,7 @@ namespace FrogTVScreens
                 xs[i] = displays[i].X - target.X;
                 ys[i] = displays[i].Y - target.Y;
             }
-            return Apply(names, xs, ys, target.Gdi);
+            return SetLayout(names, xs, ys);
         }
 
         public static string PrimaryGdi()
@@ -583,6 +756,13 @@ namespace FrogTVScreens
                                             : MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
             MonitorData data = Describe(monitor);
             win.Monitor = data == null ? "" : data.Gdi;
+            if (data != null)
+            {
+                win.MonitorX = data.Bounds.Left;
+                win.MonitorY = data.Bounds.Top;
+            }
+            win.OriginX = origin.X;
+            win.OriginY = origin.Y;
             return win;
         }
 
@@ -679,15 +859,46 @@ namespace FrogTVScreens
             Restack(handles);
         }
 
+        //: How far the window's screen has moved since the window was noted. Places are kept relative to
+        //: the window's own screen, so a window goes back to its screen wherever that screen stands now,
+        //: also when the main screen could not be put back.
+        static POINT Moved(Win saved)
+        {
+            POINT moved = new POINT();
+            if (saved.MonitorX == int.MinValue || saved.MonitorY == int.MinValue) return moved;
+            foreach (MonitorData monitor in Monitors())
+            {
+                if (!string.Equals(monitor.Gdi, saved.Monitor, StringComparison.OrdinalIgnoreCase)) continue;
+                moved.X = monitor.Bounds.Left - saved.MonitorX;
+                moved.Y = monitor.Bounds.Top - saved.MonitorY;
+            }
+            return moved;
+        }
+
+        static bool IsSame(IntPtr hwnd, Win saved)
+        {
+            if (!IsWindow(hwnd)) return false;
+            uint process;
+            GetWindowThreadProcessId(hwnd, out process);
+            return (int)process == saved.ProcessId && ClassOf(hwnd) == saved.ClassName;
+        }
+
         //: Put a window back exactly as it was. False when it is gone (or the handle now belongs to another window).
         public static bool Restore(Win saved)
         {
             Aware();
             IntPtr hwnd = new IntPtr(saved.Handle);
-            if (!IsWindow(hwnd)) return false;
-            uint process;
-            GetWindowThreadProcessId(hwnd, out process);
-            if ((int)process != saved.ProcessId || ClassOf(hwnd) != saved.ClassName) return false;
+            if (!IsSame(hwnd, saved)) return false;
+            POINT moved = Moved(saved);
+            // The normal place counts from the main screen's work area: as it was then, as it is now.
+            int dx = moved.X;
+            int dy = moved.Y;
+            if (saved.MonitorX != int.MinValue)
+            {
+                POINT origin = WorkspaceOrigin();
+                dx += saved.OriginX - origin.X;
+                dy += saved.OriginY - origin.Y;
+            }
             WINDOWPLACEMENT placement = NewPlacement();
             placement.flags = saved.Flags;
             placement.showCmd = saved.State == 1 ? SW_SHOWMINNOACTIVE : SW_SHOWNOACTIVATE;
@@ -695,17 +906,38 @@ namespace FrogTVScreens
             placement.ptMinPosition.Y = saved.MinY;
             placement.ptMaxPosition.X = saved.MaxX;
             placement.ptMaxPosition.Y = saved.MaxY;
-            placement.rcNormalPosition.Left = saved.NormalLeft;
-            placement.rcNormalPosition.Top = saved.NormalTop;
-            placement.rcNormalPosition.Right = saved.NormalRight;
-            placement.rcNormalPosition.Bottom = saved.NormalBottom;
+            placement.rcNormalPosition.Left = saved.NormalLeft + dx;
+            placement.rcNormalPosition.Top = saved.NormalTop + dy;
+            placement.rcNormalPosition.Right = saved.NormalRight + dx;
+            placement.rcNormalPosition.Bottom = saved.NormalBottom + dy;
             bool done = Place(hwnd, placement, saved.State == 2);
             if (saved.Snapped)
             {
-                SetWindowPos(hwnd, IntPtr.Zero, saved.Left, saved.Top, saved.Right - saved.Left, saved.Bottom - saved.Top,
-                             SWP_NOZORDER | SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_ASYNCWINDOWPOS);
+                SetWindowPos(hwnd, IntPtr.Zero, saved.Left + moved.X, saved.Top + moved.Y, saved.Right - saved.Left,
+                             saved.Bottom - saved.Top, SWP_NOZORDER | SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_ASYNCWINDOWPOS);
             }
             return done;
+        }
+
+        //: True when the window is where it was noted: same state, same screen, same place on that screen.
+        //: Also true for a window that is gone, since nothing more can be done for it.
+        public static bool InPlace(Win saved)
+        {
+            Aware();
+            IntPtr hwnd = new IntPtr(saved.Handle);
+            if (!IsSame(hwnd, saved)) return true;
+            int state = IsIconic(hwnd) ? 1 : (IsZoomed(hwnd) ? 2 : 0);
+            if (state != saved.State) return false;
+            if (state == 1 || saved.Monitor.Length == 0) return true;
+            MonitorData now = Describe(MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST));
+            if (now == null) return true;
+            if (!string.Equals(now.Gdi, saved.Monitor, StringComparison.OrdinalIgnoreCase)) return false;
+            if (state == 2 || saved.MonitorX == int.MinValue) return true;
+            POINT moved = Moved(saved);
+            RECT rect;
+            if (!GetWindowRect(hwnd, out rect)) return true;
+            return Math.Abs(rect.Left - saved.Left - moved.X) <= 2 && Math.Abs(rect.Top - saved.Top - moved.Y) <= 2 &&
+                   Math.Abs(rect.Right - saved.Right - moved.X) <= 2 && Math.Abs(rect.Bottom - saved.Bottom - moved.Y) <= 2;
         }
 
         //: Minutes since 1970 at which Windows started, to tell a saved session from before a restart.
@@ -765,6 +997,9 @@ function Import-Native {
     if (-not (Test-Path $dll)) {
         try {
             Add-Type -TypeDefinition $NativeSource -Language CSharp -OutputAssembly $dll -OutputType Library -ErrorAction Stop
+            # The compiled parts of earlier versions of this file are of no use any more.
+            Get-ChildItem -Path $Here -Filter ('frogtv-screens-*-{0}.dll' -f $edition.ToLowerInvariant()) -ErrorAction SilentlyContinue |
+                Where-Object { $_.FullName -ne $dll } | Remove-Item -Force -ErrorAction SilentlyContinue
         } catch {
             Write-Log "could not keep the compiled part in $dll ($($_.Exception.Message)); compiling it each time"
         }
@@ -785,7 +1020,7 @@ function Save-Json($Data, [string]$Path) {
 
 function Read-Json([string]$Path) {
     if (-not (Test-Path $Path)) { return $null }
-    try { return (Get-Content -Raw $Path | ConvertFrom-Json) } catch { return $null }
+    try { return (Get-Content -Raw -Encoding UTF8 $Path | ConvertFrom-Json) } catch { return $null }
 }
 
 # One helper at a time changes the session file (begin, end and the key can overlap).
@@ -803,7 +1038,8 @@ function Unlock-Session($Lock) {
 }
 
 $WinFields = 'Handle', 'ProcessId', 'ClassName', 'State', 'Snapped', 'Flags', 'MinX', 'MinY', 'MaxX', 'MaxY',
-             'NormalLeft', 'NormalTop', 'NormalRight', 'NormalBottom', 'Left', 'Top', 'Right', 'Bottom', 'Monitor'
+             'NormalLeft', 'NormalTop', 'NormalRight', 'NormalBottom', 'Left', 'Top', 'Right', 'Bottom', 'Monitor',
+             'MonitorX', 'MonitorY', 'OriginX', 'OriginY'
 
 function ConvertFrom-Win($Win) {
     $copy = [ordered]@{}
@@ -863,33 +1099,98 @@ function Stop-Listener($State) {
 
 function Get-UnixTime { return [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() / 1000 }
 
+# Where the screens that are connected now stood when the session began: one entry per screen, with
+# the place it goes back to. Nothing when the main screen of then is not connected now.
+function Get-OldLayout($State) {
+    $layout = @($State.layout)
+    $pairs = @(foreach ($display in @([FrogTVScreens.Screens]::List())) {
+        $was = $layout | Where-Object { $_.key -and $_.key -eq $display.Key } | Select-Object -First 1
+        if (-not $was) { $was = $layout | Where-Object { $_.gdi -eq $display.Gdi } | Select-Object -First 1 }
+        [pscustomobject]@{ gdi = $display.Gdi; x = $display.X; y = $display.Y; was = $was; wantX = 0; wantY = 0 }
+    })
+    $main = $pairs | Where-Object { $_.was -and $_.was.primary } | Select-Object -First 1
+    if (-not $main) { return $null }
+    foreach ($pair in $pairs) {
+        if ($pair.was) {
+            $pair.wantX = [int]$pair.was.x
+            $pair.wantY = [int]$pair.was.y
+        } else {   # connected since then: it stays where it is beside the main screen
+            $pair.wantX = $pair.x - $main.x
+            $pair.wantY = $pair.y - $main.y
+        }
+    }
+    return $pairs
+}
+
+# Which Windows this is, for the log lines about something that did not work.
+function Get-WindowsText {
+    try { return 'Windows ' + [Environment]::OSVersion.Version.ToString() } catch { return 'Windows ?' }
+}
+
+function Get-LayoutText {
+    $parts = foreach ($display in @([FrogTVScreens.Screens]::List())) {
+        '{0} at {1},{2}{3}' -f ($display.Gdi -replace '^\\\\\.\\', ''), $display.X, $display.Y, $(if ($display.Primary) { ' (main)' } else { '' })
+    }
+    return ($parts -join '; ')
+}
+
 # Puts the screens (and, when the session is from this Windows start, every window) back.
+# Afterwards $script:ScreensBack says whether the screens stand as they did before the stream.
 function Undo-Session($State, [bool]$Windows) {
     Stop-Listener $State
-    $layout = @($State.layout)
-    $now = @([FrogTVScreens.Screens]::List())
-    $differs = $false
-    foreach ($screen in $layout) {
-        $current = $now | Where-Object { $_.Gdi -eq $screen.gdi } | Select-Object -First 1
-        if (-not $current -or $current.X -ne $screen.x -or $current.Y -ne $screen.y -or $current.Primary -ne $screen.primary) { $differs = $true }
-    }
-    if ($differs -and $layout.Count -gt 0) {
-        $primary = ($layout | Where-Object { $_.primary } | Select-Object -First 1).gdi
-        $problem = [FrogTVScreens.Screens]::Apply([string[]]@($layout | ForEach-Object { $_.gdi }),
-                                                   [int[]]@($layout | ForEach-Object { $_.x }),
-                                                   [int[]]@($layout | ForEach-Object { $_.y }), [string]$primary)
-        if ($problem) { Write-Log "screens not all put back: $problem" }
-        if (-not [FrogTVScreens.Screens]::WaitForPrimary([string]$primary, 4000)) { Write-Log "$primary is not the main screen again yet" }
-        Start-Sleep -Milliseconds 300   # Windows moves the taskbar and windows around for a moment
+    $script:ScreensBack = $true
+    $wanted = Get-OldLayout $State
+    if ($null -eq $wanted) {
+        if (@($State.layout).Count -gt 0) {
+            Write-Log 'the main screen from before the stream is not connected now; the screens stay as they are'
+        }
+    } else {
+        $wanted = @($wanted)
+        $names = [string[]]@($wanted | ForEach-Object { $_.gdi })
+        $xs = [int[]]@($wanted | ForEach-Object { $_.wantX })
+        $ys = [int[]]@($wanted | ForEach-Object { $_.wantY })
+        if (-not [FrogTVScreens.Screens]::Stands($names, $xs, $ys, 0)) {
+            $report = [FrogTVScreens.Screens]::SetLayout($names, $xs, $ys)
+            $script:ScreensBack = [FrogTVScreens.Screens]::Stands($names, $xs, $ys, 0)
+            if ($script:ScreensBack) {
+                Write-Log "the screens are back as they were ($report)"
+            } else {
+                $asked = (0..($names.Count - 1) | ForEach-Object {
+                    '{0} at {1},{2}' -f ($names[$_] -replace '^\\\\\.\\', ''), $xs[$_], $ys[$_] }) -join '; '
+                Write-Log "the screens are NOT back as they were ($report). Asked for: $asked. They are: $(Get-LayoutText). $(Get-WindowsText)"
+            }
+            Start-Sleep -Milliseconds 300   # Windows moves the taskbar and windows around for a moment
+        }
     }
     if (-not $Windows) { return }
+    # Each window goes back to its place on its own screen, wherever that screen stands now.
     $saved = @($State.windows)
-    $back = 0
+    $back = New-Object Collections.ArrayList
     for ($i = $saved.Count - 1; $i -ge 0; $i--) {   # bottom window first, the top one ends on top
-        try { if ([FrogTVScreens.Screens]::Restore((Copy-Win $saved[$i]))) { $back += 1 } } catch { }
+        try {
+            $win = Copy-Win $saved[$i]
+            if ([FrogTVScreens.Screens]::Restore($win)) { [void]$back.Add($win) }
+        } catch { }
     }
-    if ($back -gt 0) { [FrogTVScreens.Screens]::RestackHandles([long[]]@($saved | ForEach-Object { [long]$_.Handle })) }
-    Write-Log "put back $back of $($saved.Count) windows"
+    $text = "put back $($back.Count) of $($saved.Count) windows"
+    if ($back.Count -gt 0) {
+        $order = [long[]]@($saved | ForEach-Object { [long]$_.Handle })
+        [FrogTVScreens.Screens]::RestackHandles($order)
+        # Windows places a window a moment after it is asked to. What is not in its place then gets a second go.
+        Start-Sleep -Milliseconds 250
+        $late = @($back | Where-Object { -not [FrogTVScreens.Screens]::InPlace($_) })
+        if ($late.Count -gt 0) {
+            foreach ($win in $late) { try { [void][FrogTVScreens.Screens]::Restore($win) } catch { } }
+            [FrogTVScreens.Screens]::RestackHandles($order)
+            Start-Sleep -Milliseconds 300
+            $astray = @($late | Where-Object { -not [FrogTVScreens.Screens]::InPlace($_) })
+            $text += "; $($late.Count) needed a second go"
+            if ($astray.Count -gt 0) {
+                $text += '; not where they were: ' + ((@($astray | ForEach-Object { $_.ClassName }) | Select-Object -First 8) -join ', ')
+            }
+        }
+    }
+    Write-Log $text
 }
 
 # Adds the windows the session does not know yet, as they are now, so "end" can put them back.
@@ -936,10 +1237,14 @@ function Invoke-Begin {
         $state.session = [guid]::NewGuid().ToString('N')
         Save-Json $state $StatePath
 
+        $how = 'it is the main screen'
         if (-not $target.Primary) {
-            $problem = [FrogTVScreens.Screens]::MakePrimary($target.Gdi)
-            if ($problem) { Write-Log "making $($target.Gdi) the main screen: $problem" }
-            if (-not [FrogTVScreens.Screens]::WaitForPrimary($target.Gdi, 4000)) { Write-Log "$($target.Gdi) did not become the main screen" }
+            $how = [string][FrogTVScreens.Screens]::MakePrimary($target.Gdi)
+            $wait = if ($how -match 'ok$') { 4000 } else { 0 }
+            if (-not [FrogTVScreens.Screens]::WaitForPrimary($target.Gdi, $wait)) {
+                Write-Log "$($target.Gdi) did not become the main screen ($how); showing the main screen as it is. $(Get-WindowsText)"
+                $how = 'not made the main screen'
+            }
             Start-Sleep -Milliseconds 400   # Windows moves the taskbar and windows around for a moment
         }
         $moved = [FrogTVScreens.Screens]::Gather([FrogTVScreens.Screens]::PrimaryGdi())
@@ -956,7 +1261,7 @@ function Invoke-Begin {
         $state.listener = $listener.Id
         $state.listener_started = (Get-UnixTime)
         Save-Json $state $StatePath
-        Write-Log ("showing screen {0} ({1}); moved {2} windows; {3:N1} s" -f $Screen, $target.Gdi, $moved, ((Get-Date) - $started).TotalSeconds)
+        Write-Log ("showing screen {0} ({1}; {4}); moved {2} windows; {3:N1} s" -f $Screen, $target.Gdi, $moved, ((Get-Date) - $started).TotalSeconds, $how)
     } finally {
         Unlock-Session $lock
     }
@@ -970,7 +1275,23 @@ function Invoke-End {
         if (-not $state) { Write-Log 'nothing to put back'; return }
         $sameStart = [math]::Abs([long]$state.boot - [FrogTVScreens.Screens]::BootMinutes()) -le 2
         Undo-Session $state $sameStart
-        Remove-Item -Force $StatePath -ErrorAction SilentlyContinue
+        $tries = 1
+        if ($state.PSObject.Properties['tries']) { $tries += [int]$state.tries }
+        if ($script:ScreensBack -or $tries -ge $EndTries) {
+            Remove-Item -Force $StatePath -ErrorAction SilentlyContinue
+            if (-not $script:ScreensBack) {
+                Write-Log "gave up after $tries tries; choose the main screen in Windows: Settings > System > Display"
+            }
+        } else {
+            # The record of how the screens were stays, so that it can be tried again: by the end of
+            # the next stream, or by running this file with -Mode end. The windows are done with.
+            $state | Add-Member -NotePropertyName tries -NotePropertyValue $tries -Force
+            $state.windows = @()
+            $state.listener = 0
+            $state.session = ''
+            Save-Json $state $StatePath
+            Write-Log 'kept the record of how the screens were; the end of the next stream tries again'
+        }
         Write-Log ("done; {0:N1} s" -f ((Get-Date) - $started).TotalSeconds)
     } finally {
         Unlock-Session $lock
