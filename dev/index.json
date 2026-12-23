@@ -137,12 +137,12 @@
    "version": "0.1.11"
   },
   {
-   "file": "zips/script.frogtv.livetv/script.frogtv.livetv-0.1.32.zip",
+   "file": "zips/script.frogtv.livetv/script.frogtv.livetv-0.1.33.zip",
    "id": "script.frogtv.livetv",
    "install": true,
-   "sha256": "bbec5a3c9bea8dd9403ea0596252ae9edf34ab5ad2adde80fb40b15b7339411a",
-   "size": 220210,
-   "version": "0.1.32"
+   "sha256": "29da218c25e60e16ffde2874629647e0b4124794c2a5b22a10616e5d1abad5b7",
+   "size": 220280,
+   "version": "0.1.33"
   },
   {
    "file": "zips/script.frogtv.photos/script.frogtv.photos-0.1.3.zip",
@@ -267,6 +267,6 @@
  ],
  "channel": "dev",
  "format": 1,
- "published": "2026-12-23T11:46:43Z",
- "serial": 119
+ "published": "2026-12-23T12:24:18Z",
+ "serial": 120
 }
