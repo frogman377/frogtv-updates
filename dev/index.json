@@ -65,12 +65,12 @@
    "version": "1.0.5"
   },
   {
-   "file": "zips/screensaver.frogtv/screensaver.frogtv-0.1.6.zip",
+   "file": "zips/screensaver.frogtv/screensaver.frogtv-0.1.7.zip",
    "id": "screensaver.frogtv",
    "install": true,
-   "sha256": "cf309968cc55d95dbdd9777902bffb5f1dc3af4a6ebfb6b12c340589fdbd4f7e",
-   "size": 68677,
-   "version": "0.1.6"
+   "sha256": "28f71ca5296b1fab1b218244791ad87fdf82c2ee42b07ce33c9b02df8c733718",
+   "size": 69883,
+   "version": "0.1.7"
   },
   {
    "file": "zips/script.frogtv.browser/script.frogtv.browser-0.1.14.zip",
@@ -267,6 +267,6 @@
  ],
  "channel": "dev",
  "format": 1,
- "published": "2026-12-23T20:54:10Z",
- "serial": 138
+ "published": "2026-12-23T21:01:40Z",
+ "serial": 139
 }
