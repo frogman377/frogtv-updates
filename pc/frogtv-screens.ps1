@@ -7,16 +7,22 @@
 #
 #   -Mode begin -Screen N   remembers which screen is the main one and where every window is,
 #                           makes screen N the main one (Sunshine shows the main screen), and
-#                           brings every window to it. While the TV shows it, Ctrl+Alt+Shift+Home
-#                           brings over windows that opened somewhere else.
+#                           brings every window to it. While the TV shows it, windows that open on
+#                           another screen are brought over too, and Ctrl+Alt+Shift+Home brings
+#                           over every window at once.
 #   -Mode end               puts the main screen and every window back where they were. Each window
-#                           goes back to its place on its own screen. If Windows will not move the
+#                           goes back to its place on its own screen, and for a few seconds more the
+#                           helper checks that the windows stay there. If Windows will not move the
 #                           screens back, what they were like is kept, and the next end tries again
 #                           (the end of the next stream, or this file run by hand with -Mode end).
 #
 # Other modes: list (this PC's screens, as JSON), gather (bring every window to the main screen
-# now), build (prepare the compiled part once), listen (the Ctrl+Alt+Shift+Home key; begin starts
-# it and end stops it).
+# now), build (prepare the compiled part once), listen (brings over windows that are on another
+# screen, and the Ctrl+Alt+Shift+Home key; begin starts it and end stops it), settle (the check
+# after the end; end starts it).
+#
+# Windows does not let a program move the windows of a program that runs as administrator: those
+# stay where they are, and the log names them.
 #
 # The screens are set the way Windows' own Settings does it, in one step; if Windows refuses that,
 # screen by screen. Either way the helper checks afterwards that the screens stand as asked.
@@ -25,22 +31,37 @@
 # the PC's main screen as it is.
 
 param(
-    [ValidateSet('list', 'begin', 'end', 'gather', 'build', 'listen')]
+    [ValidateSet('list', 'begin', 'end', 'gather', 'build', 'listen', 'settle')]
     [string]$Mode = 'list',
     [string]$Screen = '',
     [string]$Session = ''
 )
 
 $ErrorActionPreference = 'Stop'
+#: The Remote Desktop version this file came with; the log says it, so that a log tells which helper wrote it.
+$HelperVersion = '0.3.12'
 $Here = if ($PSScriptRoot) { $PSScriptRoot } else { Join-Path $env:ProgramData 'FrogTV' }
 $UserDir = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'FrogTV'
 if ($env:FROGTV_SCREENS_USER_DIR) { $UserDir = $env:FROGTV_SCREENS_USER_DIR }
 $StatePath = Join-Path $UserDir 'screens-session.json'
 $LogPath = Join-Path $UserDir 'screens.log'
+$AfterPath = Join-Path $UserDir 'screens-after.json'
 $ScreensPath = Join-Path $Here 'screens.json'
 $KeyText = 'Ctrl+Alt+Shift+Home'
 #: Seconds the listener waits between checks that the stream it belongs to is still on.
 $ListenCheck = 15
+#: The listener looks for windows that are not on the shown screen: every $FollowSoon milliseconds for
+#: the first $FollowSettle seconds (Windows and some programs still shuffle windows after the switch),
+#: then every $FollowLater milliseconds (windows that open on another screen).
+$FollowSoon = 1000
+$FollowSettle = 12
+$FollowLater = 2000
+if ($env:FROGTV_SCREENS_SETTLE) { $FollowSettle = [double]$env:FROGTV_SCREENS_SETTLE }   # tests only
+#: After the end of a stream the windows are looked at again, so many milliseconds after one another:
+#: Windows and some programs still move windows for a moment after the screens have changed. This runs
+#: beside the end, so that the end itself (which Sunshine waits for) stays short.
+$AfterLooks = 1000, 2000, 3000
+if ($env:FROGTV_SCREENS_AFTER) { $AfterLooks = @($env:FROGTV_SCREENS_AFTER -split ',' | ForEach-Object { [int]$_ }) }   # tests only
 #: How many stream ends try to put the screens back before the record of how they were is dropped.
 $EndTries = 3
 
@@ -90,6 +111,16 @@ namespace FrogTVScreens
         public int MonitorY = int.MinValue;
         public int OriginX;                   // what Windows counted the normal place from at that time
         public int OriginY;
+    }
+
+    //: What came of asking windows over to a screen.
+    public class Moves
+    {
+        public int Moved;                             // windows that were asked to move (-1: no such screen)
+        public int Total;                             // windows that were looked at
+        public string[] Names = new string[0];        // their programs, when the caller wants them for the log
+        public string[] Refused = new string[0];      // "program (why)": windows that Windows would not let this program move
+        public string[] Left = new string[0];         // "program [kind] (why)": windows on other screens that are left alone on purpose
     }
 
     public static class Screens
@@ -230,9 +261,9 @@ namespace FrogTVScreens
         static extern bool GetWindowRect(IntPtr hwnd, out RECT rect);
         [DllImport("user32.dll")]
         static extern bool GetWindowPlacement(IntPtr hwnd, ref WINDOWPLACEMENT placement);
-        [DllImport("user32.dll")]
+        [DllImport("user32.dll", SetLastError = true)]
         static extern bool SetWindowPlacement(IntPtr hwnd, ref WINDOWPLACEMENT placement);
-        [DllImport("user32.dll")]
+        [DllImport("user32.dll", SetLastError = true)]
         static extern bool SetWindowPos(IntPtr hwnd, IntPtr after, int x, int y, int width, int height, uint flags);
         [DllImport("user32.dll")]
         static extern bool ShowWindowAsync(IntPtr hwnd, int command);
@@ -254,6 +285,12 @@ namespace FrogTVScreens
         static extern bool SetProcessDPIAware();
         [DllImport("kernel32.dll")]
         static extern ulong GetTickCount64();
+        [DllImport("kernel32.dll")]
+        static extern IntPtr OpenProcess(uint access, bool inherit, uint processId);
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+        static extern bool QueryFullProcessImageName(IntPtr process, uint flags, StringBuilder name, ref uint size);
+        [DllImport("kernel32.dll")]
+        static extern bool CloseHandle(IntPtr handle);
 
         const uint EDD_GET_DEVICE_INTERFACE_NAME = 1;
         const int ATTACHED_TO_DESKTOP = 0x1;
@@ -272,6 +309,10 @@ namespace FrogTVScreens
         const uint SDC_SAVE_TO_DATABASE = 0x200;
         const uint SDC_VIRTUAL_MODE_AWARE = 0x8000;
         const int ERROR_INSUFFICIENT_BUFFER = 122;
+        const int ERROR_ACCESS_DENIED = 5;
+        const uint PROCESS_QUERY_LIMITED_INFORMATION = 0x1000;
+        const uint MONITOR_DEFAULTTONULL = 0;
+        const int MAX_ASKS = 3;               // how often one window is asked over to the shown screen
         const int PATH_BYTES = 72;            // sizeof(DISPLAYCONFIG_PATH_INFO)
         const int MODE_BYTES = 64;            // sizeof(DISPLAYCONFIG_MODE_INFO)
         const int MODE_ID = 4;                //   .id
@@ -291,6 +332,7 @@ namespace FrogTVScreens
         const int WS_CHILD = 0x40000000;
         const int WS_CAPTION = 0x00C00000;
         const int WS_EX_TOOLWINDOW = 0x80;
+        const int WS_EX_TRANSPARENT = 0x20;
         const int WS_EX_APPWINDOW = 0x40000;
         const int WS_EX_NOACTIVATE = 0x08000000;
         const uint GW_OWNER = 4;
@@ -645,32 +687,75 @@ namespace FrogTVScreens
             return name.ToString();
         }
 
-        //: The windows a person would call "my apps": what Alt+Tab shows, plus dialogs with a title bar.
-        static bool IsAppWindow(IntPtr hwnd, uint ownProcess)
+        //: Nothing for a window a person would call "my app" (what Alt+Tab shows, plus dialogs with a title
+        //: bar); otherwise why the helper leaves the window alone. The reasons that begin with "a " are the
+        //: ones a person might not expect: the log names such windows (LeftAlone).
+        static string Skip(IntPtr hwnd, uint ownProcess)
         {
-            if (!IsWindowVisible(hwnd)) return false;
+            if (!IsWindowVisible(hwnd)) return "hidden";
             uint process;
             GetWindowThreadProcessId(hwnd, out process);
-            if (process == ownProcess) return false;
+            if (process == ownProcess) return "own";
             int cloaked = 0;
             try
             {
-                if (DwmGetWindowAttribute(hwnd, DWMWA_CLOAKED, out cloaked, 4) == 0 && cloaked != 0) return false;
+                if (DwmGetWindowAttribute(hwnd, DWMWA_CLOAKED, out cloaked, 4) == 0 && cloaked != 0) return "cloaked";
             }
             catch (DllNotFoundException) { }
             int style = GetWindowLong(hwnd, GWL_STYLE);
             int extended = GetWindowLong(hwnd, GWL_EXSTYLE);
-            if ((style & WS_CHILD) != 0) return false;
-            bool appWindow = (extended & WS_EX_APPWINDOW) != 0;
-            if (!appWindow && (extended & (WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE)) != 0) return false;
-            if (!appWindow && GetWindow(hwnd, GW_OWNER) != IntPtr.Zero && (style & WS_CAPTION) != WS_CAPTION) return false;
-            if (Array.IndexOf(ShellClasses, ClassOf(hwnd)) >= 0) return false;
+            if ((style & WS_CHILD) != 0) return "child";
+            if (Array.IndexOf(ShellClasses, ClassOf(hwnd)) >= 0) return "shell";
             if (!IsIconic(hwnd))
             {
                 RECT rect;
-                if (!GetWindowRect(hwnd, out rect) || rect.Right - rect.Left < 8 || rect.Bottom - rect.Top < 8) return false;
+                if (!GetWindowRect(hwnd, out rect) || rect.Right - rect.Left < 8 || rect.Bottom - rect.Top < 8) return "tiny";
             }
-            return true;
+            if ((extended & WS_EX_APPWINDOW) != 0) return "";
+            if ((extended & WS_EX_TOOLWINDOW) != 0) return "a tool window";
+            if ((extended & WS_EX_NOACTIVATE) != 0) return "a window that never takes the keyboard";
+            if (GetWindow(hwnd, GW_OWNER) != IntPtr.Zero && (style & WS_CAPTION) != WS_CAPTION) return "a pop-up without a title bar";
+            return "";
+        }
+
+        static bool IsAppWindow(IntPtr hwnd, uint ownProcess)
+        {
+            return Skip(hwnd, ownProcess).Length == 0;
+        }
+
+        //: For the log: windows that can be seen on another screen than this one and that the helper leaves
+        //: alone on purpose (tool windows, pop-ups without a title bar), the biggest first.
+        static string[] LeftAlone(MonitorData target)
+        {
+            uint own = (uint)System.Diagnostics.Process.GetCurrentProcess().Id;
+            List<KeyValuePair<long, string>> found = new List<KeyValuePair<long, string>>();
+            EnumWindowsProc callback = delegate(IntPtr hwnd, IntPtr data)
+            {
+                try
+                {
+                    string why = Skip(hwnd, own);
+                    RECT rect;
+                    if (!why.StartsWith("a ", StringComparison.Ordinal) || IsIconic(hwnd) || !GetWindowRect(hwnd, out rect)) return true;
+                    // A see-through sheet over the screen that clicks pass through (overlays) is nobody's app window.
+                    if ((GetWindowLong(hwnd, GWL_EXSTYLE) & WS_EX_TRANSPARENT) != 0) return true;
+                    long width = rect.Right - rect.Left;
+                    long height = rect.Bottom - rect.Top;
+                    if (width < 100 || height < 50) return true;
+                    MonitorData on = Describe(MonitorFromWindow(hwnd, MONITOR_DEFAULTTONULL));
+                    if (on == null || string.Equals(on.Gdi, target.Gdi, StringComparison.OrdinalIgnoreCase)) return true;
+                    string name = NameOf(hwnd);
+                    string kind = ClassOf(hwnd);
+                    found.Add(new KeyValuePair<long, string>(width * height, (name == kind ? name : name + " [" + kind + "]") + " (" + why + ")"));
+                }
+                catch (Exception) { }
+                return true;
+            };
+            EnumWindows(callback, IntPtr.Zero);
+            GC.KeepAlive(callback);
+            found.Sort(delegate(KeyValuePair<long, string> a, KeyValuePair<long, string> b) { return b.Key.CompareTo(a.Key); });
+            List<string> names = new List<string>();
+            foreach (KeyValuePair<long, string> item in found) names.Add(item.Value);
+            return names.ToArray();
         }
 
         static List<IntPtr> AppWindows()
@@ -784,18 +869,29 @@ namespace FrogTVScreens
             return found.ToArray();
         }
 
+        //: Windows' answer when it last refused to place a window (5: it does not let this program touch
+        //: that window, as with programs that run as administrator).
+        static int refusal;
+
+        static string Reason()
+        {
+            return refusal == ERROR_ACCESS_DENIED ? "it runs as administrator" : "Windows said " + refusal;
+        }
+
         static bool Place(IntPtr hwnd, WINDOWPLACEMENT placement, bool maximise)
         {
             placement.flags = (placement.flags & WPF_RESTORETOMAXIMIZED) | WPF_ASYNCWINDOWPLACEMENT;
             bool done = SetWindowPlacement(hwnd, ref placement);
-            if (maximise) ShowWindowAsync(hwnd, SW_MAXIMIZE);
+            refusal = done ? 0 : Marshal.GetLastWin32Error();
+            if (maximise && done) ShowWindowAsync(hwnd, SW_MAXIMIZE);
             return done;
         }
 
-        static bool MoveTo(IntPtr hwnd, MonitorData target, POINT origin)
+        //: 1: the window was asked to go to that screen, 0: it is there already (or gone), -1: Windows refused.
+        static int MoveTo(IntPtr hwnd, MonitorData target, POINT origin)
         {
             Win win = Read(hwnd, origin);
-            if (win == null || string.Equals(win.Monitor, target.Gdi, StringComparison.OrdinalIgnoreCase)) return false;
+            if (win == null || string.Equals(win.Monitor, target.Gdi, StringComparison.OrdinalIgnoreCase)) return 0;
             MonitorData source = null;
             foreach (MonitorData monitor in Monitors())
                 if (string.Equals(monitor.Gdi, win.Monitor, StringComparison.OrdinalIgnoreCase)) source = monitor;
@@ -808,8 +904,10 @@ namespace FrogTVScreens
                 actual.Right = win.Right;
                 actual.Bottom = win.Bottom;
                 RECT goal = Fit(actual, source.Work, target.Work);
-                return SetWindowPos(hwnd, IntPtr.Zero, goal.Left, goal.Top, goal.Right - goal.Left, goal.Bottom - goal.Top,
-                                    SWP_NOZORDER | SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_ASYNCWINDOWPOS);
+                bool asked = SetWindowPos(hwnd, IntPtr.Zero, goal.Left, goal.Top, goal.Right - goal.Left, goal.Bottom - goal.Top,
+                                          SWP_NOZORDER | SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_ASYNCWINDOWPOS);
+                refusal = asked ? 0 : Marshal.GetLastWin32Error();
+                return asked ? 1 : -1;
             }
             WINDOWPLACEMENT placement = NewPlacement();
             GetWindowPlacement(hwnd, ref placement);
@@ -817,27 +915,174 @@ namespace FrogTVScreens
             placement.rcNormalPosition = Shift(Fit(normal, source.Work, target.Work), -origin.X, -origin.Y);
             // A maximised window is first put down, not maximised, on the new screen and then maximised there.
             placement.showCmd = win.State == 1 ? SW_SHOWMINNOACTIVE : SW_SHOWNOACTIVATE;
-            return Place(hwnd, placement, win.State == 2);
+            return Place(hwnd, placement, win.State == 2) ? 1 : -1;
         }
 
-        //: Bring every app window to this screen. Returns how many were moved (-1: no such screen).
-        public static int Gather(string gdi)
+        static Dictionary<uint, string> programs = new Dictionary<uint, string>();
+
+        //: The program a window belongs to, as Task Manager names it ("chrome"); the kind of window when
+        //: Windows does not say.
+        static string NameOf(IntPtr hwnd)
+        {
+            uint process;
+            GetWindowThreadProcessId(hwnd, out process);
+            string name;
+            if (!programs.TryGetValue(process, out name))
+            {
+                name = "";
+                try
+                {
+                    IntPtr handle = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, process);
+                    if (handle != IntPtr.Zero)
+                    {
+                        try
+                        {
+                            StringBuilder path = new StringBuilder(1024);
+                            uint size = (uint)path.Capacity;
+                            if (QueryFullProcessImageName(handle, 0, path, ref size)) name = path.ToString();
+                        }
+                        finally { CloseHandle(handle); }
+                    }
+                }
+                catch (Exception) { }
+                name = name.Substring(name.LastIndexOfAny(new char[] { '\\', '/' }) + 1);
+                if (name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) name = name.Substring(0, name.Length - 4);
+                programs[process] = name;
+            }
+            return name.Length > 0 ? name : ClassOf(hwnd);
+        }
+
+        static string KeyOf(IntPtr hwnd)
+        {
+            uint process;
+            GetWindowThreadProcessId(hwnd, out process);
+            return hwnd.ToInt64() + ":" + process;
+        }
+
+        //: How often each window has been asked over to the shown screen, and which windows have been seen
+        //: on it. The listener keeps these for as long as its stream lasts.
+        static Dictionary<string, int> asked = new Dictionary<string, int>();
+        static Dictionary<string, bool> seen = new Dictionary<string, bool>();
+        //: Windows that have been asked as often as they will be and are still on another screen: the ones
+        //: the log has been told about, and the ones it has yet to be told about.
+        static Dictionary<string, bool> told = new Dictionary<string, bool>();
+        static List<string> stuck = new List<string>();
+
+        //: Ask windows over to this screen: these ones, or every app window. With "named", the result
+        //: carries the programs of the windows that were asked.
+        static Moves BringTo(string gdi, List<IntPtr> some, bool named)
         {
             Aware();
+            Moves moves = new Moves();
             MonitorData target = null;
             foreach (MonitorData monitor in Monitors())
                 if (string.Equals(monitor.Gdi, gdi, StringComparison.OrdinalIgnoreCase)) target = monitor;
-            if (target == null) return -1;
+            if (target == null)
+            {
+                moves.Moved = -1;
+                return moves;
+            }
             POINT origin = WorkspaceOrigin();
-            List<IntPtr> windows = AppWindows();
-            int moved = 0;
+            List<IntPtr> order = AppWindows();
+            List<IntPtr> windows = some ?? order;
+            moves.Total = windows.Count;
+            List<string> names = new List<string>();
+            List<string> refused = new List<string>();
             // Bottom window first, then the order is put back, so the window that was on top stays on top.
             for (int i = windows.Count - 1; i >= 0; i--)
             {
-                try { if (MoveTo(windows[i], target, origin)) moved++; } catch (Exception) { }
+                int result = 0;
+                try { result = MoveTo(windows[i], target, origin); } catch (Exception) { }
+                if (result == 0) continue;
+                string key = KeyOf(windows[i]);
+                int times;
+                asked.TryGetValue(key, out times);
+                if (result > 0)
+                {
+                    asked[key] = times + 1;
+                    moves.Moved++;
+                    if (named) names.Add(NameOf(windows[i]));
+                }
+                else
+                {
+                    asked[key] = MAX_ASKS;      // asking again would be refused again
+                    told[key] = true;
+                    refused.Add(NameOf(windows[i]) + " (" + Reason() + ")");
+                }
             }
-            if (moved > 0) Restack(windows);
-            return moved;
+            if (moves.Moved > 0) Restack(order);
+            moves.Names = names.ToArray();
+            moves.Refused = refused.ToArray();
+            if (some == null)
+            {
+                try { moves.Left = LeftAlone(target); } catch (Exception) { }
+            }
+            return moves;
+        }
+
+        //: Bring every app window to this screen.
+        public static Moves Gather(string gdi)
+        {
+            return BringTo(gdi, null, false);
+        }
+
+        //: The app windows that are not on this screen and should be asked over. While things settle after
+        //: the switch that is every such window: Windows and some programs put windows back for a moment.
+        //: Later it is only a window that has never been on this screen (it opened somewhere else); one
+        //: that was here and is somewhere else now was put there by the person. No window is asked more
+        //: than three times.
+        public static long[] Strays(string gdi, bool settling)
+        {
+            Aware();
+            POINT origin = WorkspaceOrigin();
+            List<long> strays = new List<long>();
+            foreach (IntPtr hwnd in AppWindows())
+            {
+                Win win = null;
+                try { win = Read(hwnd, origin); } catch (Exception) { }
+                if (win == null || win.Monitor.Length == 0) continue;
+                string key = KeyOf(hwnd);
+                if (string.Equals(win.Monitor, gdi, StringComparison.OrdinalIgnoreCase))
+                {
+                    seen[key] = true;
+                    continue;
+                }
+                int times;
+                asked.TryGetValue(key, out times);
+                if (times >= MAX_ASKS)
+                {
+                    if (!told.ContainsKey(key))
+                    {
+                        told[key] = true;
+                        stuck.Add(NameOf(hwnd) + " (on " + Short(win.Monitor) + ")");
+                    }
+                    continue;
+                }
+                if (!settling && seen.ContainsKey(key)) continue;
+                strays.Add(win.Handle);
+            }
+            return strays.ToArray();
+        }
+
+        //: For the log, once per window: the windows that Strays found on another screen after they had
+        //: been asked over as often as a window is asked.
+        public static string[] Stuck()
+        {
+            string[] names = stuck.ToArray();
+            stuck.Clear();
+            return names;
+        }
+
+        //: Ask these windows over to this screen (see Strays).
+        public static Moves Bring(long[] handles, string gdi)
+        {
+            List<IntPtr> windows = new List<IntPtr>();
+            foreach (long handle in handles)
+            {
+                IntPtr hwnd = new IntPtr(handle);
+                if (IsWindow(hwnd)) windows.Add(hwnd);
+            }
+            return BringTo(gdi, windows, true);
         }
 
         //: Put windows back in this order (first = on top), without making any of them the active one.
@@ -919,6 +1164,15 @@ namespace FrogTVScreens
             return done;
         }
 
+        //: For the log, right after Restore said no: the window's program and why Windows would not place
+        //: it. Nothing when the window is simply gone.
+        public static string WhyNot(Win saved)
+        {
+            IntPtr hwnd = new IntPtr(saved.Handle);
+            if (!IsSame(hwnd, saved)) return "";
+            return NameOf(hwnd) + " (" + Reason() + ")";
+        }
+
         //: True when the window is where it was noted: same state, same screen, same place on that screen.
         //: Also true for a window that is gone, since nothing more can be done for it.
         public static bool InPlace(Win saved)
@@ -938,6 +1192,30 @@ namespace FrogTVScreens
             if (!GetWindowRect(hwnd, out rect)) return true;
             return Math.Abs(rect.Left - saved.Left - moved.X) <= 2 && Math.Abs(rect.Top - saved.Top - moved.Y) <= 2 &&
                    Math.Abs(rect.Right - saved.Right - moved.X) <= 2 && Math.Abs(rect.Bottom - saved.Bottom - moved.Y) <= 2;
+        }
+
+        static string Short(string gdi)
+        {
+            return gdi.StartsWith(@"\\.\", StringComparison.Ordinal) ? gdi.Substring(4) : gdi;
+        }
+
+        //: For the log: where a window is now, and where it was noted.
+        public static string Whereabouts(Win saved)
+        {
+            Aware();
+            IntPtr hwnd = new IntPtr(saved.Handle);
+            if (!IsSame(hwnd, saved)) return saved.ClassName + ": gone";
+            string[] states = { "", "minimised ", "maximised " };
+            int state = IsIconic(hwnd) ? 1 : (IsZoomed(hwnd) ? 2 : 0);
+            RECT rect;
+            if (!GetWindowRect(hwnd, out rect)) return saved.ClassName + ": gone";
+            MonitorData now = Describe(MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST));
+            POINT moved = Moved(saved);
+            return string.Format("{0}: {1}on {2} at {3},{4} {5}x{6}, was {7}on {8} at {9},{10} {11}x{12}",
+                                 NameOf(hwnd), states[state], Short(now == null ? "" : now.Gdi), rect.Left, rect.Top,
+                                 rect.Right - rect.Left, rect.Bottom - rect.Top,
+                                 states[saved.State == 1 || saved.State == 2 ? saved.State : 0], Short(saved.Monitor),
+                                 saved.Left + moved.X, saved.Top + moved.Y, saved.Right - saved.Left, saved.Bottom - saved.Top);
         }
 
         //: Minutes since 1970 at which Windows started, to tell a saved session from before a restart.
@@ -1166,31 +1444,62 @@ function Undo-Session($State, [bool]$Windows) {
     # Each window goes back to its place on its own screen, wherever that screen stands now.
     $saved = @($State.windows)
     $back = New-Object Collections.ArrayList
+    $refused = New-Object Collections.ArrayList
+    $gone = 0
     for ($i = $saved.Count - 1; $i -ge 0; $i--) {   # bottom window first, the top one ends on top
         try {
             $win = Copy-Win $saved[$i]
-            if ([FrogTVScreens.Screens]::Restore($win)) { [void]$back.Add($win) }
+            if ([FrogTVScreens.Screens]::Restore($win)) { [void]$back.Add($win); continue }
+            $why = [string][FrogTVScreens.Screens]::WhyNot($win)
+            if ($why) { [void]$refused.Add($why) } else { $gone++ }
         } catch { }
     }
     $text = "put back $($back.Count) of $($saved.Count) windows"
     if ($back.Count -gt 0) {
         $order = [long[]]@($saved | ForEach-Object { [long]$_.Handle })
         [FrogTVScreens.Screens]::RestackHandles($order)
-        # Windows places a window a moment after it is asked to. What is not in its place then gets a second go.
-        Start-Sleep -Milliseconds 250
-        $late = @($back | Where-Object { -not [FrogTVScreens.Screens]::InPlace($_) })
-        if ($late.Count -gt 0) {
-            foreach ($win in $late) { try { [void][FrogTVScreens.Screens]::Restore($win) } catch { } }
+        # Windows places a window a moment after it is asked to: look a quarter of a second later, and
+        # put back what is not in its place yet. The later looks are the after-check's; starting it
+        # takes a part of that quarter second.
+        $asked = Get-Date
+        Start-AfterCheck $saved
+        $left = 250 - ((Get-Date) - $asked).TotalMilliseconds
+        if ($left -gt 0) { Start-Sleep -Milliseconds ([int]$left) }
+        $astray = @($back | Where-Object { -not [FrogTVScreens.Screens]::InPlace($_) })
+        if ($astray.Count -gt 0) {
+            foreach ($win in $astray) { try { [void][FrogTVScreens.Screens]::Restore($win) } catch { } }
             [FrogTVScreens.Screens]::RestackHandles($order)
-            Start-Sleep -Milliseconds 300
-            $astray = @($late | Where-Object { -not [FrogTVScreens.Screens]::InPlace($_) })
-            $text += "; $($late.Count) needed a second go"
-            if ($astray.Count -gt 0) {
-                $text += '; not where they were: ' + ((@($astray | ForEach-Object { $_.ClassName }) | Select-Object -First 8) -join ', ')
-            }
+            $text += "; $($astray.Count) needed a second go"
         }
     }
+    if ($gone -gt 0) { $text += "; $gone closed since the stream began" }
+    if ($refused.Count -gt 0) {
+        $text += "; could not place $($refused.Count): " + ((@($refused) | Select-Object -First 8) -join ', ')
+    }
     Write-Log $text
+}
+
+# Starts another PowerShell with this file, hidden, that lives on when this one has ended.
+function Start-Helper([string]$HelperMode, [string]$Id) {
+    $arguments = @('-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSCommandPath`"",
+                   '-Mode', $HelperMode, '-Session', $Id)
+    $options = @{ FilePath = (Get-Process -Id $PID).Path; PassThru = $true }
+    if ($PSVersionTable.PSEdition -ne 'Core' -or $IsWindows) {
+        $options.WindowStyle = 'Hidden'
+        $arguments = @('-WindowStyle', 'Hidden') + $arguments
+    }
+    return (Start-Process @options -ArgumentList $arguments)
+}
+
+# The after-check (-Mode settle) gets the windows as they were noted, and looks at them a few times more.
+function Start-AfterCheck($Saved) {
+    try {
+        $id = [guid]::NewGuid().ToString('N')
+        Save-Json ([pscustomobject]@{ id = $id; windows = @($Saved) }) $AfterPath
+        [void](Start-Helper 'settle' $id)
+    } catch {
+        Write-Log "could not start the check after the end ($($_.Exception.Message))"
+    }
 }
 
 # Adds the windows the session does not know yet, as they are now, so "end" can put them back.
@@ -1232,6 +1541,8 @@ function Invoke-Begin {
             $state = [pscustomobject]@{ version = 1; boot = $boot; started = (Get-UnixTime); screen = $Screen
                                         session = ''; layout = $layout; windows = @(); listener = 0; listener_started = 0 }
         }
+        # The check after the last stream's end is over: from here on the windows are this stream's.
+        Remove-Item -Force $AfterPath -ErrorAction SilentlyContinue
         Add-Windows $state
         $state.screen = $Screen
         $state.session = [guid]::NewGuid().ToString('N')
@@ -1247,21 +1558,16 @@ function Invoke-Begin {
             }
             Start-Sleep -Milliseconds 400   # Windows moves the taskbar and windows around for a moment
         }
-        $moved = [FrogTVScreens.Screens]::Gather([FrogTVScreens.Screens]::PrimaryGdi())
+        $moves = [FrogTVScreens.Screens]::Gather([FrogTVScreens.Screens]::PrimaryGdi())
 
-        # The Ctrl+Alt+Shift+Home key, for as long as the stream lasts (end stops it).
-        $arguments = @('-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSCommandPath`"",
-                       '-Mode', 'listen', '-Session', $state.session)
-        $options = @{ FilePath = (Get-Process -Id $PID).Path; PassThru = $true }
-        if ($PSVersionTable.PSEdition -ne 'Core' -or $IsWindows) {
-            $options.WindowStyle = 'Hidden'
-            $arguments = @('-WindowStyle', 'Hidden') + $arguments
-        }
-        $listener = Start-Process @options -ArgumentList $arguments
+        # The listener, for as long as the stream lasts (end stops it): it brings over windows that are
+        # still, or again, on another screen, and listens for the Ctrl+Alt+Shift+Home key.
+        $listener = Start-Helper 'listen' $state.session
         $state.listener = $listener.Id
         $state.listener_started = (Get-UnixTime)
         Save-Json $state $StatePath
-        Write-Log ("showing screen {0} ({1}; {4}); moved {2} windows; {3:N1} s" -f $Screen, $target.Gdi, $moved, ((Get-Date) - $started).TotalSeconds, $how)
+        Write-Log (("showing screen {0} ({1}; {2}); moved {3} of {4} windows" -f $Screen, $target.Gdi, $how, $moves.Moved, $moves.Total) +
+                   (Get-RefusedText $moves) + ("; {0:N1} s; helper {1}" -f ((Get-Date) - $started).TotalSeconds, $HelperVersion))
     } finally {
         Unlock-Session $lock
     }
@@ -1298,33 +1604,137 @@ function Invoke-End {
     }
 }
 
+# For the log: the windows that Windows would not let this program move, and why; and the windows on
+# other screens that the helper leaves alone on purpose.
+function Get-RefusedText($Moves) {
+    $text = ''
+    $refused = @($Moves.Refused)
+    if ($refused.Count -gt 0) { $text += "; could not move $($refused.Count): " + (($refused | Select-Object -First 8) -join ', ') }
+    $left = @($Moves.Left)
+    if ($left.Count -gt 0) { $text += "; left alone on other screens: $($left.Count): " + (($left | Select-Object -First 6) -join ', ') }
+    return $text
+}
+
 function Invoke-Gather {
     $lock = Lock-Session
     try {
         $state = Read-Json $StatePath
         if ($state) { Add-Windows $state; Save-Json $state $StatePath }
-        $moved = [FrogTVScreens.Screens]::Gather([FrogTVScreens.Screens]::PrimaryGdi())
-        Write-Log "brought $moved windows to the main screen"
+        $moves = [FrogTVScreens.Screens]::Gather([FrogTVScreens.Screens]::PrimaryGdi())
+        Write-Log ("brought $($moves.Moved) of $($moves.Total) windows to the main screen" + (Get-RefusedText $moves))
     } finally {
         Unlock-Session $lock
     }
 }
 
-function Invoke-Listen {
-    if (-not [FrogTVScreens.Screens]::RegisterKey()) {
-        Write-Log "$KeyText is taken by another program; it does nothing during this stream"
-        return
+# Brings over the windows that are not on the shown screen: all of them while things still settle after
+# the switch, later only windows that opened on another screen. Each is noted first, as it is, so that
+# the end of the stream can put it back.
+function Invoke-Follow([bool]$Settling) {
+    # Which screen is shown is asked for again whenever the listener checks its stream (Invoke-Listen).
+    if (-not $script:Shown) { $script:Shown = [string][FrogTVScreens.Screens]::PrimaryGdi() }
+    $main = $script:Shown
+    $strays = [long[]]@([FrogTVScreens.Screens]::Strays($main, $Settling))
+    $stuck = @([FrogTVScreens.Screens]::Stuck())
+    if ($stuck.Count -gt 0) {
+        Write-Log ("still on another screen after being asked over 3 times: " + (($stuck | Select-Object -First 8) -join ', '))
     }
+    if ($strays.Count -eq 0) { return }
+    $lock = Lock-Session
     try {
-        while ($true) {
-            $result = [FrogTVScreens.Screens]::WaitForKey($ListenCheck * 1000)
-            if ($result -lt 0) { break }
-            $state = Read-Json $StatePath
-            if (-not $state -or [string]$state.session -ne $Session) { break }   # the stream has ended
-            if ($result -eq 1) { Invoke-Gather }
+        $state = Read-Json $StatePath
+        if (-not $state -or [string]$state.session -ne $Session) { return }
+        Add-Windows $state
+        Save-Json $state $StatePath
+        $moves = [FrogTVScreens.Screens]::Bring($strays, $main)
+        if ($moves.Moved -gt 0) {
+            Write-Log ("brought $($moves.Moved) more windows to the shown screen: " +
+                       ((@($moves.Names) | Select-Object -First 8) -join ', ') + (Get-RefusedText $moves))
+        } elseif (@($moves.Refused).Count -gt 0) {
+            Write-Log ((Get-RefusedText $moves) -replace '^; ', '')
         }
     } finally {
-        [FrogTVScreens.Screens]::UnregisterKey()
+        Unlock-Session $lock
+    }
+}
+
+# The check after the end of a stream: looks at the windows a few times more and puts back the ones
+# that Windows or their programs have moved again since. It stops as soon as a new stream begins.
+function Invoke-Settle {
+    $after = Read-Json $AfterPath
+    if (-not $after -or [string]$after.id -ne $Session) { return }
+    $wins = @(@($after.windows) | ForEach-Object { Copy-Win $_ })
+    $again = New-Object Collections.ArrayList
+    $astray = @()
+    $look = 0
+    foreach ($wait in $AfterLooks) {
+        Start-Sleep -Milliseconds $wait
+        $look++
+        $lock = Lock-Session
+        try {
+            $now = Read-Json $AfterPath
+            if (-not $now -or [string]$now.id -ne $Session) { return }
+            $astray = @($wins | Where-Object { -not [FrogTVScreens.Screens]::InPlace($_) })
+            if ($astray.Count -eq 0) { continue }
+            $names = @($astray | ForEach-Object { [string][FrogTVScreens.Screens]::Whereabouts($_) })
+            foreach ($win in $astray) { try { [void][FrogTVScreens.Screens]::Restore($win) } catch { } }
+            [void]$again.Add("look ${look}: " + (($names | Select-Object -First 6) -join '; '))
+        } finally {
+            Unlock-Session $lock
+        }
+    }
+    if ($astray.Count -gt 0) {
+        Start-Sleep -Milliseconds 400
+        $astray = @($astray | Where-Object { -not [FrogTVScreens.Screens]::InPlace($_) })
+    }
+    $lock = Lock-Session
+    try {
+        $now = Read-Json $AfterPath
+        if (-not $now -or [string]$now.id -ne $Session) { return }
+        Remove-Item -Force $AfterPath -ErrorAction SilentlyContinue
+    } finally {
+        Unlock-Session $lock
+    }
+    $text = if ($astray.Count -eq 0) { "all $($wins.Count) windows are where they were" }
+            else { "$($astray.Count) of $($wins.Count) windows are not where they were: " +
+                   ((@($astray | Select-Object -First 6 | ForEach-Object { [string][FrogTVScreens.Screens]::Whereabouts($_) })) -join '; ') }
+    if ($again.Count -gt 0) { $text += '. Put back once more after the end: ' + ($again -join ' | ') }
+    Write-Log $text
+}
+
+# When the session file was last written, to notice cheaply that the stream has ended.
+function Get-StateStamp {
+    try { return [IO.File]::GetLastWriteTimeUtc($StatePath).Ticks } catch { return 0 }
+}
+
+function Invoke-Listen {
+    $key = [FrogTVScreens.Screens]::RegisterKey()
+    if ($key) {
+        Write-Log "looking out for windows on other screens; $KeyText brings all of them over"
+    } else {
+        Write-Log "looking out for windows on other screens; $KeyText is taken by another program; it does nothing during this stream"
+    }
+    $began = Get-Date
+    $checked = Get-Date
+    $stamp = -1
+    try {
+        while ($true) {
+            $settling = ((Get-Date) - $began).TotalSeconds -lt $FollowSettle
+            $result = [FrogTVScreens.Screens]::WaitForKey($(if ($settling) { $FollowSoon } else { $FollowLater }))
+            if ($result -lt 0) { break }
+            # The stream has ended when the session file is gone or belongs to another stream.
+            $now = Get-StateStamp
+            if ($now -ne $stamp -or ((Get-Date) - $checked).TotalSeconds -ge $ListenCheck) {
+                $state = Read-Json $StatePath
+                if (-not $state -or [string]$state.session -ne $Session) { break }
+                $stamp = $now
+                $checked = Get-Date
+                $script:Shown = ''
+            }
+            if ($result -eq 1) { Invoke-Gather } else { Invoke-Follow $settling }
+        }
+    } finally {
+        if ($key) { [FrogTVScreens.Screens]::UnregisterKey() }
     }
 }
 
@@ -1337,6 +1747,7 @@ try {
         'end' { Invoke-End }
         'gather' { Invoke-Gather }
         'listen' { Invoke-Listen }
+        'settle' { Invoke-Settle }
     }
 } catch {
     Write-Log "failed: $($_.Exception.Message)"
