@@ -29,6 +29,7 @@ python3 /mnt/project-files/frogtv/testlink/frogtv-testlink.py hello      # is th
 python3 .../frogtv-testlink.py status                                    # versions, playback, sound, network
 python3 .../frogtv-testlink.py shot -o /tmp/box.png                      # screenshot, then look at it
 python3 .../frogtv-testlink.py press down down ok                        # buttons (see --help for names)
+python3 .../frogtv-testlink.py builtin 'ActivateWindow(Videos,plugin://plugin.video.youtube/,return)'  # any built-in
 python3 .../frogtv-testlink.py log --grep frogflix --lines 200           # kodi.log, or --source journal|dmesg|agent
 python3 .../frogtv-testlink.py sh 'ls /storage/.kodi/addons' --readonly  # shell as root (--readonly = only looks)
 python3 .../frogtv-testlink.py install plugin.video.frogflix-0.1.7.zip  # install a test build, like the player would
@@ -52,6 +53,10 @@ the cloud player). For a clean screenshot without the banner, `end` the session 
 ## Rules the box enforces (guard)
 
 * **Looking is always fine:** hello, status, shot, log, get, `rpc` Get* methods and `sh --readonly`, at any hour.
+* **One thread at a time:** before driving, write `box-claim.json` next to the tool (`{"thread": "<title>",
+  "until": <unix time, 30 min at most>, "what": "..."}`), wait while another thread's claim is live, delete yours
+  after. Look at the file again right before you write it. The tool prints a note when a driving job runs under
+  another thread's live claim (it compares the claim's thread with `--who`).
 * **Driving the screen** (press, text, builtin, other rpc, sh, install, restart-kodi) starts a *test session* and is
   refused while: quiet hours (23-8, box clock), something plays that Claude did not start, a program outside the
   player makes sound (Spotify Connect, game streaming), or someone pressed a button in the last 2 minutes.
@@ -78,6 +83,24 @@ the cloud player). For a clean screenshot without the banner, `end` the session 
   Meanwhile driving jobs are refused `player-unreachable: ...`, and after an `end` the player could not take,
   `session-ending: ...` (the ticker finishes the end as soon as it answers). Never switch a busy service add-on off
   through JSON-RPC on his box.
+* **What a frozen player was waiting for (agent 0.1.9):** on 22 Dec
+  at 20:04 CST the player froze during a session, for 129 s until rule 7 had restarted it. Its log holds no line
+  from that time and the restart wiped out the rest; the only clue was a look taken by chance (the main thread used
+  no processor time at all while every other thread ran as usual: a wait, not a loop). `tl/frozen.py` writes that
+  down before rule 7's restart. The kernel names the call every thread sits in (`/proc/<pid>/task/<tid>/syscall`);
+  a wait for a lock names the lock, and the lock (a pthread mutex) the thread that holds it; a wait for a thread's
+  end names that thread. The chain from the main thread goes to `frozen-<time>.txt` in the link's folder (the
+  newest 5 are kept) and as one line to the agent log, for example "the frozen player: the main thread waits for a
+  lock that thread 4458 (LanguageInvoker) holds, which waits in poll". A chain that comes back to itself is a
+  deadlock; a main thread that uses a core is in a loop. Each thread of the chain comes with the last line it wrote
+  to the player's log (which add-on it is), without the player's download lines, addresses and passwords. It only
+  reads (12 bytes of the player's memory per lock wait, none on a healthy player), gets 5 s at most, and no error of
+  its own can hold the restart. A wait on a condition or an event names nobody: the kernel does not know who would
+  send it. Checked on a program that deadlocks on purpose (`tests/stuck.c`) and, as a look-only job, on the box's
+  healthy player ("the main thread sleeps on a timer (the usual pause of a loop)", 126 threads, every call named).
+  **By hand, now:** `devtools/testlink/tools/why-frozen.sh` from a cloud session sends the same report as a look-only
+  job. Run it the moment the player stops answering and before anything restarts it (during a session there are
+  about 60 s left), and for a freeze outside a session, where nothing restarts the player.
 * **A forced session never stops the owner's video (0.1.5):** playback that was on when the session began is the
   owner's until it stops; only what plays after that is Claude's and stopped at the end.
 * **A stuck player cannot freeze the link (0.1.3, after the 20 Dec wedge):** every player call has an overall
@@ -131,6 +154,36 @@ the cloud player). For a clean screenshot without the banner, `end` the session 
   (`devtools/perf/probe.py` already keeps one open). A desktop Kodi started from a shell (not systemd) also dies of
   SIGPIPE when it writes a notice to a client that just left; systemd ignores SIGPIPE for kodi.service on the box.
 
+## Built-in functions: queued, never waited for (0.1.8)
+
+* **Why (22 Dec 2026, 8:00-8:06 PM CST, found by the thread "Redesign the video player controls"):**
+  `builtin "PlayMedia(plugin://...)"` left a spinner on Mitchell's TV for 5 minutes, and the same job under the
+  screen saver froze the player until the link's safety net restarted it. The helper inside the player (`default.py`)
+  ran the function with `xbmc.executebuiltin(function, True)`. With wait, Kodi (20 and 21, `ModuleXbmc.cpp`: `SendMsg`
+  with no `DelayedCallGuard`) keeps Python's lock while the main thread runs the function, so no other script on the
+  box runs: no plug-in, no service, not the screen saver. A function that needs one never ends. PlayMedia of a
+  plug-in waits for the plug-in under a spinner. Under the saver PlayMedia first wakes it (`PlayerBuiltins.cpp`),
+  the saver's script cannot close, and Kodi's own alarm stops that script 15 s later from the main thread, which then
+  waits for the lock for ever: a frozen player.
+* **0.1.8:** the helper calls `xbmc.executebuiltin(function)`: the function is queued and the helper ends at once,
+  like a button of the skin. `PlayMedia(plugin://...)`, `ActivateWindow(Videos,plugin://...)` and the like work
+  through `builtin` again. Nothing else in the helper waits with the lock held.
+* **The screen saver and built-ins:** a wake turns the owner's TV on (HDMI-CEC). A function that leaves the saver alone
+  (`RunScript`, `RunPlugin`, `Action(back,13001)`, `SetProperty`, `Dialog.Close` ...) runs under it and wakes nothing,
+  as before. A function that ends the saver itself (`ActivateWindow`, `ReplaceWindow`, `PlayMedia`, `QueueMedia`,
+  `PlayerControl`, `Action(x)` without a window) is now run after a wake, as a press is: under the saver it was lost
+  ("Activate of window refused because there are active modal dialogs": the saver is a dialog; a plain action only
+  wakes). `--wake` / `--no-wake` (job argument `wake`) overrule either way; the answer says `woke_screen_saver`.
+* **Mute is refused, whatever the flags** (`mute-unsafe`): `Mute`, `Action(mute)`, `press mute`,
+  `Application.SetMute`, `Input.ExecuteAction mute`. Until 0.1.7 `--sound-ok` let them through, and
+  `Action(volumeup)` or `Input.ExecuteAction volumeup` slipped past the sound lock without it; those now need
+  `--sound-ok` like the volume keys. (A shell job can still do anything: that rule stays with the caller.)
+* **Checked on the cloud player (Kodi 20.5):** 0.1.7 reproduced both failures (spinner for as long as it was left,
+  the plug-in never ran; under the saver the main thread stopped answering 15-23 s after the job). 0.1.8: the plug-in
+  video plays 0.41 s after the job is sent (median of 5, 0.38-0.69), under the saver 1.4 s (the saver wakes, the
+  video goes full screen), a plug-in folder opens 1.8 s after the job (1 s of it the wake), `RunScript` under the
+  saver wakes nothing, and `end` puts the saver back.
+
 ## The screen saver at the end of a session (0.1.7)
 
 * **Why (20 Dec 2026, ~15:05 UTC, found by the thread "Request movies and shows in Frogflix"):** 0.1.6 ended every
@@ -177,11 +230,15 @@ the cloud player). For a clean screenshot without the banner, `end` the session 
   (name FrogTV), installed 20 Dec 00:25 UTC, 0.1.2 from 01:32 UTC, 0.1.3 02:57 UTC, 0.1.4 03:35 UTC (after the
   reboot that cleared the 20 Dec driver crash), 0.1.5 (volume not mute, frozen-player restart, banner) 20 Dec ~05:15
   UTC, 0.1.6 (web server channel, after the 03:23 CST player crashes) 20 Dec 09:54 UTC, 0.1.7 (screen saver left on at
-  the end) 20 Dec 15:45 UTC. The banner needs skin.frogtv 0.3.2+ (window 1140); an older skin simply shows none.
+  the end) 20 Dec 15:45 UTC, 0.1.8 (built-ins queued, never waited for; mute refused) 23 Dec 02:42 UTC, 0.1.9 (the same plus the frozen-player
+  report) 23 Dec. The banner needs skin.frogtv 0.3.2+ (window 1140); an older skin simply shows none.
 * New agent version: bump `addon.xml`, `tools/build.py --key keys/testlink-signing-key.pem --extra-key
   keys/connector-public-key.pem` (the box must keep accepting the connector), then
   `frogtv-testlink.py selfupdate dist/service.frogtv.testlink-X.zip` (it restarts itself); also commit the zip and
-  `install.sh` to the branch. Never build Mitchell's zip with `keys/connector-dev-key.pem` (local tests only).
+  `install.sh` to the branch. The restart ends a test session, so the tool refuses the update while a session is on
+  or another thread's `box-claim.json` is live (`--now` overrules; 23 Dec the 0.1.8 update cut into another thread's
+  timing run). The restart also ends every program a `sh` job left running on the box (a background poller, for
+  example). Never build Mitchell's zip with `keys/connector-dev-key.pem` (local tests only).
 * Relay: redeploy through the Cloudflare connector (PUT the script with the DO binding `LINK` -> class `Link`, the
   `CLAUDE_TOKEN` secret, no migrations block after the first upload).
 * **Never** bundle it in an image, put it on an update list or a gift box.
@@ -205,6 +262,8 @@ Claude app --MCP over HTTPS, OAuth--> connector Worker frogtv-box --signed job--
   the box fetches them itself), `box_install_addon` from a GitHub or addons.coreelec.org address with sha256,
   `box_end_session`, `box_job_result` (a job that takes longer than ~45 s keeps running; ask for it later).
   Every job is signed and goes through the box's guard; force and sound_ok are only for the owner's say-so.
+  Connector 0.1.3: `box_builtin` says what it does (queued, never waited for; which commands wake the screen saver
+  first; mute refused) and takes `wake` true/false.
 * **Keys:** the connector signs with its own RSA-3072 key, made inside Cloudflare on 20 Dec (the private half never
   left it; Worker secret `SIGNING_KEY`). Its public half is `keys/connector-public-key.pem`, built into the add-on
   (0.1.3+). Other Worker secrets: `RELAY_TOKEN` (= the relay's `CLAUDE_TOKEN`), `ADMIN_TOKEN`
@@ -231,7 +290,7 @@ Claude app --MCP over HTTPS, OAuth--> connector Worker frogtv-box --signed job--
 ## Source and tests
 
 Source: repo `frogman377/frogtv`, folder `devtools/testlink` (add-on, relay, connector, CLI, build scripts, tests).
-91 unit tests: `python3 -m unittest discover -s tests` (also under python3.11, the box's version). Cloud checks done on a Kodi 20.5 test player through the
+120 unit tests: `python3 -m unittest discover -s tests` (also under python3.11, the box's version; `test_frozen.py` builds `stuck.c` with the machine's C compiler). Cloud checks done on a Kodi 20.5 test player through the
 real relay: screenshots (1.3 MB, several parts), 3 MB files both ways, key presses, sound off and back, owner
 takeover, quiet hours, forged and replayed jobs, installing an add-on and its update, self-update, a new box waiting
 for pairing. 0.1.5 (20 Dec, Kodi 20.5 with the FrogTV skin): banner up 52-77 ms after a job (median 65), gone with the session (owner press ~3 s, `end` at once), buttons still reach the screen under it, idle processor use the same with it up; volume 72 -> 0 -> 72, raised volume back to 0 within one tick. Connector (local, 20 Dec): every sign-in and token rule, all 14 tools, a 2.5 MB upload, an install
