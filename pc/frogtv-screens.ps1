@@ -22,7 +22,9 @@
 # after the end; end starts it).
 #
 # Windows does not let a program move the windows of a program that runs as administrator: those
-# stay where they are, and the log names them.
+# stay where they are, and the log names them. FrogTV leaves it at that on purpose: moving them would
+# take a helper that itself runs as administrator. By hand, Win+Shift+Left or Right arrow moves the
+# window you are in to the next screen.
 #
 # The screens are set the way Windows' own Settings does it, in one step; if Windows refuses that,
 # screen by screen. Either way the helper checks afterwards that the screens stand as asked.
@@ -39,7 +41,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 #: The Remote Desktop version this file came with; the log says it, so that a log tells which helper wrote it.
-$HelperVersion = '0.3.12'
+$HelperVersion = '0.3.13'
 $Here = if ($PSScriptRoot) { $PSScriptRoot } else { Join-Path $env:ProgramData 'FrogTV' }
 $UserDir = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'FrogTV'
 if ($env:FROGTV_SCREENS_USER_DIR) { $UserDir = $env:FROGTV_SCREENS_USER_DIR }
@@ -50,18 +52,32 @@ $ScreensPath = Join-Path $Here 'screens.json'
 $KeyText = 'Ctrl+Alt+Shift+Home'
 #: Seconds the listener waits between checks that the stream it belongs to is still on.
 $ListenCheck = 15
-#: The listener looks for windows that are not on the shown screen: every $FollowSoon milliseconds for
-#: the first $FollowSettle seconds (Windows and some programs still shuffle windows after the switch),
-#: then every $FollowLater milliseconds (windows that open on another screen).
-$FollowSoon = 1000
-$FollowSettle = 12
+#: The listener looks for windows that are not on the shown screen. Begin starts it before it switches
+#: the screens, because a hidden PowerShell takes seconds to start on some PCs; so it is ready the
+#: moment begin is done. Its first looks follow one another after so many milliseconds (0, 0.5, 1.2, 2,
+#: 3, 4.5, 6.5, 9 and 12 s after begin): for some seconds after the switch Windows rebuilds the
+#: taskbars, and Chrome and programs built like it drop a move that reaches them meanwhile, so a
+#: window is asked again until it has come. After those looks the listener looks every $FollowLater
+#: milliseconds, for windows that open on another screen.
+$FollowLooks = 0, 500, 700, 800, 1000, 1500, 2000, 2500, 3000
 $FollowLater = 2000
-if ($env:FROGTV_SCREENS_SETTLE) { $FollowSettle = [double]$env:FROGTV_SCREENS_SETTLE }   # tests only
-#: After the end of a stream the windows are looked at again, so many milliseconds after one another:
-#: Windows and some programs still move windows for a moment after the screens have changed. This runs
-#: beside the end, so that the end itself (which Sunshine waits for) stays short.
-$AfterLooks = 1000, 2000, 3000
-if ($env:FROGTV_SCREENS_AFTER) { $AfterLooks = @($env:FROGTV_SCREENS_AFTER -split ',' | ForEach-Object { [int]$_ }) }   # tests only
+if ($env:FROGTV_SCREENS_SETTLE) {   # tests only: other gaps, or "off" for none of those first looks
+    $FollowLooks = @($env:FROGTV_SCREENS_SETTLE -split ',' | Where-Object { $_ -match '^\d+$' } | ForEach-Object { [int]$_ })
+}
+#: After the end of a stream the windows are looked at again, so many milliseconds after one another
+#: (0.3, 0.8, 1.5, 2.5, 4 and 6 s after the end): Windows and some programs still move windows for
+#: some seconds after the screens have changed. When one of the last two looks still had to put a
+#: window back, looking goes on every $AfterMore milliseconds until two looks in a row find every
+#: window in its place, for at most $AfterMost more looks (16 s after the end). This runs beside the
+#: end (which starts it before its own work, so that it is ready in time): the end itself, which
+#: Sunshine waits for, stays short.
+$AfterLooks = 300, 500, 700, 1000, 1500, 2000
+$AfterMore = 2000
+$AfterMost = 5
+if ($env:FROGTV_SCREENS_AFTER) {   # tests only
+    $AfterLooks = @($env:FROGTV_SCREENS_AFTER -split ',' | ForEach-Object { [int]$_ })
+    $AfterMore = $AfterLooks[-1]
+}
 #: How many stream ends try to put the screens back before the record of how they were is dropped.
 $EndTries = 3
 
@@ -312,7 +328,7 @@ namespace FrogTVScreens
         const int ERROR_ACCESS_DENIED = 5;
         const uint PROCESS_QUERY_LIMITED_INFORMATION = 0x1000;
         const uint MONITOR_DEFAULTTONULL = 0;
-        const int MAX_ASKS = 3;               // how often one window is asked over to the shown screen
+        public const int MaxAsks = 9;         // how often one window is asked over to the shown screen
         const int PATH_BYTES = 72;            // sizeof(DISPLAYCONFIG_PATH_INFO)
         const int MODE_BYTES = 64;            // sizeof(DISPLAYCONFIG_MODE_INFO)
         const int MODE_ID = 4;                //   .id
@@ -1005,7 +1021,7 @@ namespace FrogTVScreens
                 }
                 else
                 {
-                    asked[key] = MAX_ASKS;      // asking again would be refused again
+                    asked[key] = MaxAsks;      // asking again would be refused again
                     told[key] = true;
                     refused.Add(NameOf(windows[i]) + " (" + Reason() + ")");
                 }
@@ -1030,7 +1046,7 @@ namespace FrogTVScreens
         //: the switch that is every such window: Windows and some programs put windows back for a moment.
         //: Later it is only a window that has never been on this screen (it opened somewhere else); one
         //: that was here and is somewhere else now was put there by the person. No window is asked more
-        //: than three times.
+        //: than MaxAsks times.
         public static long[] Strays(string gdi, bool settling)
         {
             Aware();
@@ -1049,7 +1065,7 @@ namespace FrogTVScreens
                 }
                 int times;
                 asked.TryGetValue(key, out times);
-                if (times >= MAX_ASKS)
+                if (times >= MaxAsks)
                 {
                     if (!told.ContainsKey(key))
                     {
@@ -1315,6 +1331,13 @@ function Unlock-Session($Lock) {
     $Lock.Mutex.Dispose()
 }
 
+# Begin and end start their follow-up (the listener, the check after the end) before their own work,
+# so that it is ready when they are done. They hold the session's lock until then: the follow-up waits
+# here for its turn.
+function Wait-Turn {
+    Unlock-Session (Lock-Session)
+}
+
 $WinFields = 'Handle', 'ProcessId', 'ClassName', 'State', 'Snapped', 'Flags', 'MinX', 'MinY', 'MaxX', 'MaxY',
              'NormalLeft', 'NormalTop', 'NormalRight', 'NormalBottom', 'Left', 'Top', 'Right', 'Bottom', 'Monitor',
              'MonitorX', 'MonitorY', 'OriginX', 'OriginY'
@@ -1416,6 +1439,15 @@ function Get-LayoutText {
 # Afterwards $script:ScreensBack says whether the screens stand as they did before the stream.
 function Undo-Session($State, [bool]$Windows) {
     Stop-Listener $State
+    # The check after the end is started now, beside the work below, so that it can look the moment
+    # this end is done; what starting it takes is taken off a wait further down.
+    $saved = @($State.windows | Where-Object { $_ })
+    $spent = 0
+    if ($Windows -and $saved.Count -gt 0) {
+        $from = Get-Date
+        Start-AfterCheck $saved
+        $spent = ((Get-Date) - $from).TotalMilliseconds
+    }
     $script:ScreensBack = $true
     $wanted = Get-OldLayout $State
     if ($null -eq $wanted) {
@@ -1442,7 +1474,6 @@ function Undo-Session($State, [bool]$Windows) {
     }
     if (-not $Windows) { return }
     # Each window goes back to its place on its own screen, wherever that screen stands now.
-    $saved = @($State.windows)
     $back = New-Object Collections.ArrayList
     $refused = New-Object Collections.ArrayList
     $gone = 0
@@ -1459,11 +1490,8 @@ function Undo-Session($State, [bool]$Windows) {
         $order = [long[]]@($saved | ForEach-Object { [long]$_.Handle })
         [FrogTVScreens.Screens]::RestackHandles($order)
         # Windows places a window a moment after it is asked to: look a quarter of a second later, and
-        # put back what is not in its place yet. The later looks are the after-check's; starting it
-        # takes a part of that quarter second.
-        $asked = Get-Date
-        Start-AfterCheck $saved
-        $left = 250 - ((Get-Date) - $asked).TotalMilliseconds
+        # put back what is not in its place yet. The later looks are the after-check's.
+        $left = 250 - $spent
         if ($left -gt 0) { Start-Sleep -Milliseconds ([int]$left) }
         $astray = @($back | Where-Object { -not [FrogTVScreens.Screens]::InPlace($_) })
         if ($astray.Count -gt 0) {
@@ -1548,6 +1576,19 @@ function Invoke-Begin {
         $state.session = [guid]::NewGuid().ToString('N')
         Save-Json $state $StatePath
 
+        # The listener, for as long as the stream lasts (end stops it): it brings over windows that are
+        # still, or again, on another screen, and listens for the Ctrl+Alt+Shift+Home key. It is started
+        # here, beside the work below, so that it is ready when this begin is done: it waits for that
+        # (Wait-Turn) and then looks at once.
+        try {
+            $listener = Start-Helper 'listen' $state.session
+            $state.listener = $listener.Id
+            $state.listener_started = (Get-UnixTime)
+            Save-Json $state $StatePath
+        } catch {
+            Write-Log "could not start the listener ($($_.Exception.Message)); windows that stay behind are not asked again"
+        }
+
         $how = 'it is the main screen'
         if (-not $target.Primary) {
             $how = [string][FrogTVScreens.Screens]::MakePrimary($target.Gdi)
@@ -1559,15 +1600,9 @@ function Invoke-Begin {
             Start-Sleep -Milliseconds 400   # Windows moves the taskbar and windows around for a moment
         }
         $moves = [FrogTVScreens.Screens]::Gather([FrogTVScreens.Screens]::PrimaryGdi())
-
-        # The listener, for as long as the stream lasts (end stops it): it brings over windows that are
-        # still, or again, on another screen, and listens for the Ctrl+Alt+Shift+Home key.
-        $listener = Start-Helper 'listen' $state.session
-        $state.listener = $listener.Id
-        $state.listener_started = (Get-UnixTime)
-        Save-Json $state $StatePath
         Write-Log (("showing screen {0} ({1}; {2}); moved {3} of {4} windows" -f $Screen, $target.Gdi, $how, $moves.Moved, $moves.Total) +
-                   (Get-RefusedText $moves) + ("; {0:N1} s; helper {1}" -f ((Get-Date) - $started).TotalSeconds, $HelperVersion))
+                   (Get-RefusedText $moves) + ("; start-up {0:N1} s, then {1:N1} s; helper {2}" -f
+                                              $StartUp, ((Get-Date) - $started).TotalSeconds, $HelperVersion))
     } finally {
         Unlock-Session $lock
     }
@@ -1598,7 +1633,7 @@ function Invoke-End {
             Save-Json $state $StatePath
             Write-Log 'kept the record of how the screens were; the end of the next stream tries again'
         }
-        Write-Log ("done; {0:N1} s" -f ((Get-Date) - $started).TotalSeconds)
+        Write-Log ("done; start-up {0:N1} s, then {1:N1} s" -f $StartUp, ((Get-Date) - $started).TotalSeconds)
     } finally {
         Unlock-Session $lock
     }
@@ -1637,7 +1672,8 @@ function Invoke-Follow([bool]$Settling) {
     $strays = [long[]]@([FrogTVScreens.Screens]::Strays($main, $Settling))
     $stuck = @([FrogTVScreens.Screens]::Stuck())
     if ($stuck.Count -gt 0) {
-        Write-Log ("still on another screen after being asked over 3 times: " + (($stuck | Select-Object -First 8) -join ', '))
+        Write-Log ("still on another screen after being asked over $([FrogTVScreens.Screens]::MaxAsks) times: " +
+                   (($stuck | Select-Object -First 8) -join ', '))
     }
     if ($strays.Count -eq 0) { return }
     $lock = Lock-Session
@@ -1658,30 +1694,47 @@ function Invoke-Follow([bool]$Settling) {
     }
 }
 
-# The check after the end of a stream: looks at the windows a few times more and puts back the ones
-# that Windows or their programs have moved again since. It stops as soon as a new stream begins.
+# The check after the end of a stream: looks at the windows again and again for some seconds and puts
+# back the ones that Windows or their programs have moved since. It stops as soon as a new stream begins.
 function Invoke-Settle {
     $after = Read-Json $AfterPath
     if (-not $after -or [string]$after.id -ne $Session) { return }
     $wins = @(@($after.windows) | ForEach-Object { Copy-Win $_ })
+    Wait-Turn
     $again = New-Object Collections.ArrayList
     $astray = @()
     $look = 0
-    foreach ($wait in $AfterLooks) {
+    $planned = 0
+    $calm = 0          # looks in a row that found every window in its place
+    while ($true) {
+        $wait = if ($look -lt $AfterLooks.Count) { $AfterLooks[$look] } else { $AfterMore }
         Start-Sleep -Milliseconds $wait
+        $planned += $wait
         $look++
         $lock = Lock-Session
         try {
             $now = Read-Json $AfterPath
             if (-not $now -or [string]$now.id -ne $Session) { return }
             $astray = @($wins | Where-Object { -not [FrogTVScreens.Screens]::InPlace($_) })
-            if ($astray.Count -eq 0) { continue }
-            $names = @($astray | ForEach-Object { [string][FrogTVScreens.Screens]::Whereabouts($_) })
-            foreach ($win in $astray) { try { [void][FrogTVScreens.Screens]::Restore($win) } catch { } }
-            [void]$again.Add("look ${look}: " + (($names | Select-Object -First 6) -join '; '))
+            if ($astray.Count -eq 0) {
+                $calm++
+            } else {
+                $calm = 0
+                $names = @($astray | ForEach-Object { [string][FrogTVScreens.Screens]::Whereabouts($_) })
+                foreach ($win in $astray) { try { [void][FrogTVScreens.Screens]::Restore($win) } catch { } }
+                # The first two such looks say where each window was found, later ones only which windows.
+                $between = '; '
+                if ($again.Count -ge 2) {
+                    $names = @($names | ForEach-Object { ($_ -split ': ', 2)[0] })
+                    $between = ', '
+                }
+                [void]$again.Add(("look {0} at {1:0.#} s: " -f $look, ($planned / 1000)) + (($names | Select-Object -First 6) -join $between))
+            }
         } finally {
             Unlock-Session $lock
         }
+        if ($look -lt $AfterLooks.Count) { continue }
+        if ($calm -ge 2 -or $look -ge $AfterLooks.Count + $AfterMost) { break }
     }
     if ($astray.Count -gt 0) {
         Start-Sleep -Milliseconds 400
@@ -1708,19 +1761,28 @@ function Get-StateStamp {
 }
 
 function Invoke-Listen {
+    Wait-Turn
     $key = [FrogTVScreens.Screens]::RegisterKey()
+    $ready = "; start-up {0:N1} s" -f $StartUp
     if ($key) {
-        Write-Log "looking out for windows on other screens; $KeyText brings all of them over"
+        Write-Log "looking out for windows on other screens; $KeyText brings all of them over$ready"
     } else {
-        Write-Log "looking out for windows on other screens; $KeyText is taken by another program; it does nothing during this stream"
+        Write-Log "looking out for windows on other screens; $KeyText is taken by another program; it does nothing during this stream$ready"
     }
     $began = Get-Date
     $checked = Get-Date
     $stamp = -1
+    $look = 0
+    $due = 0
     try {
         while ($true) {
-            $settling = ((Get-Date) - $began).TotalSeconds -lt $FollowSettle
-            $result = [FrogTVScreens.Screens]::WaitForKey($(if ($settling) { $FollowSoon } else { $FollowLater }))
+            # The first looks come at set times after begin, the later ones every $FollowLater milliseconds.
+            $settling = $look -lt $FollowLooks.Count
+            $wait = $FollowLater
+            if ($settling) {
+                $wait = [math]::Max(1, [int]($due + $FollowLooks[$look] - ((Get-Date) - $began).TotalMilliseconds))
+            }
+            $result = [FrogTVScreens.Screens]::WaitForKey($wait)
             if ($result -lt 0) { break }
             # The stream has ended when the session file is gone or belongs to another stream.
             $now = Get-StateStamp
@@ -1731,15 +1793,22 @@ function Invoke-Listen {
                 $checked = Get-Date
                 $script:Shown = ''
             }
-            if ($result -eq 1) { Invoke-Gather } else { Invoke-Follow $settling }
+            if ($result -eq 1) { Invoke-Gather; continue }
+            Invoke-Follow $settling
+            if ($settling) { $due += $FollowLooks[$look]; $look++ }
         }
     } finally {
         if ($key) { [FrogTVScreens.Screens]::UnregisterKey() }
     }
 }
 
+#: Seconds from the start of this PowerShell until the helper could begin its work. The log says it:
+#: Sunshine, and so the TV, waits for that as well, and the helper's own count starts after it.
+$StartUp = 0
+
 try {
     Import-Native
+    try { $StartUp = ((Get-Date) - [Diagnostics.Process]::GetCurrentProcess().StartTime).TotalSeconds } catch { }
     switch ($Mode) {
         'build' { [FrogTVScreens.Screens]::List() | Out-Null; Write-Output '{"ok":true}' }
         'list' { Write-Output (ConvertTo-Json -Compress -InputObject @(Get-Screens)) }
