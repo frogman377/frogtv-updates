@@ -89,12 +89,12 @@
    "version": "0.1.3"
   },
   {
-   "file": "zips/script.frogtv.emby/script.frogtv.emby-0.1.6.zip",
+   "file": "zips/script.frogtv.emby/script.frogtv.emby-0.1.7.zip",
    "id": "script.frogtv.emby",
    "install": true,
-   "sha256": "dffc8089f160334a7b3f07bd7127b039c83f215f42b0eaa819d6c20567271d12",
-   "size": 373016,
-   "version": "0.1.6"
+   "sha256": "14645cd4aa1cbcb4c3ecb36f5b5cb63c22033f9f363c4b34be1124c3d69ab4c7",
+   "size": 519305,
+   "version": "0.1.7"
   },
   {
    "file": "zips/script.frogtv.feedback/script.frogtv.feedback-0.1.3.zip",
@@ -121,12 +121,12 @@
    "version": "0.1.2"
   },
   {
-   "file": "zips/script.frogtv.jellyfin/script.frogtv.jellyfin-0.1.6.zip",
+   "file": "zips/script.frogtv.jellyfin/script.frogtv.jellyfin-0.1.7.zip",
    "id": "script.frogtv.jellyfin",
    "install": true,
-   "sha256": "49e319413a442d8ee946530ca9a91cbcfbdc73be53e6f577f792b79ebbb647be",
-   "size": 386283,
-   "version": "0.1.6"
+   "sha256": "a8bf8f2daa0db531b27be0486ac74675f4e2b3dca07453dbe46144aa8d4b9e89",
+   "size": 530997,
+   "version": "0.1.7"
   },
   {
    "file": "zips/script.frogtv.livetv/script.frogtv.livetv-0.1.19.zip",
@@ -259,6 +259,6 @@
  ],
  "channel": "dev",
  "format": 1,
- "published": "2026-12-23T01:57:25Z",
- "serial": 78
+ "published": "2026-12-23T02:13:17Z",
+ "serial": 79
 }
