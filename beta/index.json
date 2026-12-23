@@ -145,12 +145,12 @@
    "version": "0.1.2"
   },
   {
-   "file": "zips/script.frogtv.remote/script.frogtv.remote-0.1.10.zip",
+   "file": "zips/script.frogtv.remote/script.frogtv.remote-0.1.11.zip",
    "id": "script.frogtv.remote",
    "install": false,
-   "sha256": "63c70351a4ff2f811bf52a121a79a53634b99f094fbdb64cf5aff0ed61dcfb33",
-   "size": 121787,
-   "version": "0.1.10"
+   "sha256": "94622c0e60cd87ad4f546b034373a3af16c1d67bf1054b3d20bc36bf6e9ef4b2",
+   "size": 122040,
+   "version": "0.1.11"
   },
   {
    "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.13.zip",
@@ -233,12 +233,12 @@
    "version": "2.0.0+frogtv.1"
   },
   {
-   "file": "zips/service.frogtv.shield/service.frogtv.shield-0.1.5.zip",
+   "file": "zips/service.frogtv.shield/service.frogtv.shield-0.1.6.zip",
    "id": "service.frogtv.shield",
    "install": false,
-   "sha256": "cfe1664d160c1face718022e94d87e933e1479da25e18214edacd22455317690",
-   "size": 642967,
-   "version": "0.1.5"
+   "sha256": "602470eff0e117e3a454b29a2bcbaba81099e158d3e86c89a575ec840f893a2f",
+   "size": 644037,
+   "version": "0.1.6"
   },
   {
    "file": "zips/service.frogtv.update/service.frogtv.update-0.1.13.zip",
@@ -249,16 +249,16 @@
    "version": "0.1.13"
   },
   {
-   "file": "zips/skin.frogtv/skin.frogtv-0.4.13.zip",
+   "file": "zips/skin.frogtv/skin.frogtv-0.4.14.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "0ecceb1a9029f057f4931da01cd7a1a60dce482ed10d4b6eaf30813f7d6c25af",
-   "size": 5356315,
-   "version": "0.4.13"
+   "sha256": "40b1eb2c7968fddb940d50949dfd6aa8b0d5b9fa459886b9db6c1241843b3e63",
+   "size": 5356318,
+   "version": "0.4.14"
   }
  ],
  "channel": "beta",
  "format": 1,
- "published": "2026-12-23T03:19:50Z",
- "serial": 123
+ "published": "2026-12-23T03:34:36Z",
+ "serial": 124
 }
