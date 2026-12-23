@@ -105,12 +105,12 @@
    "version": "0.1.13"
   },
   {
-   "file": "zips/script.frogtv.feedback/script.frogtv.feedback-0.2.0.zip",
+   "file": "zips/script.frogtv.feedback/script.frogtv.feedback-0.2.1.zip",
    "id": "script.frogtv.feedback",
    "install": true,
-   "sha256": "e0c0a9b8a2141a462d402723b955d343dc980684a942890815bf68a88e127190",
-   "size": 96550,
-   "version": "0.2.0"
+   "sha256": "5bf18d381c5ce315e505f3314283a7d5402aea8909a0be27aeb1478f19f5de49",
+   "size": 96791,
+   "version": "0.2.1"
   },
   {
    "file": "zips/script.frogtv.gamestream/script.frogtv.gamestream-0.1.1.zip",
@@ -267,6 +267,6 @@
  ],
  "channel": "test",
  "format": 1,
- "published": "2026-12-23T20:22:00Z",
- "serial": 2
+ "published": "2026-12-23T20:30:58Z",
+ "serial": 3
 }
