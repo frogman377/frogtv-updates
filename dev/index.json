@@ -257,16 +257,16 @@
    "version": "0.1.14"
   },
   {
-   "file": "zips/skin.frogtv/skin.frogtv-0.4.15.zip",
+   "file": "zips/skin.frogtv/skin.frogtv-0.4.16.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "0b97e42789962d198ed271af9d33124ac8511dd7f7195757540e276a12347390",
-   "size": 5365855,
-   "version": "0.4.15"
+   "sha256": "acdc1554644023729d1a7b21f3a800c91593b2d5f8c6a77388bd7bdc7bbe44e0",
+   "size": 5378931,
+   "version": "0.4.16"
   }
  ],
  "channel": "dev",
  "format": 1,
- "published": "2026-12-23T05:38:58Z",
- "serial": 96
+ "published": "2026-12-23T05:46:07Z",
+ "serial": 97
 }
