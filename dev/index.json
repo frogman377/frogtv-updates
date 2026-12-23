@@ -113,12 +113,12 @@
    "version": "0.1.0"
   },
   {
-   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.0.zip",
+   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.1.zip",
    "id": "script.frogtv.help",
    "install": true,
-   "sha256": "1818fc4f936df690a07eaef03a9bdb0b731c82ed3fb0682c79fcdff265240a76",
-   "size": 51174,
-   "version": "0.1.0"
+   "sha256": "f36657e5e0c87e25b40ffd3c55297dd02e8aa25320c6e57a610f059d38e54f3e",
+   "size": 51322,
+   "version": "0.1.1"
   },
   {
    "file": "zips/script.frogtv.jellyfin/script.frogtv.jellyfin-0.1.6.zip",
@@ -137,12 +137,12 @@
    "version": "0.1.18"
   },
   {
-   "file": "zips/script.frogtv.photos/script.frogtv.photos-0.1.0.zip",
+   "file": "zips/script.frogtv.photos/script.frogtv.photos-0.1.1.zip",
    "id": "script.frogtv.photos",
    "install": true,
-   "sha256": "8c8ea43dff4061ed35fd0ff977c634c9bf115a001b0b585ae2c98428533bf053",
-   "size": 102358,
-   "version": "0.1.0"
+   "sha256": "3bda0ba3044f17cd7f7f1d20c78503bb1433d1cf29a729a3717ef0880216200b",
+   "size": 102694,
+   "version": "0.1.1"
   },
   {
    "file": "zips/script.frogtv.remote/script.frogtv.remote-0.1.8.zip",
@@ -209,12 +209,12 @@
    "version": "0.3.3"
   },
   {
-   "file": "zips/script.frogtv.usb/script.frogtv.usb-0.1.0.zip",
+   "file": "zips/script.frogtv.usb/script.frogtv.usb-0.1.1.zip",
    "id": "script.frogtv.usb",
    "install": true,
-   "sha256": "35815d848c19d1c5429214ecd4b6099d76b5817ed515ca14005289838e9a525b",
-   "size": 39610,
-   "version": "0.1.0"
+   "sha256": "b2c3d6a69855cb23386c2aaf23ebe0ae0a8a361b13c6d500d644e06c1afda9fd",
+   "size": 40112,
+   "version": "0.1.1"
   },
   {
    "file": "zips/script.module.pyqrcode/script.module.pyqrcode-1.2.1.zip",
@@ -249,16 +249,16 @@
    "version": "0.1.9"
   },
   {
-   "file": "zips/skin.frogtv/skin.frogtv-0.4.6.zip",
+   "file": "zips/skin.frogtv/skin.frogtv-0.4.7.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "8cf2bba89b69bbd244fd20ae3b53a46873d36e9c899ebf030fee8fad5f7d36fb",
-   "size": 5335366,
-   "version": "0.4.6"
+   "sha256": "c6ffbdd05abca943e77fa63905ad2297623d593511ae92ef73e9fc56bd6183b9",
+   "size": 5336306,
+   "version": "0.4.7"
   }
  ],
  "channel": "dev",
  "format": 1,
- "published": "2026-12-22T23:49:09Z",
- "serial": 68
+ "published": "2026-12-23T00:19:56Z",
+ "serial": 69
 }
