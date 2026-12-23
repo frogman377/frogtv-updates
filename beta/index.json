@@ -113,12 +113,12 @@
    "version": "0.1.0"
   },
   {
-   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.1.zip",
+   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.2.zip",
    "id": "script.frogtv.help",
    "install": true,
-   "sha256": "f36657e5e0c87e25b40ffd3c55297dd02e8aa25320c6e57a610f059d38e54f3e",
-   "size": 51322,
-   "version": "0.1.1"
+   "sha256": "b352eeb754e32f0eb0565d0b13178175b3af9ad1c387f06e83ebd98c3db8a347",
+   "size": 51568,
+   "version": "0.1.2"
   },
   {
    "file": "zips/script.frogtv.jellyfin/script.frogtv.jellyfin-0.1.6.zip",
@@ -177,12 +177,12 @@
    "version": "0.1.1"
   },
   {
-   "file": "zips/script.frogtv.search/script.frogtv.search-0.1.0.zip",
+   "file": "zips/script.frogtv.search/script.frogtv.search-0.1.1.zip",
    "id": "script.frogtv.search",
    "install": true,
-   "sha256": "15362fe8ce93dc440d0d06ecf4436ac4132488e51ac9ae08067098eb491ba6e0",
-   "size": 44744,
-   "version": "0.1.0"
+   "sha256": "e86ed171e7744b889b8b725fa0f82213160a44ffb1b0f2320d67d4827e407a06",
+   "size": 46559,
+   "version": "0.1.1"
   },
   {
    "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.6.zip",
@@ -259,6 +259,6 @@
  ],
  "channel": "beta",
  "format": 1,
- "published": "2026-12-23T01:23:08Z",
- "serial": 110
+ "published": "2026-12-23T01:24:24Z",
+ "serial": 111
 }
