@@ -193,12 +193,12 @@
    "version": "0.1.5"
   },
   {
-   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.12.zip",
+   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.13.zip",
    "id": "script.frogtv.setup",
    "install": true,
-   "sha256": "75188728a2ce99024bd09b18f43c744bcc9b7fca9046ccb212dfa4ac266aa8d6",
-   "size": 231575,
-   "version": "0.2.12"
+   "sha256": "34c3049cbedac6d2c1667cc1a57a4d2239c20224195692b65b6c75b58ffd12b8",
+   "size": 232655,
+   "version": "0.2.13"
   },
   {
    "file": "zips/script.frogtv.sleeptimer/script.frogtv.sleeptimer-0.1.1.zip",
@@ -267,6 +267,6 @@
  ],
  "channel": "beta",
  "format": 1,
- "published": "2026-12-23T09:29:50Z",
- "serial": 148
+ "published": "2026-12-23T09:37:18Z",
+ "serial": 149
 }
