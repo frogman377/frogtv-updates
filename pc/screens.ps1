@@ -14,7 +14,7 @@
 # It talks only to this PC (localhost) and to the FrogTV box on your network.
 
 $ErrorActionPreference = 'Stop'
-$FrogTV = if ($env:FROGTV_URL) { $env:FROGTV_URL } else { 'https://raw.githubusercontent.com/frogman377/frogtv-updates/17c21486b90e66a48b631468c9aa7caf2424f770/pc' }
+$FrogTV = if ($env:FROGTV_URL) { $env:FROGTV_URL } else { 'https://raw.githubusercontent.com/frogman377/frogtv-updates/5cb9d36f17af4d968da6be9c7eb226140b05e7b9/pc' }
 $Only = if ($env:FROGTV_ONLY) { $env:FROGTV_ONLY } else { 'screens' }
 if ($Only -notmatch '^[a-z]+$') { $Only = '' }
 $Sunshine = if ($env:SUNSHINE_URL) { $env:SUNSHINE_URL } else { 'https://localhost:47990' }
@@ -315,6 +315,8 @@ function Set-Screens {
     foreach ($name in $names) { Write-Host "   $name" }
     Write-Host 'While the TV shows one, it is the main screen and every window is brought to it; all of it goes'
     Write-Host 'back when you leave on the TV. Ctrl+Alt+Shift+Home brings over windows that open later.'
+    Write-Host 'Windows of programs that run as administrator stay on their own screen: Windows protects them,'
+    Write-Host 'and FrogTV leaves them alone to keep this PC safe. Win+Shift+Left or Right arrow moves one by hand.'
 }
 
 # The PC is added either way; screens are a bonus, so a problem here does not undo that.
