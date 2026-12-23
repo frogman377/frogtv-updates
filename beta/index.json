@@ -73,28 +73,28 @@
    "version": "0.1.6"
   },
   {
-   "file": "zips/script.frogtv.browser/script.frogtv.browser-0.1.8.zip",
+   "file": "zips/script.frogtv.browser/script.frogtv.browser-0.1.9.zip",
    "id": "script.frogtv.browser",
    "install": true,
-   "sha256": "66993ce2623a7cfdc166505502626e87c69b32fe2122874bf6027b3af3a63b19",
-   "size": 50466,
-   "version": "0.1.8"
+   "sha256": "7e9e688ce6e9200b3518f25f2c23109bb5dad7199d2daf3a35a02b54524a08df",
+   "size": 50766,
+   "version": "0.1.9"
   },
   {
-   "file": "zips/script.frogtv.busy/script.frogtv.busy-0.1.4.zip",
+   "file": "zips/script.frogtv.busy/script.frogtv.busy-0.1.5.zip",
    "id": "script.frogtv.busy",
    "install": true,
-   "sha256": "007da28e93e09eb745f538843730641b9361aa33b608b584459c967f2b53c6af",
-   "size": 197070,
-   "version": "0.1.4"
+   "sha256": "7cc15baccadd2ebee9e19a0c131742e304f724e0cb5f3b2cf505830dd85b045c",
+   "size": 198311,
+   "version": "0.1.5"
   },
   {
-   "file": "zips/script.frogtv.desktop/script.frogtv.desktop-0.1.2.zip",
+   "file": "zips/script.frogtv.desktop/script.frogtv.desktop-0.1.3.zip",
    "id": "script.frogtv.desktop",
    "install": true,
-   "sha256": "b0944e595b6183734ac5945ed70ea6539c3014f3964c5d44effe9396839990c5",
-   "size": 130481,
-   "version": "0.1.2"
+   "sha256": "ee64c7319d3ff61e033a8ed1e1fb0f493d542275e370a346029eb7953484c10a",
+   "size": 130587,
+   "version": "0.1.3"
   },
   {
    "file": "zips/script.frogtv.emby/script.frogtv.emby-0.1.10.zip",
@@ -267,6 +267,6 @@
  ],
  "channel": "beta",
  "format": 1,
- "published": "2026-12-23T09:26:41Z",
- "serial": 147
+ "published": "2026-12-23T09:29:50Z",
+ "serial": 148
 }
