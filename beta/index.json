@@ -1,12 +1,12 @@
 {
  "addons": [
   {
-   "file": "zips/plugin.program.frogtv.apps/plugin.program.frogtv.apps-0.2.10.zip",
+   "file": "zips/plugin.program.frogtv.apps/plugin.program.frogtv.apps-0.2.11.zip",
    "id": "plugin.program.frogtv.apps",
    "install": false,
-   "sha256": "be56b2d5deb8fa1938eabfd9469191a25e3045acecea823b849f99d76ec31fa3",
-   "size": 367728,
-   "version": "0.2.10"
+   "sha256": "5822de2b2f29de34002c78a3099183196e78d0dcf17afb753368902367ba222d",
+   "size": 384406,
+   "version": "0.2.11"
   },
   {
    "file": "zips/plugin.program.frogtv.games/plugin.program.frogtv.games-0.1.4.zip",
@@ -267,6 +267,6 @@
  ],
  "channel": "beta",
  "format": 1,
- "published": "2026-12-23T05:08:08Z",
- "serial": 128
+ "published": "2026-12-23T05:27:13Z",
+ "serial": 129
 }
