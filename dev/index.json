@@ -409,6 +409,12 @@
    "changes": [
     {
      "text": [
+      "New: What's new, a page with things worth trying. Each has a picture and a button that opens it."
+     ],
+     "version": "0.1.14"
+    },
+    {
+     "text": [
       "The colors follow the theme you choose in Settings, Appearance."
      ],
      "version": "0.1.13"
@@ -436,20 +442,14 @@
       "The page about the remote explains the air mouse of the Ugoos remote."
      ],
      "version": "0.1.9"
-    },
-    {
-     "text": [
-      "With a mouse, every page has a Back button and every pop-up has a close button."
-     ],
-     "version": "0.1.8"
     }
    ],
-   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.13.zip",
+   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.14.zip",
    "id": "script.frogtv.help",
    "install": true,
-   "sha256": "89fe79385eedabb15a0ee26b05a8733f2053567aeb1850300129a56b47202e59",
-   "size": 50447,
-   "version": "0.1.13"
+   "sha256": "3f2abd192b7728f160fc43cc5baa2959bbd94a25909e9a86501ed43ee0de3bb5",
+   "size": 321347,
+   "version": "0.1.14"
   },
   {
    "changes": [
@@ -694,6 +694,12 @@
    "changes": [
     {
      "text": [
+      "Search finds the What's new page."
+     ],
+     "version": "0.1.13"
+    },
+    {
+     "text": [
       "The colors follow the theme you choose in Settings, Appearance.",
       "Search finds the Themes and colors page."
      ],
@@ -724,12 +730,12 @@
      "version": "0.1.8"
     }
    ],
-   "file": "zips/script.frogtv.search/script.frogtv.search-0.1.12.zip",
+   "file": "zips/script.frogtv.search/script.frogtv.search-0.1.13.zip",
    "id": "script.frogtv.search",
    "install": true,
-   "sha256": "6fa129609c088b3041a0a50c93e7517cca19df2d8229c587954b14b952db9871",
-   "size": 48068,
-   "version": "0.1.12"
+   "sha256": "c79a769ecd390c85e12cf1f01a3b181b23c1fe93d8ea00102043e2f14824cfeb",
+   "size": 51032,
+   "version": "0.1.13"
   },
   {
    "changes": [
@@ -891,6 +897,12 @@
    "changes": [
     {
      "text": [
+      "Settings, Updates opens the What's new page too."
+     ],
+     "version": "0.1.24"
+    },
+    {
+     "text": [
       "New: update history opens the release notes of every update.",
       "On the dev channel you can read the release notes right after an update, or later in Settings, Updates."
      ],
@@ -919,23 +931,23 @@
       "Clearer wording on every screen."
      ],
      "version": "0.1.19"
-    },
-    {
-     "text": [
-      "Switching from dev to beta takes the box back to the latest beta."
-     ],
-     "version": "0.1.18"
     }
    ],
-   "file": "zips/service.frogtv.update/service.frogtv.update-0.1.23.zip",
+   "file": "zips/service.frogtv.update/service.frogtv.update-0.1.24.zip",
    "id": "service.frogtv.update",
    "install": false,
-   "sha256": "bd072e8285689757512c333dfc26dfef3a3cc0c6790673d27530fbca6e19d99f",
-   "size": 58852,
-   "version": "0.1.23"
+   "sha256": "bb6da38d72720c9fe963b5ab84f992e78d1a4a463f6803426e4c39aefd023dd7",
+   "size": 59892,
+   "version": "0.1.24"
   },
   {
    "changes": [
+    {
+     "text": [
+      "A What's new button shows on the home screen when there's something new to try."
+     ],
+     "version": "0.4.35"
+    },
     {
      "text": [
       "After an update, a Release notes button shows on the home screen until you've read them."
@@ -965,20 +977,14 @@
       "Leaving an app's settings with Back keeps what you changed. Before, only OK did."
      ],
      "version": "0.4.30"
-    },
-    {
-     "text": [
-      "Frogflix has a Watchlist page."
-     ],
-     "version": "0.4.29"
     }
    ],
-   "file": "zips/skin.frogtv/skin.frogtv-0.4.34.zip",
+   "file": "zips/skin.frogtv/skin.frogtv-0.4.35.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "1b339400f03d5a7cce3966034147f4228bd770a40bd87772386901c46bd8cb76",
-   "size": 6640854,
-   "version": "0.4.34"
+   "sha256": "4edf5d26e7020e43d0812f9f77160eb2910154ee90c8c0bbc43d83f1c1a9fbaf",
+   "size": 6641005,
+   "version": "0.4.35"
   }
  ],
  "channel": "dev",
@@ -1001,6 +1007,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-24T20:24:15Z",
- "serial": 161
+ "published": "2026-12-24T20:44:25Z",
+ "serial": 162
 }
