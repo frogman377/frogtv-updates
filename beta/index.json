@@ -57,14 +57,6 @@
    "version": "8.0.0~beta20+frogtv.13"
   },
   {
-   "file": "zips/resource.language.en_frogtv/resource.language.en_frogtv-1.0.6.zip",
-   "id": "resource.language.en_frogtv",
-   "install": false,
-   "sha256": "fc33508737b2d9e5d9e3811727f2e15416355deba1890585305b2ad32f27999c",
-   "size": 26586,
-   "version": "1.0.6"
-  },
-  {
    "file": "zips/screensaver.frogtv/screensaver.frogtv-0.1.8.zip",
    "id": "screensaver.frogtv",
    "install": true,
@@ -267,6 +259,6 @@
  ],
  "channel": "beta",
  "format": 1,
- "published": "2026-12-24T04:03:21Z",
- "serial": 187
+ "published": "2026-12-24T04:05:29Z",
+ "serial": 188
 }
