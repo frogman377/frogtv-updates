@@ -249,12 +249,12 @@
    "version": "0.1.22"
   },
   {
-   "file": "zips/skin.frogtv/skin.frogtv-0.4.32.zip",
+   "file": "zips/skin.frogtv/skin.frogtv-0.4.33.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "34856e4d3af18b9e0f57c2f9425ec06d013a0684369179379513d2ad11d68bea",
-   "size": 6639964,
-   "version": "0.4.32"
+   "sha256": "f7418ea7eea2bd54c7f24939df149a7937da7fc2d71016cc5a44f3606de8ab0a",
+   "size": 6640532,
+   "version": "0.4.33"
   }
  ],
  "channel": "beta",
@@ -269,6 +269,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-24T18:55:02Z",
- "serial": 194
+ "published": "2026-12-24T19:54:03Z",
+ "serial": 195
 }
