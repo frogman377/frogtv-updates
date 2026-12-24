@@ -241,12 +241,12 @@
    "version": "0.1.8"
   },
   {
-   "file": "zips/service.frogtv.update/service.frogtv.update-0.1.19.zip",
+   "file": "zips/service.frogtv.update/service.frogtv.update-0.1.20.zip",
    "id": "service.frogtv.update",
    "install": false,
-   "sha256": "5de4d5cb61a473c6fe76363028a2e89cbb317754a057cf3e7966bcf8f35b58ac",
-   "size": 52266,
-   "version": "0.1.19"
+   "sha256": "73d39333bf4e9e5db77472583d6490524de01a53a72a7d44cc66c974c761a6c5",
+   "size": 53355,
+   "version": "0.1.20"
   },
   {
    "file": "zips/skin.frogtv/skin.frogtv-0.4.32.zip",
@@ -259,6 +259,16 @@
  ],
  "channel": "beta",
  "format": 1,
- "published": "2026-12-24T04:27:24Z",
- "serial": 191
+ "in_place": [
+  {
+   "file": "in-place/resource.language.en_frogtv/resource.language.en_frogtv-1.0.6.zip",
+   "id": "resource.language.en_frogtv",
+   "install": false,
+   "sha256": "fc33508737b2d9e5d9e3811727f2e15416355deba1890585305b2ad32f27999c",
+   "size": 26586,
+   "version": "1.0.6"
+  }
+ ],
+ "published": "2026-12-24T04:53:54Z",
+ "serial": 192
 }
