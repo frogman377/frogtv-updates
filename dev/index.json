@@ -54,6 +54,12 @@
    "changes": [
     {
      "text": [
+      "The new Discover page can put titles on your watchlist and take them off again."
+     ],
+     "version": "0.3.0"
+    },
+    {
+     "text": [
       "Collections now show the whole list. Titles that aren't on Frogflix yet are dimmed and have a plus: press OK on one to request it. Only want to see what you have? Turn on \"On Frogflix only\" at the top."
      ],
      "version": "0.2.9"
@@ -84,12 +90,12 @@
      "version": "0.2.5"
     }
    ],
-   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.2.9.zip",
+   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.3.0.zip",
    "id": "plugin.video.frogflix",
    "install": false,
-   "sha256": "76fb26ed47e1ef603321fd456523ded772f3c765bb647b49c64b3b1d442db183",
-   "size": 146676,
-   "version": "0.2.9"
+   "sha256": "e24f17a44820e39cc48b2d6481412a2cb94e6d1ee57f0c0a073b2fe8c72ff544",
+   "size": 147241,
+   "version": "0.3.0"
   },
   {
    "changes": [
@@ -325,6 +331,12 @@
    "changes": [
     {
      "text": [
+      "The menu item Request is now Discover, with filters and streaming services."
+     ],
+     "version": "0.1.17"
+    },
+    {
+     "text": [
       "The colors follow the theme you choose in Settings, Appearance."
      ],
      "version": "0.1.16"
@@ -342,12 +354,12 @@
      "version": "0.1.14"
     }
    ],
-   "file": "zips/script.frogtv.emby/script.frogtv.emby-0.1.16.zip",
+   "file": "zips/script.frogtv.emby/script.frogtv.emby-0.1.17.zip",
    "id": "script.frogtv.emby",
    "install": true,
-   "sha256": "0db8e56235d9b8ddaebcc8293527fad519d1a9d8624405d819a9d68978779911",
-   "size": 515865,
-   "version": "0.1.16"
+   "sha256": "bfb45264f99e98a85aadb9390c33cab2febb8a11685fe61924e2b30185dc267a",
+   "size": 520291,
+   "version": "0.1.17"
   },
   {
    "changes": [
@@ -415,6 +427,12 @@
    "changes": [
     {
      "text": [
+      "What's new shows the Discover page and opens it for you."
+     ],
+     "version": "0.1.16"
+    },
+    {
+     "text": [
       "What's new shows how to complete a collection in Frogflix."
      ],
      "version": "0.1.15"
@@ -442,23 +460,23 @@
       "Clearer wording on every screen."
      ],
      "version": "0.1.11"
-    },
-    {
-     "text": [
-      "There is an answer now for a TV that cuts off the edges of the picture."
-     ],
-     "version": "0.1.10"
     }
    ],
-   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.15.zip",
+   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.16.zip",
    "id": "script.frogtv.help",
    "install": true,
-   "sha256": "7b0c883243a87a6f10df84d152eb31636c23e70adb41e53e797653ab1c6e5acc",
-   "size": 325219,
-   "version": "0.1.15"
+   "sha256": "7b28583aeac6f62dbe23823d6e775c9b2be7ff87ebb0eae896992db0275bbb6e",
+   "size": 336385,
+   "version": "0.1.16"
   },
   {
    "changes": [
+    {
+     "text": [
+      "The menu item Request is now Discover, with filters and streaming services."
+     ],
+     "version": "0.1.17"
+    },
     {
      "text": [
       "The colors follow the theme you choose in Settings, Appearance."
@@ -478,12 +496,12 @@
      "version": "0.1.14"
     }
    ],
-   "file": "zips/script.frogtv.jellyfin/script.frogtv.jellyfin-0.1.16.zip",
+   "file": "zips/script.frogtv.jellyfin/script.frogtv.jellyfin-0.1.17.zip",
    "id": "script.frogtv.jellyfin",
    "install": true,
-   "sha256": "e483c726ac317c0e4cec2a8c5e6334fff09ec84bb816d77be136374e697288fb",
-   "size": 524334,
-   "version": "0.1.16"
+   "sha256": "4df417e0d023d623a931fc85e384bc0e394d09384cf88d33d6e460c8bc9a804c",
+   "size": 528752,
+   "version": "0.1.17"
   },
   {
    "changes": [
@@ -660,6 +678,12 @@
    "changes": [
     {
      "text": [
+      "Requests is now Discover: find something to watch by streaming service, genre, studio, year or rating, see what is trending or picked for you, and request it or save it to your watchlist."
+     ],
+     "version": "0.2.0"
+    },
+    {
+     "text": [
       "You can request a movie or show right from a Frogflix collection. The collection then shows it as Requested."
      ],
      "version": "0.1.10"
@@ -687,20 +711,14 @@
       "With a mouse, every page has a Back button and every pop-up has a close button."
      ],
      "version": "0.1.6"
-    },
-    {
-     "text": [
-      "Requests works on a box in another home too."
-     ],
-     "version": "0.1.5"
     }
    ],
-   "file": "zips/script.frogtv.requests/script.frogtv.requests-0.1.10.zip",
+   "file": "zips/script.frogtv.requests/script.frogtv.requests-0.2.0.zip",
    "id": "script.frogtv.requests",
    "install": true,
-   "sha256": "cad1bc1fa54820905cf0149d79ab6cb4eba1da31bcc142ab6e6a95c3c54c2f9c",
-   "size": 92168,
-   "version": "0.1.10"
+   "sha256": "797054c8d7db9c89520a34ec5dea85094f615af842c5c8d8031f709995da3447",
+   "size": 131712,
+   "version": "0.2.0"
   },
   {
    "changes": [
@@ -956,6 +974,12 @@
    "changes": [
     {
      "text": [
+      "The menu item Request is now Discover, with a new icon."
+     ],
+     "version": "0.4.37"
+    },
+    {
+     "text": [
       "Collections have a switch called \"On Frogflix only\", and the line at the top says how many of the list you have, like 166 of 250."
      ],
      "version": "0.4.36"
@@ -983,20 +1007,14 @@
       "The Themes and colors page always opens on the themes."
      ],
      "version": "0.4.32"
-    },
-    {
-     "text": [
-      "New: themes. Pick a look for all of FrogTV, or choose your own colors and background, in Settings, Appearance."
-     ],
-     "version": "0.4.31"
     }
    ],
-   "file": "zips/skin.frogtv/skin.frogtv-0.4.36.zip",
+   "file": "zips/skin.frogtv/skin.frogtv-0.4.37.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "735808a5da9ba5e248273bc774900f9f581708f73b15381d3079f6c403fd37b8",
-   "size": 6642045,
-   "version": "0.4.36"
+   "sha256": "c0eba41f3f6da5e6f1cfdf31667f65223960af61eb31e4656f4b445b655d51bd",
+   "size": 6645924,
+   "version": "0.4.37"
   }
  ],
  "channel": "dev",
@@ -1019,6 +1037,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-24T21:04:41Z",
- "serial": 163
+ "published": "2026-12-24T21:30:44Z",
+ "serial": 164
 }
