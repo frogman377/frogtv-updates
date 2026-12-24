@@ -57,14 +57,6 @@
    "version": "8.0.0~beta20+frogtv.12"
   },
   {
-   "file": "zips/resource.language.en_frogtv/resource.language.en_frogtv-1.0.5.zip",
-   "id": "resource.language.en_frogtv",
-   "install": false,
-   "sha256": "8d58a01d698036475dc535f9d50b56e1b3629cb0577c8561dbaf7b30fc95361d",
-   "size": 22412,
-   "version": "1.0.5"
-  },
-  {
    "file": "zips/screensaver.frogtv/screensaver.frogtv-0.1.7.zip",
    "id": "screensaver.frogtv",
    "install": true,
@@ -249,12 +241,12 @@
    "version": "0.1.7"
   },
   {
-   "file": "zips/service.frogtv.update/service.frogtv.update-0.1.16.zip",
+   "file": "zips/service.frogtv.update/service.frogtv.update-0.1.20.zip",
    "id": "service.frogtv.update",
    "install": false,
-   "sha256": "eba9e08f7fa73108aa11cbf660322bbc53d200b9ff7fe9fe1ddc7fca46710a12",
-   "size": 50430,
-   "version": "0.1.16"
+   "sha256": "73d39333bf4e9e5db77472583d6490524de01a53a72a7d44cc66c974c761a6c5",
+   "size": 53355,
+   "version": "0.1.20"
   },
   {
    "file": "zips/skin.frogtv/skin.frogtv-0.4.25.zip",
@@ -267,6 +259,16 @@
  ],
  "channel": "test",
  "format": 1,
- "published": "2026-12-24T01:58:13Z",
- "serial": 7
+ "in_place": [
+  {
+   "file": "zips/resource.language.en_frogtv/resource.language.en_frogtv-1.0.5.zip",
+   "id": "resource.language.en_frogtv",
+   "install": false,
+   "sha256": "8d58a01d698036475dc535f9d50b56e1b3629cb0577c8561dbaf7b30fc95361d",
+   "size": 22412,
+   "version": "1.0.5"
+  }
+ ],
+ "published": "2026-12-24T04:56:14Z",
+ "serial": 8
 }
