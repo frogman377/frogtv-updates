@@ -1,0 +1,14 @@
+{
+ "app": {
+  "code": 5,
+  "file": "apks/FrogTV-Launcher-0.1.4.apk",
+  "id": "tv.frogtv.launcher",
+  "sha256": "baaf186012078775accad94f6da66e76cbb3be525a8360e9731e3fa340782252",
+  "size": 1231768,
+  "version": "0.1.4"
+ },
+ "channel": "home",
+ "format": 1,
+ "published": "2026-12-24T22:20:50Z",
+ "serial": 1
+}
