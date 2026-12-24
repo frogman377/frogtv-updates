@@ -73,12 +73,12 @@
    "version": "0.1.7"
   },
   {
-   "file": "zips/script.frogtv.browser/script.frogtv.browser-0.1.15.zip",
+   "file": "zips/script.frogtv.browser/script.frogtv.browser-0.1.16.zip",
    "id": "script.frogtv.browser",
    "install": true,
-   "sha256": "497b1fa6e567c2fbd1a09decbec57a3110ea291ab257851335fa0139afc2f580",
-   "size": 79838,
-   "version": "0.1.15"
+   "sha256": "49b53ac76906e7345945cc3bdbad57cbf5b1bfa3797a19c766e7702b3cb5e93c",
+   "size": 81090,
+   "version": "0.1.16"
   },
   {
    "file": "zips/script.frogtv.busy/script.frogtv.busy-0.1.6.zip",
@@ -89,12 +89,12 @@
    "version": "0.1.6"
   },
   {
-   "file": "zips/script.frogtv.desktop/script.frogtv.desktop-0.1.5.zip",
+   "file": "zips/script.frogtv.desktop/script.frogtv.desktop-0.1.6.zip",
    "id": "script.frogtv.desktop",
    "install": true,
-   "sha256": "4838b14aecbcc173f7f30c37030a559f268d70e71a95664d790da576f3556793",
-   "size": 131718,
-   "version": "0.1.5"
+   "sha256": "55c0e027d271b75c14d503f18016f8e76ef9eb83e779c7a785b40e0d9a58b244",
+   "size": 131757,
+   "version": "0.1.6"
   },
   {
    "file": "zips/script.frogtv.emby/script.frogtv.emby-0.1.14.zip",
@@ -161,12 +161,12 @@
    "version": "0.1.21"
   },
   {
-   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.16.zip",
+   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.17.zip",
    "id": "script.frogtv.remotedesktop",
    "install": false,
-   "sha256": "1d629f0b79e6a86a8af3f79300eb220f9b02a4b64c901cfc898cfebb1f1f82d9",
-   "size": 833575,
-   "version": "0.3.16"
+   "sha256": "1b0846f8b078273380e2df698e0180276a1236697653cbc169603447f22a514f",
+   "size": 833931,
+   "version": "0.3.17"
   },
   {
    "file": "zips/script.frogtv.report/script.frogtv.report-0.1.3.zip",
@@ -267,6 +267,6 @@
  ],
  "channel": "dev",
  "format": 1,
- "published": "2026-12-24T02:36:17Z",
- "serial": 145
+ "published": "2026-12-24T03:05:17Z",
+ "serial": 146
 }
