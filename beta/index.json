@@ -121,12 +121,12 @@
    "version": "0.1.1"
   },
   {
-   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.9.zip",
+   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.10.zip",
    "id": "script.frogtv.help",
    "install": true,
-   "sha256": "e66916fefd3db5ffa9394607f68a858b0200e7d8b8896b21e40baa967c31d364",
-   "size": 52715,
-   "version": "0.1.9"
+   "sha256": "d0ac7adf1f00a816ab2f6a373dde5477fba219b0fd19cd84725e258a0957c155",
+   "size": 52765,
+   "version": "0.1.10"
   },
   {
    "file": "zips/script.frogtv.jellyfin/script.frogtv.jellyfin-0.1.14.zip",
@@ -185,20 +185,20 @@
    "version": "0.1.6"
   },
   {
-   "file": "zips/script.frogtv.search/script.frogtv.search-0.1.8.zip",
+   "file": "zips/script.frogtv.search/script.frogtv.search-0.1.9.zip",
    "id": "script.frogtv.search",
    "install": true,
-   "sha256": "416596f96d399d7074b73006fd1bd950e4d364e2d7d7a3e88e4343fb11408ea2",
-   "size": 50672,
-   "version": "0.1.8"
+   "sha256": "24ad0ba7080fb26493fc125dae1b8a71025d33f08b25a7207867d36b8beaa605",
+   "size": 50748,
+   "version": "0.1.9"
   },
   {
-   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.24.zip",
+   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.25.zip",
    "id": "script.frogtv.setup",
    "install": true,
-   "sha256": "ab39f1edd8a045d07cd7c7a7aa649dfa516d38d51e66cfc8e2fdc0355e541b9d",
-   "size": 271004,
-   "version": "0.2.24"
+   "sha256": "d3f8ec8f31df6a5bac262c3d09a7e8c83819be8433d669dae2406fbc3927c96f",
+   "size": 282736,
+   "version": "0.2.25"
   },
   {
    "file": "zips/script.frogtv.sleeptimer/script.frogtv.sleeptimer-0.1.1.zip",
@@ -257,16 +257,16 @@
    "version": "0.1.17"
   },
   {
-   "file": "zips/skin.frogtv/skin.frogtv-0.4.26.zip",
+   "file": "zips/skin.frogtv/skin.frogtv-0.4.27.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "8def36e28a027d0263f26fbb9090b2508cb2eaa7bc826b136222678a8d3f6a9a",
-   "size": 5384618,
-   "version": "0.4.26"
+   "sha256": "d6061e05e86a6985cc68868c62fa606f84ab3f627e67b273b11ab8e086b1c919",
+   "size": 5386295,
+   "version": "0.4.27"
   }
  ],
  "channel": "beta",
  "format": 1,
- "published": "2026-12-24T02:25:38Z",
- "serial": 180
+ "published": "2026-12-24T02:27:04Z",
+ "serial": 181
 }
