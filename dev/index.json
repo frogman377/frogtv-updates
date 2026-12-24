@@ -1,6 +1,20 @@
 {
  "addons": [
   {
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.2.15"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.2.14"
+    }
+   ],
    "file": "zips/plugin.program.frogtv.apps/plugin.program.frogtv.apps-0.2.15.zip",
    "id": "plugin.program.frogtv.apps",
    "install": false,
@@ -9,6 +23,26 @@
    "version": "0.2.15"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.1.9"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.8"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.1.7"
+    }
+   ],
    "file": "zips/plugin.program.frogtv.games/plugin.program.frogtv.games-0.1.9.zip",
    "id": "plugin.program.frogtv.games",
    "install": true,
@@ -17,6 +51,33 @@
    "version": "0.1.9"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "Search, a person's page and the watchlist show movies you've already watched too."
+     ],
+     "version": "0.2.8"
+    },
+    {
+     "text": [
+      "New: your Plex watchlist. Add a title with the bookmark button on its page, or from its menu.",
+      "A title that isn't in your library can be requested from the list."
+     ],
+     "version": "0.2.7"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.2.6"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.2.5"
+    }
+   ],
    "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.2.8.zip",
    "id": "plugin.video.frogflix",
    "install": false,
@@ -25,6 +86,26 @@
    "version": "0.2.8"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.2.7"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.2.6"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.2.5"
+    }
+   ],
    "file": "zips/plugin.video.frogtv.news/plugin.video.frogtv.news-0.2.7.zip",
    "id": "plugin.video.frogtv.news",
    "install": true,
@@ -33,6 +114,26 @@
    "version": "0.2.7"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.4.6"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.4.5"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.4.4"
+    }
+   ],
    "file": "zips/plugin.video.kick/plugin.video.kick-0.4.6.zip",
    "id": "plugin.video.kick",
    "install": false,
@@ -41,6 +142,26 @@
    "version": "0.4.6"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "4.0.0~beta1+frogtv.7"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "4.0.0~beta1+frogtv.6"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "4.0.0~beta1+frogtv.5"
+    }
+   ],
    "file": "zips/plugin.video.twitch/plugin.video.twitch-4.0.0~beta1+frogtv.7.zip",
    "id": "plugin.video.twitch",
    "install": false,
@@ -49,6 +170,26 @@
    "version": "4.0.0~beta1+frogtv.7"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "8.0.0~beta20+frogtv.14"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "8.0.0~beta20+frogtv.13"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "8.0.0~beta20+frogtv.12"
+    }
+   ],
    "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.14.zip",
    "id": "plugin.video.youtube",
    "install": false,
@@ -57,6 +198,26 @@
    "version": "8.0.0~beta20+frogtv.14"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.1.9"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.8"
+    },
+    {
+     "text": [
+      "Fixed: FrogTV could restart when an update came in while the screen saver was on."
+     ],
+     "version": "0.1.7"
+    }
+   ],
    "file": "zips/screensaver.frogtv/screensaver.frogtv-0.1.9.zip",
    "id": "screensaver.frogtv",
    "install": true,
@@ -65,6 +226,44 @@
    "version": "0.1.9"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "Hold Back for 1.5 seconds to leave the browser, so a long press no longer closes it by accident."
+     ],
+     "version": "0.1.19"
+    },
+    {
+     "text": [
+      "The mouse speed you choose in Remote setup counts in the browser too."
+     ],
+     "version": "0.1.18"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.17"
+    },
+    {
+     "text": [
+      "Hold Back for a second to leave the browser."
+     ],
+     "version": "0.1.16"
+    },
+    {
+     "text": [
+      "The volume bar shows over the browser."
+     ],
+     "version": "0.1.15"
+    },
+    {
+     "text": [
+      "A \"Back to FrogTV\" button for the mouse."
+     ],
+     "version": "0.1.14"
+    }
+   ],
    "file": "zips/script.frogtv.browser/script.frogtv.browser-0.1.19.zip",
    "id": "script.frogtv.browser",
    "install": true,
@@ -73,6 +272,14 @@
    "version": "0.1.19"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.7"
+    }
+   ],
    "file": "zips/script.frogtv.busy/script.frogtv.busy-0.1.7.zip",
    "id": "script.frogtv.busy",
    "install": true,
@@ -81,6 +288,26 @@
    "version": "0.1.7"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.7"
+    },
+    {
+     "text": [
+      "Hold Back for a second to leave the Desktop."
+     ],
+     "version": "0.1.6"
+    },
+    {
+     "text": [
+      "The Desktop opens in about 4 seconds, closes in 1, and has sound."
+     ],
+     "version": "0.1.5"
+    }
+   ],
    "file": "zips/script.frogtv.desktop/script.frogtv.desktop-0.1.7.zip",
    "id": "script.frogtv.desktop",
    "install": true,
@@ -89,6 +316,26 @@
    "version": "0.1.7"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.1.16"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.15"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.1.14"
+    }
+   ],
    "file": "zips/script.frogtv.emby/script.frogtv.emby-0.1.16.zip",
    "id": "script.frogtv.emby",
    "install": true,
@@ -97,6 +344,44 @@
    "version": "0.1.16"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.2.5"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.2.4"
+    },
+    {
+     "text": [
+      "After a crash, the TV asks for a report once, not at every start."
+     ],
+     "version": "0.2.3"
+    },
+    {
+     "text": [
+      "The \"Thank you\" for one report no longer covers the picture for the next one."
+     ],
+     "version": "0.2.2"
+    },
+    {
+     "text": [
+      "A report sent right after a start arrives once, not twice."
+     ],
+     "version": "0.2.1"
+    },
+    {
+     "text": [
+      "New: the web browser button on the remote reports a problem, with a picture of the screen."
+     ],
+     "version": "0.2.0"
+    }
+   ],
    "file": "zips/script.frogtv.feedback/script.frogtv.feedback-0.2.5.zip",
    "id": "script.frogtv.feedback",
    "install": true,
@@ -105,6 +390,14 @@
    "version": "0.2.5"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.2"
+    }
+   ],
    "file": "zips/script.frogtv.gamestream/script.frogtv.gamestream-0.1.2.zip",
    "id": "script.frogtv.gamestream",
    "install": true,
@@ -113,6 +406,44 @@
    "version": "0.1.2"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.1.13"
+    },
+    {
+     "text": [
+      "The page about the remote says how to change the speed of the mouse pointer."
+     ],
+     "version": "0.1.12"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.11"
+    },
+    {
+     "text": [
+      "There is an answer now for a TV that cuts off the edges of the picture."
+     ],
+     "version": "0.1.10"
+    },
+    {
+     "text": [
+      "The page about the remote explains the air mouse of the Ugoos remote."
+     ],
+     "version": "0.1.9"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.1.8"
+    }
+   ],
    "file": "zips/script.frogtv.help/script.frogtv.help-0.1.13.zip",
    "id": "script.frogtv.help",
    "install": true,
@@ -121,6 +452,26 @@
    "version": "0.1.13"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.1.16"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.15"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.1.14"
+    }
+   ],
    "file": "zips/script.frogtv.jellyfin/script.frogtv.jellyfin-0.1.16.zip",
    "id": "script.frogtv.jellyfin",
    "install": true,
@@ -129,6 +480,33 @@
    "version": "0.1.16"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.1.37"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.36"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button.",
+      "The TV guide has a Menu button."
+     ],
+     "version": "0.1.35"
+    },
+    {
+     "text": [
+      "Every filter button is on the screen, so a mouse reaches all of them."
+     ],
+     "version": "0.1.34"
+    }
+   ],
    "file": "zips/script.frogtv.livetv/script.frogtv.livetv-0.1.37.zip",
    "id": "script.frogtv.livetv",
    "install": true,
@@ -137,6 +515,26 @@
    "version": "0.1.37"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.1.6"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.5"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.1.4"
+    }
+   ],
    "file": "zips/script.frogtv.photos/script.frogtv.photos-0.1.6.zip",
    "id": "script.frogtv.photos",
    "install": true,
@@ -145,6 +543,44 @@
    "version": "0.1.6"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.1.24"
+    },
+    {
+     "text": [
+      "New: choose how fast the mouse pointer moves: slow, normal or fast."
+     ],
+     "version": "0.1.23"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.22"
+    },
+    {
+     "text": [
+      "When the TV plays the sound instead of your sound system, the volume bar says so and tells you what to do."
+     ],
+     "version": "0.1.21"
+    },
+    {
+     "text": [
+      "The Menu, OK and Channel buttons work on more Bluetooth remotes."
+     ],
+     "version": "0.1.20"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.1.19"
+    }
+   ],
    "file": "zips/script.frogtv.remote/script.frogtv.remote-0.1.24.zip",
    "id": "script.frogtv.remote",
    "install": false,
@@ -153,6 +589,38 @@
    "version": "0.1.24"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "Hold Back for 1.5 seconds to leave Remote Desktop."
+     ],
+     "version": "0.3.20"
+    },
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.3.19"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.3.18"
+    },
+    {
+     "text": [
+      "Hold Back for a second to leave Remote Desktop or a game."
+     ],
+     "version": "0.3.17"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.3.16"
+    }
+   ],
    "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.20.zip",
    "id": "script.frogtv.remotedesktop",
    "install": false,
@@ -161,6 +629,20 @@
    "version": "0.3.20"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "A report also says how the box last went off, for example in a power cut."
+     ],
+     "version": "0.1.5"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.4"
+    }
+   ],
    "file": "zips/script.frogtv.report/script.frogtv.report-0.1.5.zip",
    "id": "script.frogtv.report",
    "install": true,
@@ -169,6 +651,38 @@
    "version": "0.1.5"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.1.9"
+    },
+    {
+     "text": [
+      "A title you request goes on your Plex watchlist. You can turn that off in the app's settings."
+     ],
+     "version": "0.1.8"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.7"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.1.6"
+    },
+    {
+     "text": [
+      "Requests works on a box in another home too."
+     ],
+     "version": "0.1.5"
+    }
+   ],
    "file": "zips/script.frogtv.requests/script.frogtv.requests-0.1.9.zip",
    "id": "script.frogtv.requests",
    "install": true,
@@ -177,6 +691,39 @@
    "version": "0.1.9"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance.",
+      "Search finds the Themes and colors page."
+     ],
+     "version": "0.1.12"
+    },
+    {
+     "text": [
+      "Search finds the mouse speed setting."
+     ],
+     "version": "0.1.11"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.10"
+    },
+    {
+     "text": [
+      "Search finds the page that fits the picture to your TV."
+     ],
+     "version": "0.1.9"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.1.8"
+    }
+   ],
    "file": "zips/script.frogtv.search/script.frogtv.search-0.1.12.zip",
    "id": "script.frogtv.search",
    "install": true,
@@ -185,6 +732,44 @@
    "version": "0.1.12"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.2.27"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.2.26"
+    },
+    {
+     "text": [
+      "New: fit the picture to a TV that cuts off its edges, with Up and Down on the remote. It's in Sound and picture."
+     ],
+     "version": "0.2.25"
+    },
+    {
+     "text": [
+      "Fixed: surround sound could turn into plain stereo after a restart, and stay that way."
+     ],
+     "version": "0.2.24"
+    },
+    {
+     "text": [
+      "Pairing the Ugoos remote for its air mouse is explained step by step."
+     ],
+     "version": "0.2.23"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.2.21"
+    }
+   ],
    "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.27.zip",
    "id": "script.frogtv.setup",
    "install": true,
@@ -193,6 +778,20 @@
    "version": "0.2.27"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.1.3"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.2"
+    }
+   ],
    "file": "zips/script.frogtv.sleeptimer/script.frogtv.sleeptimer-0.1.3.zip",
    "id": "script.frogtv.sleeptimer",
    "install": true,
@@ -201,6 +800,26 @@
    "version": "0.1.3"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.3.10"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.3.9"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.3.8"
+    }
+   ],
    "file": "zips/script.frogtv.spotify/script.frogtv.spotify-0.3.10.zip",
    "id": "script.frogtv.spotify",
    "install": true,
@@ -209,6 +828,26 @@
    "version": "0.3.10"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.1.6"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.5"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.1.4"
+    }
+   ],
    "file": "zips/script.frogtv.usb/script.frogtv.usb-0.1.6.zip",
    "id": "script.frogtv.usb",
    "install": true,
@@ -233,6 +872,14 @@
    "version": "2.0.0+frogtv.1"
   },
   {
+   "changes": [
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.8"
+    }
+   ],
    "file": "zips/service.frogtv.shield/service.frogtv.shield-0.1.8.zip",
    "id": "service.frogtv.shield",
    "install": false,
@@ -241,26 +888,111 @@
    "version": "0.1.8"
   },
   {
-   "file": "zips/service.frogtv.update/service.frogtv.update-0.1.22.zip",
+   "changes": [
+    {
+     "text": [
+      "New: update history opens the release notes of every update.",
+      "On the dev channel you can read the release notes right after an update, or later in Settings, Updates."
+     ],
+     "version": "0.1.23"
+    },
+    {
+     "text": [
+      "Updates start on Android TV boxes with Android 11."
+     ],
+     "version": "0.1.22"
+    },
+    {
+     "text": [
+      "On Android TV boxes, updates install once you've left the app for a few minutes."
+     ],
+     "version": "0.1.21"
+    },
+    {
+     "text": [
+      "Fixed: a big update could freeze the box. Updates now go in one group after the other."
+     ],
+     "version": "0.1.20"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.19"
+    },
+    {
+     "text": [
+      "Switching from dev to beta takes the box back to the latest beta."
+     ],
+     "version": "0.1.18"
+    }
+   ],
+   "file": "zips/service.frogtv.update/service.frogtv.update-0.1.23.zip",
    "id": "service.frogtv.update",
    "install": false,
-   "sha256": "6ac02106acd991a4772126dfacf91c04dc2da51fb7d60c9a98bd931360480e5c",
-   "size": 54851,
-   "version": "0.1.22"
+   "sha256": "bd072e8285689757512c333dfc26dfef3a3cc0c6790673d27530fbca6e19d99f",
+   "size": 58852,
+   "version": "0.1.23"
   },
   {
-   "file": "zips/skin.frogtv/skin.frogtv-0.4.33.zip",
+   "changes": [
+    {
+     "text": [
+      "After an update, a Release notes button shows on the home screen until you've read them."
+     ],
+     "version": "0.4.34"
+    },
+    {
+     "text": [
+      "The Skip intro button is dark now instead of solid white, so it no longer glares over a movie."
+     ],
+     "version": "0.4.33"
+    },
+    {
+     "text": [
+      "The Themes and colors page always opens on the themes."
+     ],
+     "version": "0.4.32"
+    },
+    {
+     "text": [
+      "New: themes. Pick a look for all of FrogTV, or choose your own colors and background, in Settings, Appearance."
+     ],
+     "version": "0.4.31"
+    },
+    {
+     "text": [
+      "Leaving an app's settings with Back keeps what you changed. Before, only OK did."
+     ],
+     "version": "0.4.30"
+    },
+    {
+     "text": [
+      "Frogflix has a Watchlist page."
+     ],
+     "version": "0.4.29"
+    }
+   ],
+   "file": "zips/skin.frogtv/skin.frogtv-0.4.34.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "f7418ea7eea2bd54c7f24939df149a7937da7fc2d71016cc5a44f3606de8ab0a",
-   "size": 6640532,
-   "version": "0.4.33"
+   "sha256": "1b339400f03d5a7cce3966034147f4228bd770a40bd87772386901c46bd8cb76",
+   "size": 6640854,
+   "version": "0.4.34"
   }
  ],
  "channel": "dev",
  "format": 1,
  "in_place": [
   {
+   "changes": [
+    {
+     "text": [
+      "The player's own menus use American English."
+     ],
+     "version": "1.0.6"
+    }
+   ],
    "file": "in-place/resource.language.en_frogtv/resource.language.en_frogtv-1.0.6.zip",
    "id": "resource.language.en_frogtv",
    "install": false,
@@ -269,6 +1001,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-24T20:19:46Z",
- "serial": 159
+ "published": "2026-12-24T20:24:15Z",
+ "serial": 161
 }
