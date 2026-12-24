@@ -54,6 +54,12 @@
    "changes": [
     {
      "text": [
+      "Collections now show the whole list. Titles that aren't on Frogflix yet are dimmed and have a plus: press OK on one to request it. Only want to see what you have? Turn on \"On Frogflix only\" at the top."
+     ],
+     "version": "0.2.9"
+    },
+    {
+     "text": [
       "Search, a person's page and the watchlist show movies you've already watched too."
      ],
      "version": "0.2.8"
@@ -78,12 +84,12 @@
      "version": "0.2.5"
     }
    ],
-   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.2.8.zip",
+   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.2.9.zip",
    "id": "plugin.video.frogflix",
    "install": false,
-   "sha256": "a654989e220f2212a4307b1f80617d97d280cca74ca07519aeb1ec34cbf7d5f3",
-   "size": 138229,
-   "version": "0.2.8"
+   "sha256": "76fb26ed47e1ef603321fd456523ded772f3c765bb647b49c64b3b1d442db183",
+   "size": 146676,
+   "version": "0.2.9"
   },
   {
    "changes": [
@@ -409,6 +415,12 @@
    "changes": [
     {
      "text": [
+      "What's new shows how to complete a collection in Frogflix."
+     ],
+     "version": "0.1.15"
+    },
+    {
+     "text": [
       "New: What's new, a page with things worth trying. Each has a picture and a button that opens it."
      ],
      "version": "0.1.14"
@@ -436,20 +448,14 @@
       "There is an answer now for a TV that cuts off the edges of the picture."
      ],
      "version": "0.1.10"
-    },
-    {
-     "text": [
-      "The page about the remote explains the air mouse of the Ugoos remote."
-     ],
-     "version": "0.1.9"
     }
    ],
-   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.14.zip",
+   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.15.zip",
    "id": "script.frogtv.help",
    "install": true,
-   "sha256": "3f2abd192b7728f160fc43cc5baa2959bbd94a25909e9a86501ed43ee0de3bb5",
-   "size": 321347,
-   "version": "0.1.14"
+   "sha256": "7b0c883243a87a6f10df84d152eb31636c23e70adb41e53e797653ab1c6e5acc",
+   "size": 325219,
+   "version": "0.1.15"
   },
   {
    "changes": [
@@ -654,6 +660,12 @@
    "changes": [
     {
      "text": [
+      "You can request a movie or show right from a Frogflix collection. The collection then shows it as Requested."
+     ],
+     "version": "0.1.10"
+    },
+    {
+     "text": [
       "The colors follow the theme you choose in Settings, Appearance."
      ],
      "version": "0.1.9"
@@ -683,12 +695,12 @@
      "version": "0.1.5"
     }
    ],
-   "file": "zips/script.frogtv.requests/script.frogtv.requests-0.1.9.zip",
+   "file": "zips/script.frogtv.requests/script.frogtv.requests-0.1.10.zip",
    "id": "script.frogtv.requests",
    "install": true,
-   "sha256": "72b642eb9764ecc7fdf173acb7811b91f4f7b6895a1dc04d81da6748e4a72d93",
-   "size": 75290,
-   "version": "0.1.9"
+   "sha256": "cad1bc1fa54820905cf0149d79ab6cb4eba1da31bcc142ab6e6a95c3c54c2f9c",
+   "size": 92168,
+   "version": "0.1.10"
   },
   {
    "changes": [
@@ -944,6 +956,12 @@
    "changes": [
     {
      "text": [
+      "Collections have a switch called \"On Frogflix only\", and the line at the top says how many of the list you have, like 166 of 250."
+     ],
+     "version": "0.4.36"
+    },
+    {
+     "text": [
       "A What's new button shows on the home screen when there's something new to try."
      ],
      "version": "0.4.35"
@@ -971,20 +989,14 @@
       "New: themes. Pick a look for all of FrogTV, or choose your own colors and background, in Settings, Appearance."
      ],
      "version": "0.4.31"
-    },
-    {
-     "text": [
-      "Leaving an app's settings with Back keeps what you changed. Before, only OK did."
-     ],
-     "version": "0.4.30"
     }
    ],
-   "file": "zips/skin.frogtv/skin.frogtv-0.4.35.zip",
+   "file": "zips/skin.frogtv/skin.frogtv-0.4.36.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "4edf5d26e7020e43d0812f9f77160eb2910154ee90c8c0bbc43d83f1c1a9fbaf",
-   "size": 6641005,
-   "version": "0.4.35"
+   "sha256": "735808a5da9ba5e248273bc774900f9f581708f73b15381d3079f6c403fd37b8",
+   "size": 6642045,
+   "version": "0.4.36"
   }
  ],
  "channel": "beta",
@@ -1007,6 +1019,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-24T20:44:26Z",
- "serial": 199
+ "published": "2026-12-24T21:04:42Z",
+ "serial": 200
 }
