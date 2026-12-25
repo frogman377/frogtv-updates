@@ -163,17 +163,23 @@
    "changes": [
     {
      "text": [
+      "Without internet, Play in Frogflix tells you after a few seconds what to do. Before, the screen seemed frozen for up to a minute."
+     ],
+     "version": "3.12.6+frogtv.2"
+    },
+    {
+     "text": [
       "Frogflix can now play at the quality you pick, with the same sound and subtitles."
      ],
      "version": "3.12.6+frogtv.1"
     }
    ],
-   "file": "zips/plugin.video.plexkodiconnect/plugin.video.plexkodiconnect-3.12.6+frogtv.1.zip",
+   "file": "zips/plugin.video.plexkodiconnect/plugin.video.plexkodiconnect-3.12.6+frogtv.2.zip",
    "id": "plugin.video.plexkodiconnect",
    "install": false,
-   "sha256": "f15d0025c933f41815587058d1e810a466500bb172c66a39ddcc45ee7b71f1d5",
-   "size": 4297389,
-   "version": "3.12.6+frogtv.1"
+   "sha256": "bd025cc81cc0e7ca83a74f5ff641b6b99a09d41eda804c68da05f71e942d2028",
+   "size": 4299366,
+   "version": "3.12.6+frogtv.2"
   },
   {
    "changes": [
@@ -840,6 +846,12 @@
    "changes": [
     {
      "text": [
+      "If the Wi-Fi looks connected but nothing gets through, the box now reconnects automatically."
+     ],
+     "version": "0.2.33"
+    },
+    {
+     "text": [
       "On Android boxes such as the SHIELD: a stuck FrogTV app can be restarted from the home screen."
      ],
      "version": "0.2.32"
@@ -867,20 +879,14 @@
       "The colors follow the theme you choose in Settings, Appearance."
      ],
      "version": "0.2.27"
-    },
-    {
-     "text": [
-      "Clearer wording on every screen."
-     ],
-     "version": "0.2.26"
     }
    ],
-   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.32.zip",
+   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.33.zip",
    "id": "script.frogtv.setup",
    "install": true,
-   "sha256": "67f03d269bcf7f5983267b6a773547f7b991e1e690aea92fed4a1c7123861fde",
-   "size": 245823,
-   "version": "0.2.32"
+   "sha256": "5424abb10152ad150fac42da909037de76dbc542ba610263eee9ec72a7eabe02",
+   "size": 247354,
+   "version": "0.2.33"
   },
   {
    "android": true,
@@ -1010,6 +1016,12 @@
    "changes": [
     {
      "text": [
+      "Checking for updates is faster. Without internet, it tells you sooner and offers a connection check."
+     ],
+     "version": "0.1.26"
+    },
+    {
+     "text": [
       "Android boxes can now get new FrogTV apps automatically."
      ],
      "version": "0.1.25"
@@ -1038,20 +1050,14 @@
       "On Android TV boxes, updates install once you've left the app for a few minutes."
      ],
      "version": "0.1.21"
-    },
-    {
-     "text": [
-      "Fixed: a big update could freeze the box. Updates now go in one group after the other."
-     ],
-     "version": "0.1.20"
     }
    ],
-   "file": "zips/service.frogtv.update/service.frogtv.update-0.1.25.zip",
+   "file": "zips/service.frogtv.update/service.frogtv.update-0.1.26.zip",
    "id": "service.frogtv.update",
    "install": false,
-   "sha256": "1d7114108a0e62a90a4c66fe49e011fcf38d386ea2c51b3975602d543d09bf13",
-   "size": 60025,
-   "version": "0.1.25"
+   "sha256": "50aac037e3b36fc512989e0da1c941346f4e081f518047a96b3a2f0e62ddde0b",
+   "size": 60977,
+   "version": "0.1.26"
   },
   {
    "changes": [
@@ -1120,6 +1126,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-25T09:21:52Z",
- "serial": 170
+ "published": "2026-12-25T16:33:54Z",
+ "serial": 171
 }
