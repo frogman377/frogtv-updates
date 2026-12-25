@@ -247,6 +247,12 @@
    "changes": [
     {
      "text": [
+      "On Android boxes such as the SHIELD: the FrogTV screen saver now always comes on in FrogTV's apps."
+     ],
+     "version": "0.1.10"
+    },
+    {
+     "text": [
       "The colors follow the theme you choose in Settings, Appearance."
      ],
      "version": "0.1.9"
@@ -264,12 +270,12 @@
      "version": "0.1.7"
     }
    ],
-   "file": "zips/screensaver.frogtv/screensaver.frogtv-0.1.9.zip",
+   "file": "zips/screensaver.frogtv/screensaver.frogtv-0.1.10.zip",
    "id": "screensaver.frogtv",
    "install": true,
-   "sha256": "bc35f53f4eaf18c195db4887786c9a751f1c5806933ce67ef38d250918ce80cb",
-   "size": 66228,
-   "version": "0.1.9"
+   "sha256": "d9b0bae85c76bbb9e7c6139de5025aefa77ddb6c6e8e985f6f46fe42b49eaaab",
+   "size": 66358,
+   "version": "0.1.10"
   },
   {
    "changes": [
@@ -465,7 +471,14 @@
    "version": "0.1.2"
   },
   {
+   "android": true,
    "changes": [
+    {
+     "text": [
+      "On Android boxes such as the SHIELD: Help and What's new are here too, with answers that fit the box."
+     ],
+     "version": "0.1.18"
+    },
     {
      "text": [
       "Help and What's new tell you what to do when a video keeps stopping to load."
@@ -495,20 +508,14 @@
       "The colors follow the theme you choose in Settings, Appearance."
      ],
      "version": "0.1.13"
-    },
-    {
-     "text": [
-      "The page about the remote says how to change the speed of the mouse pointer."
-     ],
-     "version": "0.1.12"
     }
    ],
-   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.17.zip",
+   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.18.zip",
    "id": "script.frogtv.help",
    "install": true,
-   "sha256": "8c83deff81d4c5396d749bf63f030f9d401e1432e5dce85c259ab4c58433e4d8",
-   "size": 338672,
-   "version": "0.1.17"
+   "sha256": "95692b24aa9c5a24b6e1ed7c56ab94a224d3bca86ee926a1135c33134ba7b13e",
+   "size": 340435,
+   "version": "0.1.18"
   },
   {
    "changes": [
@@ -586,7 +593,14 @@
    "version": "0.1.37"
   },
   {
+   "android": true,
    "changes": [
+    {
+     "text": [
+      "On Android boxes such as the SHIELD: show photos from your phone on the TV."
+     ],
+     "version": "0.1.7"
+    },
     {
      "text": [
       "The colors follow the theme you choose in Settings, Appearance."
@@ -606,12 +620,12 @@
      "version": "0.1.4"
     }
    ],
-   "file": "zips/script.frogtv.photos/script.frogtv.photos-0.1.6.zip",
+   "file": "zips/script.frogtv.photos/script.frogtv.photos-0.1.7.zip",
    "id": "script.frogtv.photos",
    "install": true,
-   "sha256": "789957864969c4aff226b3ed488237e5a719b2417a11ed83b16208575ca99d0f",
-   "size": 101574,
-   "version": "0.1.6"
+   "sha256": "aee4ce1ecc5cca31163ee516284ed0d71cef2d75982793f4858aff9fa86606de",
+   "size": 104727,
+   "version": "0.1.7"
   },
   {
    "changes": [
@@ -775,7 +789,14 @@
    "version": "0.2.1"
   },
   {
+   "android": true,
    "changes": [
+    {
+     "text": [
+      "On Android boxes such as the SHIELD: Search is new. It finds your apps, movies, shows, channels and the box's own settings."
+     ],
+     "version": "0.1.15"
+    },
     {
      "text": [
       "Search finds the new Video quality page."
@@ -806,23 +827,23 @@
       "Clearer wording on every screen."
      ],
      "version": "0.1.10"
-    },
-    {
-     "text": [
-      "Search finds the page that fits the picture to your TV."
-     ],
-     "version": "0.1.9"
     }
    ],
-   "file": "zips/script.frogtv.search/script.frogtv.search-0.1.14.zip",
+   "file": "zips/script.frogtv.search/script.frogtv.search-0.1.15.zip",
    "id": "script.frogtv.search",
    "install": true,
-   "sha256": "a3d2f32982c5935335799c0118e7d767e8205fe3e66b2b3390a543e49546fe5e",
-   "size": 51257,
-   "version": "0.1.14"
+   "sha256": "c1fabc668a30c8a01c8fe81efe42cb797c6b2b9c40fdfeeb32735697c60fc4e1",
+   "size": 54334,
+   "version": "0.1.15"
   },
   {
    "changes": [
+    {
+     "text": [
+      "On Android boxes such as the SHIELD: a stuck FrogTV app can be restarted from the home screen."
+     ],
+     "version": "0.2.32"
+    },
     {
      "text": [
       "Android boxes: leaving an app takes you straight to the home screen."
@@ -852,23 +873,24 @@
       "Clearer wording on every screen."
      ],
      "version": "0.2.26"
-    },
-    {
-     "text": [
-      "New: fit the picture to a TV that cuts off its edges, with Up and Down on the remote. It's in Sound and picture."
-     ],
-     "version": "0.2.25"
     }
    ],
-   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.30.zip",
+   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.32.zip",
    "id": "script.frogtv.setup",
    "install": true,
-   "sha256": "9f98f22d6a81542ce8379e5d89992eebbd3e03d34a2e1b7a0bd43340fec44ce9",
-   "size": 245741,
-   "version": "0.2.30"
+   "sha256": "67f03d269bcf7f5983267b6a773547f7b991e1e690aea92fed4a1c7123861fde",
+   "size": 245823,
+   "version": "0.2.32"
   },
   {
+   "android": true,
    "changes": [
+    {
+     "text": [
+      "On Android boxes such as the SHIELD: the sleep timer works in Frogflix, Live TV and FrogTV's other apps."
+     ],
+     "version": "0.1.4"
+    },
     {
      "text": [
       "The colors follow the theme you choose in Settings, Appearance."
@@ -882,12 +904,12 @@
      "version": "0.1.2"
     }
    ],
-   "file": "zips/script.frogtv.sleeptimer/script.frogtv.sleeptimer-0.1.3.zip",
+   "file": "zips/script.frogtv.sleeptimer/script.frogtv.sleeptimer-0.1.4.zip",
    "id": "script.frogtv.sleeptimer",
    "install": true,
-   "sha256": "909455a56b08262e74e0bcc8cfc700399c7e2eb781d7a69053406d763e72b3df",
-   "size": 27233,
-   "version": "0.1.3"
+   "sha256": "98c41cdc0fe73602b3e30ac7eb483725583b24cd682eedb8567ac591af99d633",
+   "size": 29763,
+   "version": "0.1.4"
   },
   {
    "changes": [
@@ -918,7 +940,14 @@
    "version": "0.3.10"
   },
   {
+   "android": true,
    "changes": [
+    {
+     "text": [
+      "On Android boxes such as the SHIELD: play videos, music and photos from a USB drive."
+     ],
+     "version": "0.1.7"
+    },
     {
      "text": [
       "The colors follow the theme you choose in Settings, Appearance."
@@ -938,12 +967,12 @@
      "version": "0.1.4"
     }
    ],
-   "file": "zips/script.frogtv.usb/script.frogtv.usb-0.1.6.zip",
+   "file": "zips/script.frogtv.usb/script.frogtv.usb-0.1.7.zip",
    "id": "script.frogtv.usb",
    "install": true,
-   "sha256": "6404b951a63620823f387bc763e91f6cc97a4177922a13ed1436dbbc99052ebe",
-   "size": 37471,
-   "version": "0.1.6"
+   "sha256": "309cf344f60d2b1399826e5dd8992f87712b3f0c091470eb82ee7da7bd486f2d",
+   "size": 41158,
+   "version": "0.1.7"
   },
   {
    "file": "zips/script.module.pyqrcode/script.module.pyqrcode-1.2.1.zip",
@@ -1091,6 +1120,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-25T08:12:10Z",
- "serial": 169
+ "published": "2026-12-25T09:21:52Z",
+ "serial": 170
 }
