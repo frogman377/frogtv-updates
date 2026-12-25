@@ -54,6 +54,12 @@
    "changes": [
     {
      "text": [
+      "Press Quality while a movie or show plays and pick a lower one if it keeps stopping to load. It goes on where it was."
+     ],
+     "version": "0.3.2"
+    },
+    {
+     "text": [
       "Tells the Discover page which titles are on your watchlist."
      ],
      "version": "0.3.1"
@@ -82,20 +88,14 @@
       "A title that isn't in your library can be requested from the list."
      ],
      "version": "0.2.7"
-    },
-    {
-     "text": [
-      "Clearer wording on every screen."
-     ],
-     "version": "0.2.6"
     }
    ],
-   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.3.1.zip",
+   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.3.2.zip",
    "id": "plugin.video.frogflix",
    "install": false,
-   "sha256": "3b4943e55e6f7aeebd59f3711a8e5cbe31bc755508db52c23e03a633e2ac5619",
-   "size": 147504,
-   "version": "0.3.1"
+   "sha256": "da3b0281d15b2ce1f11c6aadeca4360a1b73172cd7120205ed184756bd4923bb",
+   "size": 151612,
+   "version": "0.3.2"
   },
   {
    "changes": [
@@ -129,6 +129,12 @@
    "changes": [
     {
      "text": [
+      "Press Quality while a stream plays to pick how sharp it is. Your choice stays for the next streams."
+     ],
+     "version": "0.4.7"
+    },
+    {
+     "text": [
       "The colors follow the theme you choose in Settings, Appearance."
      ],
      "version": "0.4.6"
@@ -146,15 +152,37 @@
      "version": "0.4.4"
     }
    ],
-   "file": "zips/plugin.video.kick/plugin.video.kick-0.4.6.zip",
+   "file": "zips/plugin.video.kick/plugin.video.kick-0.4.7.zip",
    "id": "plugin.video.kick",
    "install": false,
-   "sha256": "7a5921645d56a0ad2a585a2e89f557e834ba50898bc63056508c04460ac33979",
-   "size": 115977,
-   "version": "0.4.6"
+   "sha256": "95bc9e8d5a7ea961465a4e9395ca0b23d1550f4197fed8f6fc83149ecbd4cab2",
+   "size": 119967,
+   "version": "0.4.7"
   },
   {
    "changes": [
+    {
+     "text": [
+      "Frogflix can now play at the quality you pick, with the same sound and subtitles."
+     ],
+     "version": "3.12.6+frogtv.1"
+    }
+   ],
+   "file": "zips/plugin.video.plexkodiconnect/plugin.video.plexkodiconnect-3.12.6+frogtv.1.zip",
+   "id": "plugin.video.plexkodiconnect",
+   "install": false,
+   "sha256": "f15d0025c933f41815587058d1e810a466500bb172c66a39ddcc45ee7b71f1d5",
+   "size": 4297389,
+   "version": "3.12.6+frogtv.1"
+  },
+  {
+   "changes": [
+    {
+     "text": [
+      "Press Quality while a stream plays to pick how sharp it is. Your choice stays for the next streams."
+     ],
+     "version": "4.0.0~beta1+frogtv.8"
+    },
     {
      "text": [
       "The colors follow the theme you choose in Settings, Appearance."
@@ -174,15 +202,21 @@
      "version": "4.0.0~beta1+frogtv.5"
     }
    ],
-   "file": "zips/plugin.video.twitch/plugin.video.twitch-4.0.0~beta1+frogtv.7.zip",
+   "file": "zips/plugin.video.twitch/plugin.video.twitch-4.0.0~beta1+frogtv.8.zip",
    "id": "plugin.video.twitch",
    "install": false,
-   "sha256": "a1a9b2525f6518b71e4fa85a3e6f7c4c55385e01e2a8db70d2fe3aea0a706191",
-   "size": 223502,
-   "version": "4.0.0~beta1+frogtv.7"
+   "sha256": "4e3f8af9ca8821474a96fc47ddd1f1ea5d2243fe5e14f32b2c8f723cbb3aa4a5",
+   "size": 227755,
+   "version": "4.0.0~beta1+frogtv.8"
   },
   {
    "changes": [
+    {
+     "text": [
+      "Press Quality while a video plays to pick how sharp it is, from 360p to 4K. Your choice stays for the next videos."
+     ],
+     "version": "8.0.0~beta20+frogtv.15"
+    },
     {
      "text": [
       "The colors follow the theme you choose in Settings, Appearance."
@@ -202,12 +236,12 @@
      "version": "8.0.0~beta20+frogtv.12"
     }
    ],
-   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.14.zip",
+   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.15.zip",
    "id": "plugin.video.youtube",
    "install": false,
-   "sha256": "bdd36f1969779d7157c8baaeb057052bc43595ee78a43a375228b9a3e0f9ebb3",
-   "size": 862218,
-   "version": "8.0.0~beta20+frogtv.14"
+   "sha256": "75c6d86f56bca6c9c09aeedaadc50a9af45b87289c280a9882289a38fc58b6ee",
+   "size": 866556,
+   "version": "8.0.0~beta20+frogtv.15"
   },
   {
    "changes": [
@@ -331,6 +365,12 @@
    "changes": [
     {
      "text": [
+      "Press Quality while something plays and pick a lower one if it keeps stopping to load. It goes on where it was."
+     ],
+     "version": "0.1.18"
+    },
+    {
+     "text": [
       "The menu item Request is now Discover, with filters and streaming services."
      ],
      "version": "0.1.17"
@@ -354,12 +394,12 @@
      "version": "0.1.14"
     }
    ],
-   "file": "zips/script.frogtv.emby/script.frogtv.emby-0.1.17.zip",
+   "file": "zips/script.frogtv.emby/script.frogtv.emby-0.1.18.zip",
    "id": "script.frogtv.emby",
    "install": true,
-   "sha256": "bfb45264f99e98a85aadb9390c33cab2febb8a11685fe61924e2b30185dc267a",
-   "size": 520291,
-   "version": "0.1.17"
+   "sha256": "10a0830dccbec687c18848f4c1c911f83db63f9db17bbb1f562143a1bde54474",
+   "size": 524890,
+   "version": "0.1.18"
   },
   {
    "changes": [
@@ -427,6 +467,12 @@
    "changes": [
     {
      "text": [
+      "Help and What's new tell you what to do when a video keeps stopping to load."
+     ],
+     "version": "0.1.17"
+    },
+    {
+     "text": [
       "What's new shows the Discover page and opens it for you."
      ],
      "version": "0.1.16"
@@ -454,23 +500,23 @@
       "The page about the remote says how to change the speed of the mouse pointer."
      ],
      "version": "0.1.12"
-    },
-    {
-     "text": [
-      "Clearer wording on every screen."
-     ],
-     "version": "0.1.11"
     }
    ],
-   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.16.zip",
+   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.17.zip",
    "id": "script.frogtv.help",
    "install": true,
-   "sha256": "7b28583aeac6f62dbe23823d6e775c9b2be7ff87ebb0eae896992db0275bbb6e",
-   "size": 336385,
-   "version": "0.1.16"
+   "sha256": "8c83deff81d4c5396d749bf63f030f9d401e1432e5dce85c259ab4c58433e4d8",
+   "size": 338672,
+   "version": "0.1.17"
   },
   {
    "changes": [
+    {
+     "text": [
+      "Press Quality while something plays and pick a lower one if it keeps stopping to load. It goes on where it was."
+     ],
+     "version": "0.1.18"
+    },
     {
      "text": [
       "The menu item Request is now Discover, with filters and streaming services."
@@ -496,12 +542,12 @@
      "version": "0.1.14"
     }
    ],
-   "file": "zips/script.frogtv.jellyfin/script.frogtv.jellyfin-0.1.17.zip",
+   "file": "zips/script.frogtv.jellyfin/script.frogtv.jellyfin-0.1.18.zip",
    "id": "script.frogtv.jellyfin",
    "install": true,
-   "sha256": "4df417e0d023d623a931fc85e384bc0e394d09384cf88d33d6e460c8bc9a804c",
-   "size": 528752,
-   "version": "0.1.17"
+   "sha256": "cd6012b204758d7f2210c1ecaeb7ae2f715189eb6bc48571969ff9feb6ab9a86",
+   "size": 533351,
+   "version": "0.1.18"
   },
   {
    "changes": [
@@ -724,6 +770,12 @@
    "changes": [
     {
      "text": [
+      "Search finds the new Video quality page."
+     ],
+     "version": "0.1.14"
+    },
+    {
+     "text": [
       "Search finds the What's new page."
      ],
      "version": "0.1.13"
@@ -752,20 +804,14 @@
       "Search finds the page that fits the picture to your TV."
      ],
      "version": "0.1.9"
-    },
-    {
-     "text": [
-      "With a mouse, every page has a Back button and every pop-up has a close button."
-     ],
-     "version": "0.1.8"
     }
    ],
-   "file": "zips/script.frogtv.search/script.frogtv.search-0.1.13.zip",
+   "file": "zips/script.frogtv.search/script.frogtv.search-0.1.14.zip",
    "id": "script.frogtv.search",
    "install": true,
-   "sha256": "c79a769ecd390c85e12cf1f01a3b181b23c1fe93d8ea00102043e2f14824cfeb",
-   "size": 51032,
-   "version": "0.1.13"
+   "sha256": "a3d2f32982c5935335799c0118e7d767e8205fe3e66b2b3390a543e49546fe5e",
+   "size": 51257,
+   "version": "0.1.14"
   },
   {
    "changes": [
@@ -974,6 +1020,12 @@
    "changes": [
     {
      "text": [
+      "The player controls have a new Quality button. The choice of every video app is also on one page: Settings, Apps, Video quality."
+     ],
+     "version": "0.4.38"
+    },
+    {
+     "text": [
       "The menu item Request is now Discover, with a new icon."
      ],
      "version": "0.4.37"
@@ -1001,20 +1053,14 @@
       "The Skip intro button is dark now instead of solid white, so it no longer glares over a movie."
      ],
      "version": "0.4.33"
-    },
-    {
-     "text": [
-      "The Themes and colors page always opens on the themes."
-     ],
-     "version": "0.4.32"
     }
    ],
-   "file": "zips/skin.frogtv/skin.frogtv-0.4.37.zip",
+   "file": "zips/skin.frogtv/skin.frogtv-0.4.38.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "c0eba41f3f6da5e6f1cfdf31667f65223960af61eb31e4656f4b445b655d51bd",
-   "size": 6645924,
-   "version": "0.4.37"
+   "sha256": "2ed44c907fc83182dfdbfaaf01b8c66c74de04eedcbc0cddfe2fdbabf6d795b5",
+   "size": 6649150,
+   "version": "0.4.38"
   }
  ],
  "channel": "beta",
@@ -1037,6 +1083,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-25T00:18:39Z",
- "serial": 203
+ "published": "2026-12-25T04:41:03Z",
+ "serial": 204
 }
