@@ -771,6 +771,12 @@
    "changes": [
     {
      "text": [
+      "You can switch Frogflix to another Plex account: Settings, Apps, Frogflix login, Use a different account. If you stop halfway, the old account stays signed in."
+     ],
+     "version": "0.2.28"
+    },
+    {
+     "text": [
       "The colors follow the theme you choose in Settings, Appearance."
      ],
      "version": "0.2.27"
@@ -798,20 +804,14 @@
       "Pairing the Ugoos remote for its air mouse is explained step by step."
      ],
      "version": "0.2.23"
-    },
-    {
-     "text": [
-      "With a mouse, every page has a Back button and every pop-up has a close button."
-     ],
-     "version": "0.2.21"
     }
    ],
-   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.27.zip",
+   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.28.zip",
    "id": "script.frogtv.setup",
    "install": true,
-   "sha256": "f41ec9e86107c63d3d624aec520e8cf431ff0d71d6cbc3149bdae2b4cafc57c3",
-   "size": 236536,
-   "version": "0.2.27"
+   "sha256": "815ec7b963bfbea20343d163594904739168b6de37c2b47fb2acf7a8a8bc6e49",
+   "size": 238802,
+   "version": "0.2.28"
   },
   {
    "changes": [
@@ -1037,6 +1037,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-24T21:30:44Z",
- "serial": 201
+ "published": "2026-12-25T00:09:10Z",
+ "serial": 202
 }
