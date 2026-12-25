@@ -54,6 +54,12 @@
    "changes": [
     {
      "text": [
+      "On Android boxes such as the SHIELD: Continue watching and Recently added can now show on the home screen. They appear once the box's home screen app is updated too."
+     ],
+     "version": "0.3.3"
+    },
+    {
+     "text": [
       "Press Quality while a movie or show plays and pick a lower one if it keeps stopping to load. It goes on where it was."
      ],
      "version": "0.3.2"
@@ -81,21 +87,14 @@
       "Search, a person's page and the watchlist show movies you've already watched too."
      ],
      "version": "0.2.8"
-    },
-    {
-     "text": [
-      "New: your Plex watchlist. Add a title with the bookmark button on its page, or from its menu.",
-      "A title that isn't in your library can be requested from the list."
-     ],
-     "version": "0.2.7"
     }
    ],
-   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.3.2.zip",
+   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.3.3.zip",
    "id": "plugin.video.frogflix",
    "install": false,
-   "sha256": "da3b0281d15b2ce1f11c6aadeca4360a1b73172cd7120205ed184756bd4923bb",
-   "size": 151612,
-   "version": "0.3.2"
+   "sha256": "9b4d970e34f34dafb2c78ec237cf4e2139dcad3eeddf0f3cbcf51b56b72eabc2",
+   "size": 156057,
+   "version": "0.3.3"
   },
   {
    "changes": [
@@ -1063,6 +1062,12 @@
    "changes": [
     {
      "text": [
+      "On Android boxes such as the SHIELD: with an older home screen app, the Kodi tile leads to FrogTV Settings. Press OK there."
+     ],
+     "version": "0.4.41"
+    },
+    {
+     "text": [
       "Android boxes: one home page, and Settings has a button for the box's own settings. All boxes: a switch for automatic error reports under Settings, Report a problem."
      ],
      "version": "0.4.40"
@@ -1090,20 +1095,14 @@
       "A What's new button shows on the home screen when there's something new to try."
      ],
      "version": "0.4.35"
-    },
-    {
-     "text": [
-      "After an update, a Release notes button shows on the home screen until you've read them."
-     ],
-     "version": "0.4.34"
     }
    ],
-   "file": "zips/skin.frogtv/skin.frogtv-0.4.40.zip",
+   "file": "zips/skin.frogtv/skin.frogtv-0.4.41.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "d64021283bbeac93b7b07dedaf454737ec96409a745d692e887245f9595c9a4f",
-   "size": 6651636,
-   "version": "0.4.40"
+   "sha256": "26943de711f66dbbb9b40ed84b297d12e8f00f39e3afb4b56ae53b4af7d2152f",
+   "size": 6651815,
+   "version": "0.4.41"
   }
  ],
  "channel": "beta",
@@ -1126,6 +1125,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-25T16:33:55Z",
- "serial": 208
+ "published": "2026-12-25T17:47:34Z",
+ "serial": 209
 }
