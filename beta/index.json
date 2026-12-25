@@ -162,6 +162,12 @@
    "changes": [
     {
      "text": [
+      "Pressing Play on a movie or show right after the box starts now works. Before, the spinner could stay on the screen without end. Without internet, open pages no longer close at the start."
+     ],
+     "version": "3.12.6+frogtv.3"
+    },
+    {
+     "text": [
       "Without internet, Play in Frogflix tells you after a few seconds what to do. Before, the screen seemed frozen for up to a minute."
      ],
      "version": "3.12.6+frogtv.2"
@@ -173,12 +179,12 @@
      "version": "3.12.6+frogtv.1"
     }
    ],
-   "file": "zips/plugin.video.plexkodiconnect/plugin.video.plexkodiconnect-3.12.6+frogtv.2.zip",
+   "file": "zips/plugin.video.plexkodiconnect/plugin.video.plexkodiconnect-3.12.6+frogtv.3.zip",
    "id": "plugin.video.plexkodiconnect",
    "install": false,
-   "sha256": "bd025cc81cc0e7ca83a74f5ff641b6b99a09d41eda804c68da05f71e942d2028",
-   "size": 4299366,
-   "version": "3.12.6+frogtv.2"
+   "sha256": "1b8b6705cce7ded1f13757d1f06a9cbaf2f93c24c9e76bf9cf5ea651a3916f15",
+   "size": 4300818,
+   "version": "3.12.6+frogtv.3"
   },
   {
    "changes": [
@@ -1125,6 +1131,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-25T17:47:34Z",
- "serial": 209
+ "published": "2026-12-25T19:34:09Z",
+ "serial": 210
 }
