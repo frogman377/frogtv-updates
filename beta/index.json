@@ -54,6 +54,12 @@
    "changes": [
     {
      "text": [
+      "Tells the Discover page which titles are on your watchlist."
+     ],
+     "version": "0.3.1"
+    },
+    {
+     "text": [
       "The new Discover page can put titles on your watchlist and take them off again."
      ],
      "version": "0.3.0"
@@ -82,20 +88,14 @@
       "Clearer wording on every screen."
      ],
      "version": "0.2.6"
-    },
-    {
-     "text": [
-      "With a mouse, every page has a Back button and every pop-up has a close button."
-     ],
-     "version": "0.2.5"
     }
    ],
-   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.3.0.zip",
+   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.3.1.zip",
    "id": "plugin.video.frogflix",
    "install": false,
-   "sha256": "e24f17a44820e39cc48b2d6481412a2cb94e6d1ee57f0c0a073b2fe8c72ff544",
-   "size": 147241,
-   "version": "0.3.0"
+   "sha256": "3b4943e55e6f7aeebd59f3711a8e5cbe31bc755508db52c23e03a633e2ac5619",
+   "size": 147504,
+   "version": "0.3.1"
   },
   {
    "changes": [
@@ -678,6 +678,12 @@
    "changes": [
     {
      "text": [
+      "On the Discover page, hold OK on a title that's on your watchlist to take it off."
+     ],
+     "version": "0.2.1"
+    },
+    {
+     "text": [
       "Requests is now Discover: find something to watch by streaming service, genre, studio, year or rating, see what is trending or picked for you, and request it or save it to your watchlist."
      ],
      "version": "0.2.0"
@@ -705,20 +711,14 @@
       "Clearer wording on every screen."
      ],
      "version": "0.1.7"
-    },
-    {
-     "text": [
-      "With a mouse, every page has a Back button and every pop-up has a close button."
-     ],
-     "version": "0.1.6"
     }
    ],
-   "file": "zips/script.frogtv.requests/script.frogtv.requests-0.2.0.zip",
+   "file": "zips/script.frogtv.requests/script.frogtv.requests-0.2.1.zip",
    "id": "script.frogtv.requests",
    "install": true,
-   "sha256": "797054c8d7db9c89520a34ec5dea85094f615af842c5c8d8031f709995da3447",
-   "size": 131712,
-   "version": "0.2.0"
+   "sha256": "11e9abee1312d43be69c7e2f493f197dd4d59f7aa97ebe604b31453f04e68723",
+   "size": 132285,
+   "version": "0.2.1"
   },
   {
    "changes": [
@@ -1037,6 +1037,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-25T00:09:10Z",
- "serial": 202
+ "published": "2026-12-25T00:18:39Z",
+ "serial": 203
 }
