@@ -1027,6 +1027,12 @@
    "changes": [
     {
      "text": [
+      "Updates install from any page after the screen saver has been on for half an hour. Before, a box only updated from the Home screen."
+     ],
+     "version": "0.1.28"
+    },
+    {
+     "text": [
       "Updates no longer wait for minutes when pictures from a server that can't be reached are on the screen."
      ],
      "version": "0.1.27"
@@ -1055,20 +1061,14 @@
       "On the dev channel you can read the release notes right after an update, or later in Settings, Updates."
      ],
      "version": "0.1.23"
-    },
-    {
-     "text": [
-      "Updates start on Android TV boxes with Android 11."
-     ],
-     "version": "0.1.22"
     }
    ],
-   "file": "zips/service.frogtv.update/service.frogtv.update-0.1.27.zip",
+   "file": "zips/service.frogtv.update/service.frogtv.update-0.1.28.zip",
    "id": "service.frogtv.update",
    "install": false,
-   "sha256": "344e74acc70859cfac50d994bf8eb5318cff5b732f53d6b2a3665e5a6f0e2e68",
-   "size": 61562,
-   "version": "0.1.27"
+   "sha256": "9707f526fad0ee4c481283445bf2b973fabac41b9311d6c9e09277bf8b98f682",
+   "size": 62770,
+   "version": "0.1.28"
   },
   {
    "changes": [
@@ -1137,6 +1137,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-26T02:47:30Z",
- "serial": 214
+ "published": "2026-12-26T03:12:39Z",
+ "serial": 215
 }
