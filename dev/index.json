@@ -54,6 +54,12 @@
    "changes": [
     {
      "text": [
+      "Changing the quality of a movie no longer leaves a loading circle behind. The screen stays until the movie is back, and Back stops it for good."
+     ],
+     "version": "0.3.6"
+    },
+    {
+     "text": [
       "On Android boxes such as the SHIELD: Continue watching and Recently added can now show on the home screen. They appear once the box's home screen app is updated too."
      ],
      "version": "0.3.3"
@@ -81,20 +87,14 @@
       "Collections now show the whole list. Titles that aren't on Frogflix yet are dimmed and have a plus: press OK on one to request it. Only want to see what you have? Turn on \"On Frogflix only\" at the top."
      ],
      "version": "0.2.9"
-    },
-    {
-     "text": [
-      "Search, a person's page and the watchlist show movies you've already watched too."
-     ],
-     "version": "0.2.8"
     }
    ],
-   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.3.3.zip",
+   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.3.6.zip",
    "id": "plugin.video.frogflix",
    "install": false,
-   "sha256": "9b4d970e34f34dafb2c78ec237cf4e2139dcad3eeddf0f3cbcf51b56b72eabc2",
-   "size": 156057,
-   "version": "0.3.3"
+   "sha256": "2c41997f08f9b2d82039c52b57dd05494a9ed8443c6c45e9325c773bda79e260",
+   "size": 158553,
+   "version": "0.3.6"
   },
   {
    "changes": [
@@ -162,6 +162,12 @@
    "changes": [
     {
      "text": [
+      "A movie that takes long to load goes on where you left it. Changing the quality in its first minutes is faster."
+     ],
+     "version": "3.12.6+frogtv.8"
+    },
+    {
+     "text": [
       "Pictures load right away again after the box or the Plex server has moved to another place."
      ],
      "version": "3.12.6+frogtv.4"
@@ -185,12 +191,12 @@
      "version": "3.12.6+frogtv.1"
     }
    ],
-   "file": "zips/plugin.video.plexkodiconnect/plugin.video.plexkodiconnect-3.12.6+frogtv.4.zip",
+   "file": "zips/plugin.video.plexkodiconnect/plugin.video.plexkodiconnect-3.12.6+frogtv.8.zip",
    "id": "plugin.video.plexkodiconnect",
    "install": false,
-   "sha256": "9f8ee110507fed4b01fd7f595fa3d4dda8cb61db971d7d85e5b8a87c09e9cb48",
-   "size": 4302393,
-   "version": "3.12.6+frogtv.4"
+   "sha256": "23730395b2f4aec2139f8e2a9efa684f9fef0390c51306bcdc616a5ac4ee6dda",
+   "size": 4304028,
+   "version": "3.12.6+frogtv.8"
   },
   {
    "changes": [
@@ -857,6 +863,12 @@
    "changes": [
     {
      "text": [
+      "On Android TV boxes, Back while a movie loads now takes you home without freezing FrogTV."
+     ],
+     "version": "0.2.37"
+    },
+    {
+     "text": [
       "If the Wi-Fi looks connected but nothing gets through, the box now reconnects automatically."
      ],
      "version": "0.2.33"
@@ -884,20 +896,14 @@
       "You can switch Frogflix to another Plex account: Settings, Apps, Frogflix login, Use a different account. If you stop halfway, the old account stays signed in."
      ],
      "version": "0.2.28"
-    },
-    {
-     "text": [
-      "The colors follow the theme you choose in Settings, Appearance."
-     ],
-     "version": "0.2.27"
     }
    ],
-   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.33.zip",
+   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.37.zip",
    "id": "script.frogtv.setup",
    "install": true,
-   "sha256": "5424abb10152ad150fac42da909037de76dbc542ba610263eee9ec72a7eabe02",
-   "size": 247354,
-   "version": "0.2.33"
+   "sha256": "e35805ec6831e10ee35e1274dd510fc2554ffc74aa1975ca3719858f9164f204",
+   "size": 248597,
+   "version": "0.2.37"
   },
   {
    "android": true,
@@ -1073,6 +1079,12 @@
    "changes": [
     {
      "text": [
+      "The screen between two videos now stays for as long as the next one needs to load."
+     ],
+     "version": "0.4.44"
+    },
+    {
+     "text": [
       "On Android boxes such as the SHIELD: Settings has a Remotes card. It shows how to use your phone as a remote."
      ],
      "version": "0.4.42"
@@ -1100,20 +1112,14 @@
       "The menu item Request is now Discover, with a new icon."
      ],
      "version": "0.4.37"
-    },
-    {
-     "text": [
-      "Collections have a switch called \"On Frogflix only\", and the line at the top says how many of the list you have, like 166 of 250."
-     ],
-     "version": "0.4.36"
     }
    ],
-   "file": "zips/skin.frogtv/skin.frogtv-0.4.42.zip",
+   "file": "zips/skin.frogtv/skin.frogtv-0.4.44.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "689d0881fa5675d9e304c9ea2c7ec64d8d2f1c236e21c998068f1a0b8298f887",
-   "size": 6651887,
-   "version": "0.4.42"
+   "sha256": "b17fd72eb819951c8f485fb180cf60187370e31bf72dcb5f9c9329073ffad45c",
+   "size": 6652004,
+   "version": "0.4.44"
   }
  ],
  "channel": "dev",
@@ -1136,6 +1142,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-26T03:52:40Z",
- "serial": 179
+ "published": "2026-12-26T07:25:26Z",
+ "serial": 180
 }
