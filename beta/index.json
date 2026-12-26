@@ -486,6 +486,12 @@
    "changes": [
     {
      "text": [
+      "On Android boxes such as the SHIELD: a page with the steps to use your phone as a remote."
+     ],
+     "version": "0.1.19"
+    },
+    {
+     "text": [
       "On Android boxes such as the SHIELD: Help and What's new are here too, with answers that fit the box."
      ],
      "version": "0.1.18"
@@ -513,20 +519,14 @@
       "New: What's new, a page with things worth trying. Each has a picture and a button that opens it."
      ],
      "version": "0.1.14"
-    },
-    {
-     "text": [
-      "The colors follow the theme you choose in Settings, Appearance."
-     ],
-     "version": "0.1.13"
     }
    ],
-   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.18.zip",
+   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.19.zip",
    "id": "script.frogtv.help",
    "install": true,
-   "sha256": "95692b24aa9c5a24b6e1ed7c56ab94a224d3bca86ee926a1135c33134ba7b13e",
-   "size": 340435,
-   "version": "0.1.18"
+   "sha256": "46232afc5ed7a00c24ab379f9aa6b615d61700ce885153a10321c3be00c25fb3",
+   "size": 340779,
+   "version": "0.1.19"
   },
   {
    "changes": [
@@ -1068,6 +1068,12 @@
    "changes": [
     {
      "text": [
+      "On Android boxes such as the SHIELD: Settings has a Remotes card. It shows how to use your phone as a remote."
+     ],
+     "version": "0.4.42"
+    },
+    {
+     "text": [
       "On Android boxes such as the SHIELD: with an older home screen app, the Kodi tile leads to FrogTV Settings. Press OK there."
      ],
      "version": "0.4.41"
@@ -1095,20 +1101,14 @@
       "Collections have a switch called \"On Frogflix only\", and the line at the top says how many of the list you have, like 166 of 250."
      ],
      "version": "0.4.36"
-    },
-    {
-     "text": [
-      "A What's new button shows on the home screen when there's something new to try."
-     ],
-     "version": "0.4.35"
     }
    ],
-   "file": "zips/skin.frogtv/skin.frogtv-0.4.41.zip",
+   "file": "zips/skin.frogtv/skin.frogtv-0.4.42.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "26943de711f66dbbb9b40ed84b297d12e8f00f39e3afb4b56ae53b4af7d2152f",
-   "size": 6651815,
-   "version": "0.4.41"
+   "sha256": "689d0881fa5675d9e304c9ea2c7ec64d8d2f1c236e21c998068f1a0b8298f887",
+   "size": 6651887,
+   "version": "0.4.42"
   }
  ],
  "channel": "beta",
@@ -1131,6 +1131,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-25T19:34:09Z",
- "serial": 210
+ "published": "2026-12-26T00:02:49Z",
+ "serial": 211
 }
