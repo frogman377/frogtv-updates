@@ -162,6 +162,12 @@
    "changes": [
     {
      "text": [
+      "Pictures load right away again after the box or the Plex server has moved to another place."
+     ],
+     "version": "3.12.6+frogtv.4"
+    },
+    {
+     "text": [
       "Pressing Play on a movie or show right after the box starts now works. Before, the spinner could stay on the screen without end. Without internet, open pages no longer close at the start."
      ],
      "version": "3.12.6+frogtv.3"
@@ -179,12 +185,12 @@
      "version": "3.12.6+frogtv.1"
     }
    ],
-   "file": "zips/plugin.video.plexkodiconnect/plugin.video.plexkodiconnect-3.12.6+frogtv.3.zip",
+   "file": "zips/plugin.video.plexkodiconnect/plugin.video.plexkodiconnect-3.12.6+frogtv.4.zip",
    "id": "plugin.video.plexkodiconnect",
    "install": false,
-   "sha256": "1b8b6705cce7ded1f13757d1f06a9cbaf2f93c24c9e76bf9cf5ea651a3916f15",
-   "size": 4300818,
-   "version": "3.12.6+frogtv.3"
+   "sha256": "9f8ee110507fed4b01fd7f595fa3d4dda8cb61db971d7d85e5b8a87c09e9cb48",
+   "size": 4302393,
+   "version": "3.12.6+frogtv.4"
   },
   {
    "changes": [
@@ -1131,6 +1137,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-26T00:54:38Z",
- "serial": 175
+ "published": "2026-12-26T02:24:46Z",
+ "serial": 176
 }
