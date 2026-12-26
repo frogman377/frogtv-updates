@@ -1027,6 +1027,12 @@
    "changes": [
     {
      "text": [
+      "An update no longer replaces a newer version that is already on the box."
+     ],
+     "version": "0.1.29"
+    },
+    {
+     "text": [
       "Updates install from any page after the screen saver has been on for half an hour. Before, a box only updated from the Home screen."
      ],
      "version": "0.1.28"
@@ -1054,21 +1060,14 @@
       "Settings, Updates opens the What's new page too."
      ],
      "version": "0.1.24"
-    },
-    {
-     "text": [
-      "New: update history opens the release notes of every update.",
-      "On the dev channel you can read the release notes right after an update, or later in Settings, Updates."
-     ],
-     "version": "0.1.23"
     }
    ],
-   "file": "zips/service.frogtv.update/service.frogtv.update-0.1.28.zip",
+   "file": "zips/service.frogtv.update/service.frogtv.update-0.1.29.zip",
    "id": "service.frogtv.update",
    "install": false,
-   "sha256": "9707f526fad0ee4c481283445bf2b973fabac41b9311d6c9e09277bf8b98f682",
-   "size": 62770,
-   "version": "0.1.28"
+   "sha256": "9846205cd63e48238f50a4dc483456e1451d8a3d5646397747b58bcaed2f96c7",
+   "size": 62889,
+   "version": "0.1.29"
   },
   {
    "changes": [
@@ -1137,6 +1136,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-26T03:12:39Z",
- "serial": 178
+ "published": "2026-12-26T03:52:40Z",
+ "serial": 179
 }
