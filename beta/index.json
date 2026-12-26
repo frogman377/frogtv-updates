@@ -236,6 +236,13 @@
    "changes": [
     {
      "text": [
+      "Send YouTube videos from your phone to the TV: link the phone once under \"Watch from phone\", then tap the cast button in the phone's YouTube app and pick FrogTV.",
+      "Videos and lists no longer hang when one of YouTube's addresses doesn't answer."
+     ],
+     "version": "8.0.0~beta20+frogtv.16"
+    },
+    {
+     "text": [
       "Press Quality while a video plays to pick how sharp it is, from 360p to 4K. Your choice stays for the next videos."
      ],
      "version": "8.0.0~beta20+frogtv.15"
@@ -259,12 +266,12 @@
      "version": "8.0.0~beta20+frogtv.12"
     }
    ],
-   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.15.zip",
+   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.16.zip",
    "id": "plugin.video.youtube",
    "install": false,
-   "sha256": "75c6d86f56bca6c9c09aeedaadc50a9af45b87289c280a9882289a38fc58b6ee",
-   "size": 866556,
-   "version": "8.0.0~beta20+frogtv.15"
+   "sha256": "d303914f75725c35222b1fb52ec125bcf3d454d455a821d33809219a5889c5f4",
+   "size": 892661,
+   "version": "8.0.0~beta20+frogtv.16"
   },
   {
    "changes": [
@@ -498,6 +505,12 @@
    "changes": [
     {
      "text": [
+      "A new page shows how to send YouTube videos from your phone to the TV."
+     ],
+     "version": "0.1.20"
+    },
+    {
+     "text": [
       "On Android boxes such as the SHIELD: a page with the steps to use your phone as a remote."
      ],
      "version": "0.1.19"
@@ -525,20 +538,14 @@
       "What's new shows how to complete a collection in Frogflix."
      ],
      "version": "0.1.15"
-    },
-    {
-     "text": [
-      "New: What's new, a page with things worth trying. Each has a picture and a button that opens it."
-     ],
-     "version": "0.1.14"
     }
    ],
-   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.19.zip",
+   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.20.zip",
    "id": "script.frogtv.help",
    "install": true,
-   "sha256": "46232afc5ed7a00c24ab379f9aa6b615d61700ce885153a10321c3be00c25fb3",
-   "size": 340779,
-   "version": "0.1.19"
+   "sha256": "1f1b984888806b0f72fc2f1b8df9fa2e937c981fc97683d59eda2e657192023f",
+   "size": 340971,
+   "version": "0.1.20"
   },
   {
    "changes": [
@@ -816,6 +823,12 @@
    "changes": [
     {
      "text": [
+      "Search finds the page that links your phone with YouTube."
+     ],
+     "version": "0.1.16"
+    },
+    {
+     "text": [
       "On Android boxes such as the SHIELD: Search is new. It finds your apps, movies, shows, channels and the box's own settings."
      ],
      "version": "0.1.15"
@@ -844,20 +857,14 @@
       "Search finds the mouse speed setting."
      ],
      "version": "0.1.11"
-    },
-    {
-     "text": [
-      "Clearer wording on every screen."
-     ],
-     "version": "0.1.10"
     }
    ],
-   "file": "zips/script.frogtv.search/script.frogtv.search-0.1.15.zip",
+   "file": "zips/script.frogtv.search/script.frogtv.search-0.1.16.zip",
    "id": "script.frogtv.search",
    "install": true,
-   "sha256": "c1fabc668a30c8a01c8fe81efe42cb797c6b2b9c40fdfeeb32735697c60fc4e1",
-   "size": 54334,
-   "version": "0.1.15"
+   "sha256": "a540b5d459701b5e1a5e5ae26cb28fff49ce984857c6dc2f96c8cf28ee26ccbe",
+   "size": 54458,
+   "version": "0.1.16"
   },
   {
    "changes": [
@@ -1142,6 +1149,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-26T07:32:09Z",
- "serial": 218
+ "published": "2026-12-26T20:32:59Z",
+ "serial": 219
 }
