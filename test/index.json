@@ -341,6 +341,18 @@
    "changes": [
     {
      "text": [
+      "Updating an app no longer causes an automatic error report."
+     ],
+     "version": "0.2.9"
+    },
+    {
+     "text": [
+      "The notice that error reports are on shows as soon as you use the TV, on any page. Until you've seen it, nothing is sent."
+     ],
+     "version": "0.2.8"
+    },
+    {
+     "text": [
       "Boxes on dev and beta report crashes and app errors automatically. Turn it off in Settings, Report a problem. Android boxes can now send feedback too."
      ],
      "version": "0.2.7"
@@ -362,26 +374,14 @@
       "After a crash, the TV asks for a report once, not at every start."
      ],
      "version": "0.2.3"
-    },
-    {
-     "text": [
-      "The \"Thank you\" for one report no longer covers the picture for the next one."
-     ],
-     "version": "0.2.2"
-    },
-    {
-     "text": [
-      "A report sent right after a start arrives once, not twice."
-     ],
-     "version": "0.2.1"
     }
    ],
-   "file": "zips/script.frogtv.feedback/script.frogtv.feedback-0.2.7.zip",
+   "file": "zips/script.frogtv.feedback/script.frogtv.feedback-0.2.9.zip",
    "id": "script.frogtv.feedback",
    "install": true,
-   "sha256": "5e9c7abc999e686ca74d8b99a996858fc9d028600f6a652da84235e509e32e33",
-   "size": 111098,
-   "version": "0.2.7"
+   "sha256": "b85b5da338c1ea18c054a7511b40ac2289700905e4a0f648e4a23f52f7e8f792",
+   "size": 111330,
+   "version": "0.2.9"
   },
   {
    "file": "zips/script.frogtv.gamestream/script.frogtv.gamestream-0.1.2.zip",
@@ -940,6 +940,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-26T00:30:21Z",
- "serial": 13
+ "published": "2026-12-26T08:50:58Z",
+ "serial": 14
 }
