@@ -1027,6 +1027,12 @@
    "changes": [
     {
      "text": [
+      "Updates no longer wait for minutes when pictures from a server that can't be reached are on the screen."
+     ],
+     "version": "0.1.27"
+    },
+    {
+     "text": [
       "Checking for updates is faster. Without internet, it tells you sooner and offers a connection check."
      ],
      "version": "0.1.26"
@@ -1055,20 +1061,14 @@
       "Updates start on Android TV boxes with Android 11."
      ],
      "version": "0.1.22"
-    },
-    {
-     "text": [
-      "On Android TV boxes, updates install once you've left the app for a few minutes."
-     ],
-     "version": "0.1.21"
     }
    ],
-   "file": "zips/service.frogtv.update/service.frogtv.update-0.1.26.zip",
+   "file": "zips/service.frogtv.update/service.frogtv.update-0.1.27.zip",
    "id": "service.frogtv.update",
    "install": false,
-   "sha256": "50aac037e3b36fc512989e0da1c941346f4e081f518047a96b3a2f0e62ddde0b",
-   "size": 60977,
-   "version": "0.1.26"
+   "sha256": "344e74acc70859cfac50d994bf8eb5318cff5b732f53d6b2a3665e5a6f0e2e68",
+   "size": 61562,
+   "version": "0.1.27"
   },
   {
    "changes": [
@@ -1137,6 +1137,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-26T02:24:46Z",
- "serial": 213
+ "published": "2026-12-26T02:47:30Z",
+ "serial": 214
 }
