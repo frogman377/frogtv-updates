@@ -236,6 +236,12 @@
    "changes": [
     {
      "text": [
+      "The app saves your YouTube account more safely, so starting a video can't sign you out."
+     ],
+     "version": "8.0.0~beta20+frogtv.17"
+    },
+    {
+     "text": [
       "Send YouTube videos from your phone to the TV: link the phone once under \"Watch from phone\", then tap the cast button in the phone's YouTube app and pick FrogTV.",
       "Videos and lists no longer hang when one of YouTube's addresses doesn't answer."
      ],
@@ -266,12 +272,12 @@
      "version": "8.0.0~beta20+frogtv.12"
     }
    ],
-   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.16.zip",
+   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.17.zip",
    "id": "plugin.video.youtube",
    "install": false,
-   "sha256": "d303914f75725c35222b1fb52ec125bcf3d454d455a821d33809219a5889c5f4",
-   "size": 892661,
-   "version": "8.0.0~beta20+frogtv.16"
+   "sha256": "5f8ba1329d87a57b57cffb5385ec0f0e47b46f6379dcd7bdfcb6ded28585ba7e",
+   "size": 892684,
+   "version": "8.0.0~beta20+frogtv.17"
   },
   {
    "changes": [
@@ -1149,6 +1155,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-26T20:32:59Z",
- "serial": 219
+ "published": "2026-12-26T20:38:42Z",
+ "serial": 220
 }
