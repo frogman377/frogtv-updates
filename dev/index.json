@@ -435,6 +435,12 @@
    "changes": [
     {
      "text": [
+      "Updating an app no longer causes an automatic error report."
+     ],
+     "version": "0.2.9"
+    },
+    {
+     "text": [
       "The notice that error reports are on shows as soon as you use the TV, on any page. Until you've seen it, nothing is sent."
      ],
      "version": "0.2.8"
@@ -462,20 +468,14 @@
       "After a crash, the TV asks for a report once, not at every start."
      ],
      "version": "0.2.3"
-    },
-    {
-     "text": [
-      "The \"Thank you\" for one report no longer covers the picture for the next one."
-     ],
-     "version": "0.2.2"
     }
    ],
-   "file": "zips/script.frogtv.feedback/script.frogtv.feedback-0.2.8.zip",
+   "file": "zips/script.frogtv.feedback/script.frogtv.feedback-0.2.9.zip",
    "id": "script.frogtv.feedback",
    "install": true,
-   "sha256": "2fcc099d99e4dbf2f2afc9482eb7e033967220499e408991114bac9b9be5e5c2",
-   "size": 111211,
-   "version": "0.2.8"
+   "sha256": "b85b5da338c1ea18c054a7511b40ac2289700905e4a0f648e4a23f52f7e8f792",
+   "size": 111330,
+   "version": "0.2.9"
   },
   {
    "changes": [
@@ -1142,6 +1142,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-26T07:25:26Z",
- "serial": 180
+ "published": "2026-12-26T07:32:08Z",
+ "serial": 181
 }
