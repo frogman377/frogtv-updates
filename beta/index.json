@@ -876,6 +876,12 @@
    "changes": [
     {
      "text": [
+      "YouTube and other videos no longer start with sound over a black screen. Restart FrogTV once to get the full effect: most videos then start without the TV going black at all."
+     ],
+     "version": "0.2.38"
+    },
+    {
+     "text": [
       "On Android TV boxes, Back while a movie loads now takes you home without freezing FrogTV."
      ],
      "version": "0.2.37"
@@ -903,20 +909,14 @@
       "On Android boxes such as the SHIELD, hold Back to go to the FrogTV home screen. In a video, Up and Down now show the controls."
      ],
      "version": "0.2.29"
-    },
-    {
-     "text": [
-      "You can switch Frogflix to another Plex account: Settings, Apps, Frogflix login, Use a different account. If you stop halfway, the old account stays signed in."
-     ],
-     "version": "0.2.28"
     }
    ],
-   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.37.zip",
+   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.38.zip",
    "id": "script.frogtv.setup",
    "install": true,
-   "sha256": "e35805ec6831e10ee35e1274dd510fc2554ffc74aa1975ca3719858f9164f204",
-   "size": 248597,
-   "version": "0.2.37"
+   "sha256": "94ebe8a10c07596b951c3b369b670bd18586813e8fa23b4c499ee2001726ee9a",
+   "size": 252095,
+   "version": "0.2.38"
   },
   {
    "android": true,
@@ -1155,6 +1155,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-26T20:38:42Z",
- "serial": 220
+ "published": "2026-12-27T17:59:42Z",
+ "serial": 221
 }
