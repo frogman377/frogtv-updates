@@ -54,6 +54,13 @@
    "changes": [
     {
      "text": [
+      "Watch Together works with a friend who has no FrogTV box: scan the code on the TV, send the link, and they watch along in a web browser.",
+      "In the Watch Together waiting room, OK now starts the movie right away."
+     ],
+     "version": "0.3.9"
+    },
+    {
+     "text": [
       "Collections show the titles that aren't on Frogflix yet the first time you open them, not only the second time."
      ],
      "version": "0.3.7"
@@ -81,20 +88,14 @@
       "Tells the Discover page which titles are on your watchlist."
      ],
      "version": "0.3.1"
-    },
-    {
-     "text": [
-      "The new Discover page can put titles on your watchlist and take them off again."
-     ],
-     "version": "0.3.0"
     }
    ],
-   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.3.7.zip",
+   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.3.9.zip",
    "id": "plugin.video.frogflix",
    "install": false,
-   "sha256": "916a49e3905982f0f5271e3684d00b05b539bd1d41375894cd48237c8eb86bcf",
-   "size": 158829,
-   "version": "0.3.7"
+   "sha256": "7012eed0812f3270309596dfe24abf88d847b14eaa5dc79ac59b1c196ec47dc8",
+   "size": 228941,
+   "version": "0.3.9"
   },
   {
    "changes": [
@@ -511,6 +512,12 @@
    "changes": [
     {
      "text": [
+      "A new page shows how to watch with a friend, also under What's new."
+     ],
+     "version": "0.1.21"
+    },
+    {
+     "text": [
       "A new page shows how to send YouTube videos from your phone to the TV."
      ],
      "version": "0.1.20"
@@ -538,20 +545,14 @@
       "What's new shows the Discover page and opens it for you."
      ],
      "version": "0.1.16"
-    },
-    {
-     "text": [
-      "What's new shows how to complete a collection in Frogflix."
-     ],
-     "version": "0.1.15"
     }
    ],
-   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.20.zip",
+   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.21.zip",
    "id": "script.frogtv.help",
    "install": true,
-   "sha256": "1f1b984888806b0f72fc2f1b8df9fa2e937c981fc97683d59eda2e657192023f",
-   "size": 340971,
-   "version": "0.1.20"
+   "sha256": "f6352f1567d8f3fc6a6044eec2250a9bf929ecb86665aec0875e3b1acc71d142",
+   "size": 341734,
+   "version": "0.1.21"
   },
   {
    "changes": [
@@ -1161,6 +1162,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-28T21:28:32Z",
- "serial": 227
+ "published": "2026-12-28T23:17:17Z",
+ "serial": 228
 }
