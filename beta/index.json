@@ -236,6 +236,12 @@
    "changes": [
     {
      "text": [
+      "Comments now stay on the screen when the video ends, and Back works right away while they load. Before, Back could close the whole app."
+     ],
+     "version": "8.0.0~beta20+frogtv.21"
+    },
+    {
+     "text": [
       "Subtitles stay on the screen. YouTube's automatic subtitles used to start at the very left edge, where the first letters were cut off. They are now in the middle at the bottom."
      ],
      "version": "8.0.0~beta20+frogtv.20"
@@ -264,20 +270,14 @@
       "Videos and lists no longer hang when one of YouTube's addresses doesn't answer."
      ],
      "version": "8.0.0~beta20+frogtv.16"
-    },
-    {
-     "text": [
-      "Press Quality while a video plays to pick how sharp it is, from 360p to 4K. Your choice stays for the next videos."
-     ],
-     "version": "8.0.0~beta20+frogtv.15"
     }
    ],
-   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.20.zip",
+   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.21.zip",
    "id": "plugin.video.youtube",
    "install": false,
-   "sha256": "73b1f868ee972e94db7966ed846afa163ee3d046d601bce887db1ab932b59aa5",
-   "size": 902608,
-   "version": "8.0.0~beta20+frogtv.20"
+   "sha256": "fd569d31e40f011702b686b5e74b8c796eacfb353a618d2abfa51edc0de23fa4",
+   "size": 908802,
+   "version": "8.0.0~beta20+frogtv.21"
   },
   {
    "changes": [
@@ -754,6 +754,12 @@
    "changes": [
     {
      "text": [
+      "Problem reports now always include the part of a crash log that says what went wrong."
+     ],
+     "version": "0.1.7"
+    },
+    {
+     "text": [
       "Reports from Android boxes say more about what went wrong."
      ],
      "version": "0.1.6"
@@ -771,12 +777,12 @@
      "version": "0.1.4"
     }
    ],
-   "file": "zips/script.frogtv.report/script.frogtv.report-0.1.6.zip",
+   "file": "zips/script.frogtv.report/script.frogtv.report-0.1.7.zip",
    "id": "script.frogtv.report",
    "install": true,
-   "sha256": "e9b935f597ff6d582a877c7ad565ffc586cf4f9f1bbf8267d75b7fa722c64f8d",
-   "size": 32204,
-   "version": "0.1.6"
+   "sha256": "3c9cd0877dc3e0904164775ce65fae634354bd2ab58da2f42de4ba55ea6256fe",
+   "size": 31561,
+   "version": "0.1.7"
   },
   {
    "changes": [
@@ -876,6 +882,12 @@
    "changes": [
     {
      "text": [
+      "If the Wi-Fi doesn't come back after the box was asleep, FrogTV now reconnects it within seconds."
+     ],
+     "version": "0.2.39"
+    },
+    {
+     "text": [
       "YouTube and other videos no longer start with sound over a black screen. Restart FrogTV once to get the full effect: most videos then start without the TV going black at all."
      ],
      "version": "0.2.38"
@@ -903,20 +915,14 @@
       "Android boxes: leaving an app takes you straight to the home screen."
      ],
      "version": "0.2.30"
-    },
-    {
-     "text": [
-      "On Android boxes such as the SHIELD, hold Back to go to the FrogTV home screen. In a video, Up and Down now show the controls."
-     ],
-     "version": "0.2.29"
     }
    ],
-   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.38.zip",
+   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.39.zip",
    "id": "script.frogtv.setup",
    "install": true,
-   "sha256": "94ebe8a10c07596b951c3b369b670bd18586813e8fa23b4c499ee2001726ee9a",
-   "size": 252095,
-   "version": "0.2.38"
+   "sha256": "def38cdbf7e53585782a0686427ec2800e9e1e69afe8aa7f2121407102cd47eb",
+   "size": 252816,
+   "version": "0.2.39"
   },
   {
    "android": true,
@@ -1155,6 +1161,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-28T20:49:26Z",
- "serial": 226
+ "published": "2026-12-28T21:28:32Z",
+ "serial": 227
 }
