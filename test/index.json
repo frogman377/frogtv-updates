@@ -20,6 +20,12 @@
    "changes": [
     {
      "text": [
+      "Collections show the titles that aren't on Frogflix yet the first time you open them, not only the second time."
+     ],
+     "version": "0.3.7"
+    },
+    {
+     "text": [
       "Changing the quality of a movie no longer leaves a loading circle behind. The screen stays until the movie is back, and Back stops it for good."
      ],
      "version": "0.3.6"
@@ -47,20 +53,14 @@
       "The new Discover page can put titles on your watchlist and take them off again."
      ],
      "version": "0.3.0"
-    },
-    {
-     "text": [
-      "Collections now show the whole list. Titles that aren't on Frogflix yet are dimmed and have a plus: press OK on one to request it. Only want to see what you have? Turn on \"On Frogflix only\" at the top."
-     ],
-     "version": "0.2.9"
     }
    ],
-   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.3.6.zip",
+   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.3.7.zip",
    "id": "plugin.video.frogflix",
    "install": false,
-   "sha256": "2c41997f08f9b2d82039c52b57dd05494a9ed8443c6c45e9325c773bda79e260",
-   "size": 158553,
-   "version": "0.3.6"
+   "sha256": "916a49e3905982f0f5271e3684d00b05b539bd1d41375894cd48237c8eb86bcf",
+   "size": 158829,
+   "version": "0.3.7"
   },
   {
    "file": "zips/plugin.video.frogtv.news/plugin.video.frogtv.news-0.2.7.zip",
@@ -909,6 +909,12 @@
    "changes": [
     {
      "text": [
+      "The arrows on the remote reach the view button on Frogflix's collection pages."
+     ],
+     "version": "0.4.45"
+    },
+    {
+     "text": [
       "The screen between two videos now stays for as long as the next one needs to load."
      ],
      "version": "0.4.44"
@@ -936,20 +942,14 @@
       "The player controls have a new Quality button. The choice of every video app is also on one page: Settings, Apps, Video quality."
      ],
      "version": "0.4.38"
-    },
-    {
-     "text": [
-      "The menu item Request is now Discover, with a new icon."
-     ],
-     "version": "0.4.37"
     }
    ],
-   "file": "zips/skin.frogtv/skin.frogtv-0.4.44.zip",
+   "file": "zips/skin.frogtv/skin.frogtv-0.4.45.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "b17fd72eb819951c8f485fb180cf60187370e31bf72dcb5f9c9329073ffad45c",
-   "size": 6652004,
-   "version": "0.4.44"
+   "sha256": "7cd01fc74732422d6df88e244b124f3ce7de71f49148a0899217422d55ddbcd0",
+   "size": 6652330,
+   "version": "0.4.45"
   }
  ],
  "channel": "test",
@@ -964,6 +964,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-27T17:33:03Z",
- "serial": 16
+ "published": "2026-12-28T00:14:34Z",
+ "serial": 17
 }
