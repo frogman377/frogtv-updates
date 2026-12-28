@@ -236,6 +236,12 @@
    "changes": [
     {
      "text": [
+      "The videos on the Subscriptions page are bigger and fill the whole width of the screen."
+     ],
+     "version": "8.0.0~beta20+frogtv.19"
+    },
+    {
+     "text": [
       "New Subscriptions page: small channel icons, Most relevant, then new videos by date, four across. Subscriptions is 2nd in the menu. Shorts are off; Settings, General turns them on."
      ],
      "version": "8.0.0~beta20+frogtv.18"
@@ -264,20 +270,14 @@
       "The colors follow the theme you choose in Settings, Appearance."
      ],
      "version": "8.0.0~beta20+frogtv.14"
-    },
-    {
-     "text": [
-      "Clearer wording on every screen."
-     ],
-     "version": "8.0.0~beta20+frogtv.13"
     }
    ],
-   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.18.zip",
+   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.19.zip",
    "id": "plugin.video.youtube",
    "install": false,
-   "sha256": "fb8443f9e5b9385ae68811567b53cbb76d29d2ac7fc619cd5ed24e087cd35274",
-   "size": 900183,
-   "version": "8.0.0~beta20+frogtv.18"
+   "sha256": "a6ba514f4c7f38af5e42c9cdc55c86974411699e75f9e871243a5db8b76e96b0",
+   "size": 900524,
+   "version": "8.0.0~beta20+frogtv.19"
   },
   {
    "changes": [
@@ -1155,6 +1155,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-28T18:37:47Z",
- "serial": 187
+ "published": "2026-12-28T19:03:21Z",
+ "serial": 188
 }
