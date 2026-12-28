@@ -448,6 +448,12 @@
    "changes": [
     {
      "text": [
+      "A problem report can show a video of the last 2 minutes of the screen. The keyboard, the Web browser and the Desktop are never in it, and it goes out only if you press Send."
+     ],
+     "version": "0.2.10"
+    },
+    {
+     "text": [
       "Updating an app no longer causes an automatic error report."
      ],
      "version": "0.2.9"
@@ -475,20 +481,14 @@
       "Clearer wording on every screen."
      ],
      "version": "0.2.4"
-    },
-    {
-     "text": [
-      "After a crash, the TV asks for a report once, not at every start."
-     ],
-     "version": "0.2.3"
     }
    ],
-   "file": "zips/script.frogtv.feedback/script.frogtv.feedback-0.2.9.zip",
+   "file": "zips/script.frogtv.feedback/script.frogtv.feedback-0.2.10.zip",
    "id": "script.frogtv.feedback",
    "install": true,
-   "sha256": "b85b5da338c1ea18c054a7511b40ac2289700905e4a0f648e4a23f52f7e8f792",
-   "size": 111330,
-   "version": "0.2.9"
+   "sha256": "b62dd800155130c4cf127d9e2eb3ef19881928b7b78b47e8922aa15883da6350",
+   "size": 847886,
+   "version": "0.2.10"
   },
   {
    "changes": [
@@ -1092,6 +1092,12 @@
    "changes": [
     {
      "text": [
+      "Settings, Report a problem has a switch for remembering the last 2 minutes of the screen."
+     ],
+     "version": "0.4.46"
+    },
+    {
+     "text": [
       "The arrows on the remote reach the view button on Frogflix's collection pages."
      ],
      "version": "0.4.45"
@@ -1119,20 +1125,14 @@
       "Android boxes: one home page, and Settings has a button for the box's own settings. All boxes: a switch for automatic error reports under Settings, Report a problem."
      ],
      "version": "0.4.40"
-    },
-    {
-     "text": [
-      "The player controls have a new Quality button. The choice of every video app is also on one page: Settings, Apps, Video quality."
-     ],
-     "version": "0.4.38"
     }
    ],
-   "file": "zips/skin.frogtv/skin.frogtv-0.4.45.zip",
+   "file": "zips/skin.frogtv/skin.frogtv-0.4.46.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "7cd01fc74732422d6df88e244b124f3ce7de71f49148a0899217422d55ddbcd0",
-   "size": 6652330,
-   "version": "0.4.45"
+   "sha256": "bb2d338063dc100498007f8cfe337df8d6aec323dfa29dd7f42325473f73c35e",
+   "size": 6652489,
+   "version": "0.4.46"
   }
  ],
  "channel": "beta",
@@ -1155,6 +1155,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-27T18:09:55Z",
- "serial": 222
+ "published": "2026-12-28T00:06:31Z",
+ "serial": 223
 }
