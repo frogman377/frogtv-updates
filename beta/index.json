@@ -236,6 +236,12 @@
    "changes": [
     {
      "text": [
+      "New Subscriptions page: small channel icons, Most relevant, then new videos by date, four across. Subscriptions is 2nd in the menu. Shorts are off; Settings, General turns them on."
+     ],
+     "version": "8.0.0~beta20+frogtv.18"
+    },
+    {
+     "text": [
       "The app saves your YouTube account more safely, so starting a video can't sign you out."
      ],
      "version": "8.0.0~beta20+frogtv.17"
@@ -264,20 +270,14 @@
       "Clearer wording on every screen."
      ],
      "version": "8.0.0~beta20+frogtv.13"
-    },
-    {
-     "text": [
-      "With a mouse, every page has a Back button and every pop-up has a close button."
-     ],
-     "version": "8.0.0~beta20+frogtv.12"
     }
    ],
-   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.17.zip",
+   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.18.zip",
    "id": "plugin.video.youtube",
    "install": false,
-   "sha256": "5f8ba1329d87a57b57cffb5385ec0f0e47b46f6379dcd7bdfcb6ded28585ba7e",
-   "size": 892684,
-   "version": "8.0.0~beta20+frogtv.17"
+   "sha256": "fb8443f9e5b9385ae68811567b53cbb76d29d2ac7fc619cd5ed24e087cd35274",
+   "size": 900183,
+   "version": "8.0.0~beta20+frogtv.18"
   },
   {
    "changes": [
@@ -1155,6 +1155,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-28T00:06:31Z",
- "serial": 223
+ "published": "2026-12-28T18:37:47Z",
+ "serial": 224
 }
