@@ -236,6 +236,12 @@
    "changes": [
     {
      "text": [
+      "Subtitles stay on the screen. YouTube's automatic subtitles used to start at the very left edge, where the first letters were cut off. They are now in the middle at the bottom."
+     ],
+     "version": "8.0.0~beta20+frogtv.20"
+    },
+    {
+     "text": [
       "The videos on the Subscriptions page are bigger and fill the whole width of the screen."
      ],
      "version": "8.0.0~beta20+frogtv.19"
@@ -264,20 +270,14 @@
       "Press Quality while a video plays to pick how sharp it is, from 360p to 4K. Your choice stays for the next videos."
      ],
      "version": "8.0.0~beta20+frogtv.15"
-    },
-    {
-     "text": [
-      "The colors follow the theme you choose in Settings, Appearance."
-     ],
-     "version": "8.0.0~beta20+frogtv.14"
     }
    ],
-   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.19.zip",
+   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.20.zip",
    "id": "plugin.video.youtube",
    "install": false,
-   "sha256": "a6ba514f4c7f38af5e42c9cdc55c86974411699e75f9e871243a5db8b76e96b0",
-   "size": 900524,
-   "version": "8.0.0~beta20+frogtv.19"
+   "sha256": "73b1f868ee972e94db7966ed846afa163ee3d046d601bce887db1ab932b59aa5",
+   "size": 902608,
+   "version": "8.0.0~beta20+frogtv.20"
   },
   {
    "changes": [
@@ -1155,6 +1155,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-28T19:03:21Z",
- "serial": 225
+ "published": "2026-12-28T20:49:26Z",
+ "serial": 226
 }
