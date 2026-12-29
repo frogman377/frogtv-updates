@@ -713,6 +713,12 @@
    "changes": [
     {
      "text": [
+      "Choosing a PC's screen: the PC's windows settle sooner and come back in the right size. To get this, run the one line on that PC once more."
+     ],
+     "version": "0.3.23"
+    },
+    {
+     "text": [
       "When you show a computer, the TV asks where the sound should play. Choose the computer during a call, and its headphones and microphone stay as they are."
      ],
      "version": "0.3.22"
@@ -740,20 +746,14 @@
       "Clearer wording on every screen."
      ],
      "version": "0.3.18"
-    },
-    {
-     "text": [
-      "Hold Back for a second to leave Remote Desktop or a game."
-     ],
-     "version": "0.3.17"
     }
    ],
-   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.22.zip",
+   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.23.zip",
    "id": "script.frogtv.remotedesktop",
    "install": false,
-   "sha256": "b96420ff91a205a71c98c09cd3c054cbbe8bbcb0c24efc462f2234262fb64a26",
-   "size": 842235,
-   "version": "0.3.22"
+   "sha256": "7024305746b4311d0d0598c4f5c2f03b6fa41019056032ef34be9f32566205b8",
+   "size": 844398,
+   "version": "0.3.23"
   },
   {
    "android": true,
@@ -1167,6 +1167,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-29T19:49:31Z",
- "serial": 231
+ "published": "2026-12-29T21:09:27Z",
+ "serial": 232
 }
