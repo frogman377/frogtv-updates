@@ -237,6 +237,12 @@
    "changes": [
     {
      "text": [
+      "YouTube is less likely to stop playing with a message about a bot. If it still happens, the screen now tells you what to do."
+     ],
+     "version": "8.0.0~beta20+frogtv.22"
+    },
+    {
+     "text": [
       "Comments now stay on the screen when the video ends, and Back works right away while they load. Before, Back could close the whole app."
      ],
      "version": "8.0.0~beta20+frogtv.21"
@@ -264,21 +270,14 @@
       "The app saves your YouTube account more safely, so starting a video can't sign you out."
      ],
      "version": "8.0.0~beta20+frogtv.17"
-    },
-    {
-     "text": [
-      "Send YouTube videos from your phone to the TV: link the phone once under \"Watch from phone\", then tap the cast button in the phone's YouTube app and pick FrogTV.",
-      "Videos and lists no longer hang when one of YouTube's addresses doesn't answer."
-     ],
-     "version": "8.0.0~beta20+frogtv.16"
     }
    ],
-   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.21.zip",
+   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.22.zip",
    "id": "plugin.video.youtube",
    "install": false,
-   "sha256": "fd569d31e40f011702b686b5e74b8c796eacfb353a618d2abfa51edc0de23fa4",
-   "size": 908802,
-   "version": "8.0.0~beta20+frogtv.21"
+   "sha256": "77d05654c429a631c33ba9f4e5340f045827c4b6baa523a79e4440c8352d6b66",
+   "size": 911734,
+   "version": "8.0.0~beta20+frogtv.22"
   },
   {
    "changes": [
@@ -1162,6 +1161,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-28T23:17:17Z",
- "serial": 228
+ "published": "2026-12-29T16:40:55Z",
+ "serial": 229
 }
