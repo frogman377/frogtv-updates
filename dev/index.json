@@ -713,6 +713,12 @@
    "changes": [
     {
      "text": [
+      "When you show a computer, the TV asks where the sound should play. Choose the computer during a call, and its headphones and microphone stay as they are."
+     ],
+     "version": "0.3.22"
+    },
+    {
+     "text": [
       "When you choose which screen of a PC to show, the PC's windows move once and no longer jump back and forth. Run the PC's one line on that PC again to get this."
      ],
      "version": "0.3.21"
@@ -740,20 +746,14 @@
       "Hold Back for a second to leave Remote Desktop or a game."
      ],
      "version": "0.3.17"
-    },
-    {
-     "text": [
-      "With a mouse, every page has a Back button and every pop-up has a close button."
-     ],
-     "version": "0.3.16"
     }
    ],
-   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.21.zip",
+   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.22.zip",
    "id": "script.frogtv.remotedesktop",
    "install": false,
-   "sha256": "a75ad41fabf2ec10150b1c28bcb78e2bea7506817a72d713656ada53346e7e54",
-   "size": 839742,
-   "version": "0.3.21"
+   "sha256": "b96420ff91a205a71c98c09cd3c054cbbe8bbcb0c24efc462f2234262fb64a26",
+   "size": 842235,
+   "version": "0.3.22"
   },
   {
    "android": true,
@@ -1167,6 +1167,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-29T17:28:13Z",
- "serial": 193
+ "published": "2026-12-29T19:49:30Z",
+ "serial": 194
 }
