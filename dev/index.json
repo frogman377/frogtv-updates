@@ -317,6 +317,12 @@
    "changes": [
     {
      "text": [
+      "The browser and the Desktop now fit TVs that cut off the edges of the picture. In the Desktop, the screen stays on while a video plays, and the picture no longer freezes after 10 seconds."
+     ],
+     "version": "0.1.20"
+    },
+    {
+     "text": [
       "Hold Back for 1.5 seconds to leave the browser, so a long press no longer closes it by accident."
      ],
      "version": "0.1.19"
@@ -344,20 +350,14 @@
       "The volume bar shows over the browser."
      ],
      "version": "0.1.15"
-    },
-    {
-     "text": [
-      "A \"Back to FrogTV\" button for the mouse."
-     ],
-     "version": "0.1.14"
     }
    ],
-   "file": "zips/script.frogtv.browser/script.frogtv.browser-0.1.19.zip",
+   "file": "zips/script.frogtv.browser/script.frogtv.browser-0.1.20.zip",
    "id": "script.frogtv.browser",
    "install": true,
-   "sha256": "db54b54dd9040caa1d06777bce38e7221be2f7c8cdc85228b5181502c9f3525d",
-   "size": 81664,
-   "version": "0.1.19"
+   "sha256": "523ed3d308786d78506409ca95cb272e11fc759a1b39534e676c325dd9f1b895",
+   "size": 86477,
+   "version": "0.1.20"
   },
   {
    "changes": [
@@ -379,6 +379,12 @@
    "changes": [
     {
      "text": [
+      "The Desktop's Programs menu has \"Fit the picture to your TV\", for TVs that cut off the edges."
+     ],
+     "version": "0.1.8"
+    },
+    {
+     "text": [
       "Clearer wording on every screen."
      ],
      "version": "0.1.7"
@@ -396,12 +402,12 @@
      "version": "0.1.5"
     }
    ],
-   "file": "zips/script.frogtv.desktop/script.frogtv.desktop-0.1.7.zip",
+   "file": "zips/script.frogtv.desktop/script.frogtv.desktop-0.1.8.zip",
    "id": "script.frogtv.desktop",
    "install": true,
-   "sha256": "dec2ba6c829669f2988d192061818c766d994302d9c30764c7037c36da69fa11",
-   "size": 131793,
-   "version": "0.1.7"
+   "sha256": "a02f6a4fdad1ccebbfd3888e00a961d88798dcbf05e4e02f387113fcb12d3495",
+   "size": 132933,
+   "version": "0.1.8"
   },
   {
    "changes": [
@@ -1167,6 +1173,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-29T21:09:27Z",
- "serial": 195
+ "published": "2026-12-29T21:11:05Z",
+ "serial": 196
 }
