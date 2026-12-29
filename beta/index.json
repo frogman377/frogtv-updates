@@ -1,220 +1,1026 @@
 {
  "addons": [
   {
-   "file": "zips/plugin.program.frogtv.apps/plugin.program.frogtv.apps-0.2.9.zip",
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.2.15"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.2.14"
+    }
+   ],
+   "file": "zips/plugin.program.frogtv.apps/plugin.program.frogtv.apps-0.2.15.zip",
    "id": "plugin.program.frogtv.apps",
    "install": false,
-   "sha256": "4230e2b2d4b4b10be3b466edc223f70d8b0514146b0a501220898010ea1456e7",
-   "size": 363044,
-   "version": "0.2.9"
+   "sha256": "18cd2968a3a3e30f700947cff3b1a5b2f0c354b679211d7b0d3221a8a8c990ea",
+   "size": 343592,
+   "version": "0.2.15"
   },
   {
-   "file": "zips/plugin.program.frogtv.games/plugin.program.frogtv.games-0.1.3.zip",
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.1.9"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.8"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.1.7"
+    }
+   ],
+   "file": "zips/plugin.program.frogtv.games/plugin.program.frogtv.games-0.1.9.zip",
    "id": "plugin.program.frogtv.games",
    "install": true,
-   "sha256": "ab36be42b9f8881487e16efac14bb8bfbc95c56e80be646a22b239fc9c589593",
-   "size": 215644,
-   "version": "0.1.3"
+   "sha256": "6ef16f0c53b96486d9e685c0878a8dc3e19b35295edf62befc55fbd0e23cb354",
+   "size": 208475,
+   "version": "0.1.9"
   },
   {
-   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.2.2.zip",
+   "changes": [
+    {
+     "text": [
+      "Watch Together works with a friend who has no FrogTV box: scan the code on the TV, send the link, and they watch along in a web browser.",
+      "In the Watch Together waiting room, OK now starts the movie right away."
+     ],
+     "version": "0.3.9"
+    },
+    {
+     "text": [
+      "Collections show the titles that aren't on Frogflix yet the first time you open them, not only the second time."
+     ],
+     "version": "0.3.7"
+    },
+    {
+     "text": [
+      "Changing the quality of a movie no longer leaves a loading circle behind. The screen stays until the movie is back, and Back stops it for good."
+     ],
+     "version": "0.3.6"
+    },
+    {
+     "text": [
+      "On Android boxes such as the SHIELD: Continue watching and Recently added can now show on the home screen. They appear once the box's home screen app is updated too."
+     ],
+     "version": "0.3.3"
+    },
+    {
+     "text": [
+      "Press Quality while a movie or show plays and pick a lower one if it keeps stopping to load. It goes on where it was."
+     ],
+     "version": "0.3.2"
+    },
+    {
+     "text": [
+      "Tells the Discover page which titles are on your watchlist."
+     ],
+     "version": "0.3.1"
+    }
+   ],
+   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.3.9.zip",
    "id": "plugin.video.frogflix",
    "install": false,
-   "sha256": "6d44fb0181c136e542fe1e572444cc25edc25f83bc434d16429289537152fae6",
-   "size": 120523,
-   "version": "0.2.2"
+   "sha256": "7012eed0812f3270309596dfe24abf88d847b14eaa5dc79ac59b1c196ec47dc8",
+   "size": 228941,
+   "version": "0.3.9"
   },
   {
-   "file": "zips/plugin.video.frogtv.news/plugin.video.frogtv.news-0.2.3.zip",
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.2.7"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.2.6"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.2.5"
+    }
+   ],
+   "file": "zips/plugin.video.frogtv.news/plugin.video.frogtv.news-0.2.7.zip",
    "id": "plugin.video.frogtv.news",
    "install": true,
-   "sha256": "44941f0b605981c966efc4c69fa28d0a87c195d9c9e811ef6906f32b231dd080",
-   "size": 329182,
-   "version": "0.2.3"
+   "sha256": "c1d236f90f148f859fd8b6bcb6efdc24157ec03e85104320381f8034871c63d9",
+   "size": 199299,
+   "version": "0.2.7"
   },
   {
-   "file": "zips/plugin.video.kick/plugin.video.kick-0.4.2.zip",
+   "changes": [
+    {
+     "text": [
+      "Press Quality while a stream plays to pick how sharp it is. Your choice stays for the next streams."
+     ],
+     "version": "0.4.7"
+    },
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.4.6"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.4.5"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.4.4"
+    }
+   ],
+   "file": "zips/plugin.video.kick/plugin.video.kick-0.4.7.zip",
    "id": "plugin.video.kick",
    "install": false,
-   "sha256": "2ecaad7e05e13aba7d7143ae266f55e3735ec1e865c349ffc3a1b20bf81a4836",
-   "size": 101178,
-   "version": "0.4.2"
+   "sha256": "95bc9e8d5a7ea961465a4e9395ca0b23d1550f4197fed8f6fc83149ecbd4cab2",
+   "size": 119967,
+   "version": "0.4.7"
   },
   {
-   "file": "zips/plugin.video.twitch/plugin.video.twitch-4.0.0~beta1+frogtv.3.zip",
+   "changes": [
+    {
+     "text": [
+      "A movie that takes long to load goes on where you left it. Changing the quality in its first minutes is faster."
+     ],
+     "version": "3.12.6+frogtv.8"
+    },
+    {
+     "text": [
+      "Pictures load right away again after the box or the Plex server has moved to another place."
+     ],
+     "version": "3.12.6+frogtv.4"
+    },
+    {
+     "text": [
+      "Pressing Play on a movie or show right after the box starts now works. Before, the spinner could stay on the screen without end. Without internet, open pages no longer close at the start."
+     ],
+     "version": "3.12.6+frogtv.3"
+    },
+    {
+     "text": [
+      "Without internet, Play in Frogflix tells you after a few seconds what to do. Before, the screen seemed frozen for up to a minute."
+     ],
+     "version": "3.12.6+frogtv.2"
+    },
+    {
+     "text": [
+      "Frogflix can now play at the quality you pick, with the same sound and subtitles."
+     ],
+     "version": "3.12.6+frogtv.1"
+    }
+   ],
+   "file": "zips/plugin.video.plexkodiconnect/plugin.video.plexkodiconnect-3.12.6+frogtv.8.zip",
+   "id": "plugin.video.plexkodiconnect",
+   "install": false,
+   "sha256": "23730395b2f4aec2139f8e2a9efa684f9fef0390c51306bcdc616a5ac4ee6dda",
+   "size": 4304028,
+   "version": "3.12.6+frogtv.8"
+  },
+  {
+   "changes": [
+    {
+     "text": [
+      "Press Quality while a stream plays to pick how sharp it is. Your choice stays for the next streams."
+     ],
+     "version": "4.0.0~beta1+frogtv.8"
+    },
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "4.0.0~beta1+frogtv.7"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "4.0.0~beta1+frogtv.6"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "4.0.0~beta1+frogtv.5"
+    }
+   ],
+   "file": "zips/plugin.video.twitch/plugin.video.twitch-4.0.0~beta1+frogtv.8.zip",
    "id": "plugin.video.twitch",
    "install": false,
-   "sha256": "9e1d7d5e4c0af0d8423aa4d28bab85d2a117ebf1210dbccd68685e711e329d1d",
-   "size": 267457,
-   "version": "4.0.0~beta1+frogtv.3"
+   "sha256": "4e3f8af9ca8821474a96fc47ddd1f1ea5d2243fe5e14f32b2c8f723cbb3aa4a5",
+   "size": 227755,
+   "version": "4.0.0~beta1+frogtv.8"
   },
   {
-   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.10.zip",
+   "changes": [
+    {
+     "text": [
+      "YouTube is less likely to stop playing with a message about a bot. If it still happens, the screen now tells you what to do."
+     ],
+     "version": "8.0.0~beta20+frogtv.22"
+    },
+    {
+     "text": [
+      "Comments now stay on the screen when the video ends, and Back works right away while they load. Before, Back could close the whole app."
+     ],
+     "version": "8.0.0~beta20+frogtv.21"
+    },
+    {
+     "text": [
+      "Subtitles stay on the screen. YouTube's automatic subtitles used to start at the very left edge, where the first letters were cut off. They are now in the middle at the bottom."
+     ],
+     "version": "8.0.0~beta20+frogtv.20"
+    },
+    {
+     "text": [
+      "The videos on the Subscriptions page are bigger and fill the whole width of the screen."
+     ],
+     "version": "8.0.0~beta20+frogtv.19"
+    },
+    {
+     "text": [
+      "New Subscriptions page: small channel icons, Most relevant, then new videos by date, four across. Subscriptions is 2nd in the menu. Shorts are off; Settings, General turns them on."
+     ],
+     "version": "8.0.0~beta20+frogtv.18"
+    },
+    {
+     "text": [
+      "The app saves your YouTube account more safely, so starting a video can't sign you out."
+     ],
+     "version": "8.0.0~beta20+frogtv.17"
+    }
+   ],
+   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.22.zip",
    "id": "plugin.video.youtube",
    "install": false,
-   "sha256": "b80f2cc554822427607d9ab321fd5f14189669360a7759da9b0de62796a1551d",
-   "size": 933044,
-   "version": "8.0.0~beta20+frogtv.10"
+   "sha256": "77d05654c429a631c33ba9f4e5340f045827c4b6baa523a79e4440c8352d6b66",
+   "size": 911734,
+   "version": "8.0.0~beta20+frogtv.22"
   },
   {
-   "file": "zips/resource.language.en_frogtv/resource.language.en_frogtv-1.0.4.zip",
-   "id": "resource.language.en_frogtv",
-   "install": false,
-   "sha256": "852d4bd4da04c5f34428adeae35d3f24833711b32ee775a1361949ed5b4ae763",
-   "size": 22276,
-   "version": "1.0.4"
-  },
-  {
-   "file": "zips/screensaver.frogtv/screensaver.frogtv-0.1.5.zip",
+   "changes": [
+    {
+     "text": [
+      "On Android boxes such as the SHIELD: the FrogTV screen saver now always comes on in FrogTV's apps."
+     ],
+     "version": "0.1.10"
+    },
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.1.9"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.8"
+    },
+    {
+     "text": [
+      "Fixed: FrogTV could restart when an update came in while the screen saver was on."
+     ],
+     "version": "0.1.7"
+    }
+   ],
+   "file": "zips/screensaver.frogtv/screensaver.frogtv-0.1.10.zip",
    "id": "screensaver.frogtv",
    "install": true,
-   "sha256": "5da2c61932f9d8ae0fbdefe2843bdc6a67f4cb791e9ac8b6c86fba6bfc403f30",
-   "size": 70300,
-   "version": "0.1.5"
-  },
-  {
-   "file": "zips/script.frogtv.browser/script.frogtv.browser-0.1.4.zip",
-   "id": "script.frogtv.browser",
-   "install": true,
-   "sha256": "bd2d6bdb02ca5836ff917d8ae10da51cdb04a0de5a3ab3a3271b9817c3630443",
-   "size": 30010,
-   "version": "0.1.4"
-  },
-  {
-   "file": "zips/script.frogtv.busy/script.frogtv.busy-0.1.3.zip",
-   "id": "script.frogtv.busy",
-   "install": true,
-   "sha256": "5edeb7011e5f0453382faffc982821168eec7facf65a84b591607bb0e6c5bbf2",
-   "size": 204681,
-   "version": "0.1.3"
-  },
-  {
-   "file": "zips/script.frogtv.emby/script.frogtv.emby-0.1.7.zip",
-   "id": "script.frogtv.emby",
-   "install": true,
-   "sha256": "14645cd4aa1cbcb4c3ecb36f5b5cb63c22033f9f363c4b34be1124c3d69ab4c7",
-   "size": 519305,
-   "version": "0.1.7"
-  },
-  {
-   "file": "zips/script.frogtv.feedback/script.frogtv.feedback-0.1.3.zip",
-   "id": "script.frogtv.feedback",
-   "install": true,
-   "sha256": "4a3fea45f5a7fe83ebb8b83d5b0650c083a7564eefe59ec143da4f9e1cdccf05",
-   "size": 90144,
-   "version": "0.1.3"
-  },
-  {
-   "file": "zips/script.frogtv.gamestream/script.frogtv.gamestream-0.1.0.zip",
-   "id": "script.frogtv.gamestream",
-   "install": true,
-   "sha256": "471d3019f1abd582fecf5527ea1602e04c3d683bf794880b9f63df52e8b24572",
-   "size": 24698,
-   "version": "0.1.0"
-  },
-  {
-   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.2.zip",
-   "id": "script.frogtv.help",
-   "install": true,
-   "sha256": "b352eeb754e32f0eb0565d0b13178175b3af9ad1c387f06e83ebd98c3db8a347",
-   "size": 51568,
-   "version": "0.1.2"
-  },
-  {
-   "file": "zips/script.frogtv.jellyfin/script.frogtv.jellyfin-0.1.7.zip",
-   "id": "script.frogtv.jellyfin",
-   "install": true,
-   "sha256": "a8bf8f2daa0db531b27be0486ac74675f4e2b3dca07453dbe46144aa8d4b9e89",
-   "size": 530997,
-   "version": "0.1.7"
-  },
-  {
-   "file": "zips/script.frogtv.livetv/script.frogtv.livetv-0.1.19.zip",
-   "id": "script.frogtv.livetv",
-   "install": true,
-   "sha256": "93195b3edf30a3470360e1b35e049bfc446047f99a97ec5cecbe2d5371c276ce",
-   "size": 196808,
-   "version": "0.1.19"
-  },
-  {
-   "file": "zips/script.frogtv.photos/script.frogtv.photos-0.1.1.zip",
-   "id": "script.frogtv.photos",
-   "install": true,
-   "sha256": "3bda0ba3044f17cd7f7f1d20c78503bb1433d1cf29a729a3717ef0880216200b",
-   "size": 102694,
-   "version": "0.1.1"
-  },
-  {
-   "file": "zips/script.frogtv.remote/script.frogtv.remote-0.1.10.zip",
-   "id": "script.frogtv.remote",
-   "install": false,
-   "sha256": "63c70351a4ff2f811bf52a121a79a53634b99f094fbdb64cf5aff0ed61dcfb33",
-   "size": 121787,
+   "sha256": "d9b0bae85c76bbb9e7c6139de5025aefa77ddb6c6e8e985f6f46fe42b49eaaab",
+   "size": 66358,
    "version": "0.1.10"
   },
   {
-   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.13.zip",
-   "id": "script.frogtv.remotedesktop",
-   "install": false,
-   "sha256": "f0b980e359f9f1604a13f05ccc12924fc92b701277faf6e2d703fd8b39b0771a",
-   "size": 845242,
-   "version": "0.3.13"
+   "changes": [
+    {
+     "text": [
+      "Hold Back for 1.5 seconds to leave the browser, so a long press no longer closes it by accident."
+     ],
+     "version": "0.1.19"
+    },
+    {
+     "text": [
+      "The mouse speed you choose in Remote setup counts in the browser too."
+     ],
+     "version": "0.1.18"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.17"
+    },
+    {
+     "text": [
+      "Hold Back for a second to leave the browser."
+     ],
+     "version": "0.1.16"
+    },
+    {
+     "text": [
+      "The volume bar shows over the browser."
+     ],
+     "version": "0.1.15"
+    },
+    {
+     "text": [
+      "A \"Back to FrogTV\" button for the mouse."
+     ],
+     "version": "0.1.14"
+    }
+   ],
+   "file": "zips/script.frogtv.browser/script.frogtv.browser-0.1.19.zip",
+   "id": "script.frogtv.browser",
+   "install": true,
+   "sha256": "db54b54dd9040caa1d06777bce38e7221be2f7c8cdc85228b5181502c9f3525d",
+   "size": 81664,
+   "version": "0.1.19"
   },
   {
-   "file": "zips/script.frogtv.report/script.frogtv.report-0.1.2.zip",
-   "id": "script.frogtv.report",
+   "changes": [
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.7"
+    }
+   ],
+   "file": "zips/script.frogtv.busy/script.frogtv.busy-0.1.7.zip",
+   "id": "script.frogtv.busy",
    "install": true,
-   "sha256": "8ce8c8c0232f5ed3e12acd81646b89a14c0df50a575bcb0444a7857afc4d2802",
-   "size": 31269,
+   "sha256": "c87bb65c965eb8216c3d6c4016f21828435eac4188ccc9b6b06e43b044f4fea5",
+   "size": 199442,
+   "version": "0.1.7"
+  },
+  {
+   "changes": [
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.7"
+    },
+    {
+     "text": [
+      "Hold Back for a second to leave the Desktop."
+     ],
+     "version": "0.1.6"
+    },
+    {
+     "text": [
+      "The Desktop opens in about 4 seconds, closes in 1, and has sound."
+     ],
+     "version": "0.1.5"
+    }
+   ],
+   "file": "zips/script.frogtv.desktop/script.frogtv.desktop-0.1.7.zip",
+   "id": "script.frogtv.desktop",
+   "install": true,
+   "sha256": "dec2ba6c829669f2988d192061818c766d994302d9c30764c7037c36da69fa11",
+   "size": 131793,
+   "version": "0.1.7"
+  },
+  {
+   "changes": [
+    {
+     "text": [
+      "Press Quality while something plays and pick a lower one if it keeps stopping to load. It goes on where it was."
+     ],
+     "version": "0.1.18"
+    },
+    {
+     "text": [
+      "The menu item Request is now Discover, with filters and streaming services."
+     ],
+     "version": "0.1.17"
+    },
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.1.16"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.15"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.1.14"
+    }
+   ],
+   "file": "zips/script.frogtv.emby/script.frogtv.emby-0.1.18.zip",
+   "id": "script.frogtv.emby",
+   "install": true,
+   "sha256": "10a0830dccbec687c18848f4c1c911f83db63f9db17bbb1f562143a1bde54474",
+   "size": 524890,
+   "version": "0.1.18"
+  },
+  {
+   "android": true,
+   "changes": [
+    {
+     "text": [
+      "A problem report can show a video of the last 2 minutes of the screen. The keyboard, the Web browser and the Desktop are never in it, and it goes out only if you press Send."
+     ],
+     "version": "0.2.10"
+    },
+    {
+     "text": [
+      "Updating an app no longer causes an automatic error report."
+     ],
+     "version": "0.2.9"
+    },
+    {
+     "text": [
+      "The notice that error reports are on shows as soon as you use the TV, on any page. Until you've seen it, nothing is sent."
+     ],
+     "version": "0.2.8"
+    },
+    {
+     "text": [
+      "Boxes on dev and beta report crashes and app errors automatically. Turn it off in Settings, Report a problem. Android boxes can now send feedback too."
+     ],
+     "version": "0.2.7"
+    },
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.2.5"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.2.4"
+    }
+   ],
+   "file": "zips/script.frogtv.feedback/script.frogtv.feedback-0.2.10.zip",
+   "id": "script.frogtv.feedback",
+   "install": true,
+   "sha256": "b62dd800155130c4cf127d9e2eb3ef19881928b7b78b47e8922aa15883da6350",
+   "size": 847886,
+   "version": "0.2.10"
+  },
+  {
+   "changes": [
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.2"
+    }
+   ],
+   "file": "zips/script.frogtv.gamestream/script.frogtv.gamestream-0.1.2.zip",
+   "id": "script.frogtv.gamestream",
+   "install": true,
+   "sha256": "7ee308262025a30aa2bc3c4b446188c15ad5e4bd571533be54497c8589cf839b",
+   "size": 14814,
    "version": "0.1.2"
   },
   {
-   "file": "zips/script.frogtv.requests/script.frogtv.requests-0.1.3.zip",
+   "android": true,
+   "changes": [
+    {
+     "text": [
+      "A new page shows how to watch with a friend, also under What's new."
+     ],
+     "version": "0.1.21"
+    },
+    {
+     "text": [
+      "A new page shows how to send YouTube videos from your phone to the TV."
+     ],
+     "version": "0.1.20"
+    },
+    {
+     "text": [
+      "On Android boxes such as the SHIELD: a page with the steps to use your phone as a remote."
+     ],
+     "version": "0.1.19"
+    },
+    {
+     "text": [
+      "On Android boxes such as the SHIELD: Help and What's new are here too, with answers that fit the box."
+     ],
+     "version": "0.1.18"
+    },
+    {
+     "text": [
+      "Help and What's new tell you what to do when a video keeps stopping to load."
+     ],
+     "version": "0.1.17"
+    },
+    {
+     "text": [
+      "What's new shows the Discover page and opens it for you."
+     ],
+     "version": "0.1.16"
+    }
+   ],
+   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.21.zip",
+   "id": "script.frogtv.help",
+   "install": true,
+   "sha256": "f6352f1567d8f3fc6a6044eec2250a9bf929ecb86665aec0875e3b1acc71d142",
+   "size": 341734,
+   "version": "0.1.21"
+  },
+  {
+   "changes": [
+    {
+     "text": [
+      "Press Quality while something plays and pick a lower one if it keeps stopping to load. It goes on where it was."
+     ],
+     "version": "0.1.18"
+    },
+    {
+     "text": [
+      "The menu item Request is now Discover, with filters and streaming services."
+     ],
+     "version": "0.1.17"
+    },
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.1.16"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.15"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.1.14"
+    }
+   ],
+   "file": "zips/script.frogtv.jellyfin/script.frogtv.jellyfin-0.1.18.zip",
+   "id": "script.frogtv.jellyfin",
+   "install": true,
+   "sha256": "cd6012b204758d7f2210c1ecaeb7ae2f715189eb6bc48571969ff9feb6ab9a86",
+   "size": 533351,
+   "version": "0.1.18"
+  },
+  {
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.1.37"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.36"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button.",
+      "The TV guide has a Menu button."
+     ],
+     "version": "0.1.35"
+    },
+    {
+     "text": [
+      "Every filter button is on the screen, so a mouse reaches all of them."
+     ],
+     "version": "0.1.34"
+    }
+   ],
+   "file": "zips/script.frogtv.livetv/script.frogtv.livetv-0.1.37.zip",
+   "id": "script.frogtv.livetv",
+   "install": true,
+   "sha256": "5ed027bdbb4d4d4c5713f2e16bc4ac8d2fb177cc65d7f8549ea0226367469aa5",
+   "size": 219197,
+   "version": "0.1.37"
+  },
+  {
+   "android": true,
+   "changes": [
+    {
+     "text": [
+      "On Android boxes such as the SHIELD: show photos from your phone on the TV."
+     ],
+     "version": "0.1.7"
+    },
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.1.6"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.5"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.1.4"
+    }
+   ],
+   "file": "zips/script.frogtv.photos/script.frogtv.photos-0.1.7.zip",
+   "id": "script.frogtv.photos",
+   "install": true,
+   "sha256": "aee4ce1ecc5cca31163ee516284ed0d71cef2d75982793f4858aff9fa86606de",
+   "size": 104727,
+   "version": "0.1.7"
+  },
+  {
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.1.24"
+    },
+    {
+     "text": [
+      "New: choose how fast the mouse pointer moves: slow, normal or fast."
+     ],
+     "version": "0.1.23"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.22"
+    },
+    {
+     "text": [
+      "When the TV plays the sound instead of your sound system, the volume bar says so and tells you what to do."
+     ],
+     "version": "0.1.21"
+    },
+    {
+     "text": [
+      "The Menu, OK and Channel buttons work on more Bluetooth remotes."
+     ],
+     "version": "0.1.20"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.1.19"
+    }
+   ],
+   "file": "zips/script.frogtv.remote/script.frogtv.remote-0.1.24.zip",
+   "id": "script.frogtv.remote",
+   "install": false,
+   "sha256": "c3db0d33ce624097860597ac6733fc5aff9d221ece7148fd1a8ec5549eaa5989",
+   "size": 137899,
+   "version": "0.1.24"
+  },
+  {
+   "changes": [
+    {
+     "text": [
+      "When you choose which screen of a PC to show, the PC's windows move once and no longer jump back and forth. Run the PC's one line on that PC again to get this."
+     ],
+     "version": "0.3.21"
+    },
+    {
+     "text": [
+      "Hold Back for 1.5 seconds to leave Remote Desktop."
+     ],
+     "version": "0.3.20"
+    },
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.3.19"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.3.18"
+    },
+    {
+     "text": [
+      "Hold Back for a second to leave Remote Desktop or a game."
+     ],
+     "version": "0.3.17"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.3.16"
+    }
+   ],
+   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.21.zip",
+   "id": "script.frogtv.remotedesktop",
+   "install": false,
+   "sha256": "a75ad41fabf2ec10150b1c28bcb78e2bea7506817a72d713656ada53346e7e54",
+   "size": 839742,
+   "version": "0.3.21"
+  },
+  {
+   "android": true,
+   "changes": [
+    {
+     "text": [
+      "Problem reports now always include the part of a crash log that says what went wrong."
+     ],
+     "version": "0.1.7"
+    },
+    {
+     "text": [
+      "Reports from Android boxes say more about what went wrong."
+     ],
+     "version": "0.1.6"
+    },
+    {
+     "text": [
+      "A report also says how the box last went off, for example in a power cut."
+     ],
+     "version": "0.1.5"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.4"
+    }
+   ],
+   "file": "zips/script.frogtv.report/script.frogtv.report-0.1.7.zip",
+   "id": "script.frogtv.report",
+   "install": true,
+   "sha256": "3c9cd0877dc3e0904164775ce65fae634354bd2ab58da2f42de4ba55ea6256fe",
+   "size": 31561,
+   "version": "0.1.7"
+  },
+  {
+   "changes": [
+    {
+     "text": [
+      "On the Discover page, hold OK on a title that's on your watchlist to take it off."
+     ],
+     "version": "0.2.1"
+    },
+    {
+     "text": [
+      "Requests is now Discover: find something to watch by streaming service, genre, studio, year or rating, see what is trending or picked for you, and request it or save it to your watchlist."
+     ],
+     "version": "0.2.0"
+    },
+    {
+     "text": [
+      "You can request a movie or show right from a Frogflix collection. The collection then shows it as Requested."
+     ],
+     "version": "0.1.10"
+    },
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.1.9"
+    },
+    {
+     "text": [
+      "A title you request goes on your Plex watchlist. You can turn that off in the app's settings."
+     ],
+     "version": "0.1.8"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.7"
+    }
+   ],
+   "file": "zips/script.frogtv.requests/script.frogtv.requests-0.2.1.zip",
    "id": "script.frogtv.requests",
    "install": true,
-   "sha256": "807245a1dadeb88fcc6d93b220463a0709f4005829274993f7defea1e4bca1cb",
-   "size": 84245,
-   "version": "0.1.3"
+   "sha256": "11e9abee1312d43be69c7e2f493f197dd4d59f7aa97ebe604b31453f04e68723",
+   "size": 132285,
+   "version": "0.2.1"
   },
   {
-   "file": "zips/script.frogtv.search/script.frogtv.search-0.1.1.zip",
+   "android": true,
+   "changes": [
+    {
+     "text": [
+      "Search finds the page that links your phone with YouTube."
+     ],
+     "version": "0.1.16"
+    },
+    {
+     "text": [
+      "On Android boxes such as the SHIELD: Search is new. It finds your apps, movies, shows, channels and the box's own settings."
+     ],
+     "version": "0.1.15"
+    },
+    {
+     "text": [
+      "Search finds the new Video quality page."
+     ],
+     "version": "0.1.14"
+    },
+    {
+     "text": [
+      "Search finds the What's new page."
+     ],
+     "version": "0.1.13"
+    },
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance.",
+      "Search finds the Themes and colors page."
+     ],
+     "version": "0.1.12"
+    },
+    {
+     "text": [
+      "Search finds the mouse speed setting."
+     ],
+     "version": "0.1.11"
+    }
+   ],
+   "file": "zips/script.frogtv.search/script.frogtv.search-0.1.16.zip",
    "id": "script.frogtv.search",
    "install": true,
-   "sha256": "e86ed171e7744b889b8b725fa0f82213160a44ffb1b0f2320d67d4827e407a06",
-   "size": 46559,
-   "version": "0.1.1"
+   "sha256": "a540b5d459701b5e1a5e5ae26cb28fff49ce984857c6dc2f96c8cf28ee26ccbe",
+   "size": 54458,
+   "version": "0.1.16"
   },
   {
-   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.6.zip",
+   "changes": [
+    {
+     "text": [
+      "If the Wi-Fi doesn't come back after the box was asleep, FrogTV now reconnects it within seconds."
+     ],
+     "version": "0.2.39"
+    },
+    {
+     "text": [
+      "YouTube and other videos no longer start with sound over a black screen. Restart FrogTV once to get the full effect: most videos then start without the TV going black at all."
+     ],
+     "version": "0.2.38"
+    },
+    {
+     "text": [
+      "On Android TV boxes, Back while a movie loads now takes you home without freezing FrogTV."
+     ],
+     "version": "0.2.37"
+    },
+    {
+     "text": [
+      "If the Wi-Fi looks connected but nothing gets through, the box now reconnects automatically."
+     ],
+     "version": "0.2.33"
+    },
+    {
+     "text": [
+      "On Android boxes such as the SHIELD: a stuck FrogTV app can be restarted from the home screen."
+     ],
+     "version": "0.2.32"
+    },
+    {
+     "text": [
+      "Android boxes: leaving an app takes you straight to the home screen."
+     ],
+     "version": "0.2.30"
+    }
+   ],
+   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.39.zip",
    "id": "script.frogtv.setup",
    "install": true,
-   "sha256": "9d65c3985f8b30ee664e99bfd8df153106a12cc06f4f32f54a257336b40e3b97",
-   "size": 201672,
-   "version": "0.2.6"
+   "sha256": "def38cdbf7e53585782a0686427ec2800e9e1e69afe8aa7f2121407102cd47eb",
+   "size": 252816,
+   "version": "0.2.39"
   },
   {
-   "file": "zips/script.frogtv.sleeptimer/script.frogtv.sleeptimer-0.1.0.zip",
+   "android": true,
+   "changes": [
+    {
+     "text": [
+      "On Android boxes such as the SHIELD: the sleep timer works in Frogflix, Live TV and FrogTV's other apps."
+     ],
+     "version": "0.1.4"
+    },
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.1.3"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.2"
+    }
+   ],
+   "file": "zips/script.frogtv.sleeptimer/script.frogtv.sleeptimer-0.1.4.zip",
    "id": "script.frogtv.sleeptimer",
    "install": true,
-   "sha256": "c871549d63166d9a19e86f8f1bb771b47af8de948361893f790d5a58c59a0a41",
-   "size": 29072,
-   "version": "0.1.0"
+   "sha256": "98c41cdc0fe73602b3e30ac7eb483725583b24cd682eedb8567ac591af99d633",
+   "size": 29763,
+   "version": "0.1.4"
   },
   {
-   "file": "zips/script.frogtv.spotify/script.frogtv.spotify-0.3.4.zip",
+   "changes": [
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.3.10"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.3.9"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.3.8"
+    }
+   ],
+   "file": "zips/script.frogtv.spotify/script.frogtv.spotify-0.3.10.zip",
    "id": "script.frogtv.spotify",
    "install": true,
-   "sha256": "f549bdd17567c63b43aa0d40b024e9ae343a81fb98f2e0e43904b6c7e2454600",
-   "size": 168751,
-   "version": "0.3.4"
+   "sha256": "7ced51405d5796fa04b3c0064ac8431892869c686400369acd04d3cd02a619fc",
+   "size": 165759,
+   "version": "0.3.10"
   },
   {
-   "file": "zips/script.frogtv.usb/script.frogtv.usb-0.1.1.zip",
+   "android": true,
+   "changes": [
+    {
+     "text": [
+      "On Android boxes such as the SHIELD: play videos, music and photos from a USB drive."
+     ],
+     "version": "0.1.7"
+    },
+    {
+     "text": [
+      "The colors follow the theme you choose in Settings, Appearance."
+     ],
+     "version": "0.1.6"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.5"
+    },
+    {
+     "text": [
+      "With a mouse, every page has a Back button and every pop-up has a close button."
+     ],
+     "version": "0.1.4"
+    }
+   ],
+   "file": "zips/script.frogtv.usb/script.frogtv.usb-0.1.7.zip",
    "id": "script.frogtv.usb",
    "install": true,
-   "sha256": "b2c3d6a69855cb23386c2aaf23ebe0ae0a8a361b13c6d500d644e06c1afda9fd",
-   "size": 40112,
-   "version": "0.1.1"
+   "sha256": "309cf344f60d2b1399826e5dd8992f87712b3f0c091470eb82ee7da7bd486f2d",
+   "size": 41158,
+   "version": "0.1.7"
   },
   {
    "file": "zips/script.module.pyqrcode/script.module.pyqrcode-1.2.1.zip",
@@ -233,32 +1039,134 @@
    "version": "2.0.0+frogtv.1"
   },
   {
-   "file": "zips/service.frogtv.shield/service.frogtv.shield-0.1.5.zip",
+   "changes": [
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.8"
+    }
+   ],
+   "file": "zips/service.frogtv.shield/service.frogtv.shield-0.1.8.zip",
    "id": "service.frogtv.shield",
    "install": false,
-   "sha256": "cfe1664d160c1face718022e94d87e933e1479da25e18214edacd22455317690",
-   "size": 642967,
-   "version": "0.1.5"
+   "sha256": "f6bf2d7831dc16d2ee5532c84b4183ae53f28a1b32dff6362bb52ce507bb17e2",
+   "size": 652598,
+   "version": "0.1.8"
   },
   {
-   "file": "zips/service.frogtv.update/service.frogtv.update-0.1.13.zip",
+   "changes": [
+    {
+     "text": [
+      "An update no longer replaces a newer version that is already on the box."
+     ],
+     "version": "0.1.29"
+    },
+    {
+     "text": [
+      "Updates install from any page after the screen saver has been on for half an hour. Before, a box only updated from the Home screen."
+     ],
+     "version": "0.1.28"
+    },
+    {
+     "text": [
+      "Updates no longer wait for minutes when pictures from a server that can't be reached are on the screen."
+     ],
+     "version": "0.1.27"
+    },
+    {
+     "text": [
+      "Checking for updates is faster. Without internet, it tells you sooner and offers a connection check."
+     ],
+     "version": "0.1.26"
+    },
+    {
+     "text": [
+      "Android boxes can now get new FrogTV apps automatically."
+     ],
+     "version": "0.1.25"
+    },
+    {
+     "text": [
+      "Settings, Updates opens the What's new page too."
+     ],
+     "version": "0.1.24"
+    }
+   ],
+   "file": "zips/service.frogtv.update/service.frogtv.update-0.1.29.zip",
    "id": "service.frogtv.update",
    "install": false,
-   "sha256": "5f116b6096f62e4a60a2c49d0bdacf99c4c232028dc2780dbfb5199031da5be4",
-   "size": 50157,
-   "version": "0.1.13"
+   "sha256": "9846205cd63e48238f50a4dc483456e1451d8a3d5646397747b58bcaed2f96c7",
+   "size": 62889,
+   "version": "0.1.29"
   },
   {
-   "file": "zips/skin.frogtv/skin.frogtv-0.4.13.zip",
+   "changes": [
+    {
+     "text": [
+      "Settings, Report a problem has a switch for remembering the last 2 minutes of the screen."
+     ],
+     "version": "0.4.46"
+    },
+    {
+     "text": [
+      "The arrows on the remote reach the view button on Frogflix's collection pages."
+     ],
+     "version": "0.4.45"
+    },
+    {
+     "text": [
+      "The screen between two videos now stays for as long as the next one needs to load."
+     ],
+     "version": "0.4.44"
+    },
+    {
+     "text": [
+      "On Android boxes such as the SHIELD: Settings has a Remotes card. It shows how to use your phone as a remote."
+     ],
+     "version": "0.4.42"
+    },
+    {
+     "text": [
+      "On Android boxes such as the SHIELD: with an older home screen app, the Kodi tile leads to FrogTV Settings. Press OK there."
+     ],
+     "version": "0.4.41"
+    },
+    {
+     "text": [
+      "Android boxes: one home page, and Settings has a button for the box's own settings. All boxes: a switch for automatic error reports under Settings, Report a problem."
+     ],
+     "version": "0.4.40"
+    }
+   ],
+   "file": "zips/skin.frogtv/skin.frogtv-0.4.46.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "0ecceb1a9029f057f4931da01cd7a1a60dce482ed10d4b6eaf30813f7d6c25af",
-   "size": 5356315,
-   "version": "0.4.13"
+   "sha256": "bb2d338063dc100498007f8cfe337df8d6aec323dfa29dd7f42325473f73c35e",
+   "size": 6652489,
+   "version": "0.4.46"
   }
  ],
  "channel": "beta",
  "format": 1,
- "published": "2026-12-23T03:06:44Z",
- "serial": 120
+ "in_place": [
+  {
+   "changes": [
+    {
+     "text": [
+      "The player's own menus use American English."
+     ],
+     "version": "1.0.6"
+    }
+   ],
+   "file": "in-place/resource.language.en_frogtv/resource.language.en_frogtv-1.0.6.zip",
+   "id": "resource.language.en_frogtv",
+   "install": false,
+   "sha256": "fc33508737b2d9e5d9e3811727f2e15416355deba1890585305b2ad32f27999c",
+   "size": 26586,
+   "version": "1.0.6"
+  }
+ ],
+ "published": "2026-12-29T17:28:13Z",
+ "serial": 230
 }
