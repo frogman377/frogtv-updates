@@ -41,7 +41,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 #: The Remote Desktop version this file came with; the log says it, so that a log tells which helper wrote it.
-$HelperVersion = '0.3.21'
+$HelperVersion = '0.3.23'
 $Here = if ($PSScriptRoot) { $PSScriptRoot } else { Join-Path $env:ProgramData 'FrogTV' }
 $UserDir = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'FrogTV'
 if ($env:FROGTV_SCREENS_USER_DIR) { $UserDir = $env:FROGTV_SCREENS_USER_DIR }
@@ -53,17 +53,18 @@ $ScreensPath = Join-Path $Here 'screens.json'
 $KeyText = 'Ctrl+Alt+Shift+Home'
 #: Seconds the listener waits between checks that the stream it belongs to is still on.
 $ListenCheck = 15
-#: After a switch of the main screen Windows is busy with its windows and taskbars for some seconds (three to
-#: eight on a PC with four screens and twenty windows), and programs get to it later still. Begin and end give
-#: Windows $SwitchPause milliseconds, then ask each window as soon as its program answers. What is left is
-#: the listener's: begin, which has the TV waiting, looks again until every window is there or the listener
-#: is up ($ReadyPath), and for $LookFor at most. At the end the listener is up already, so one look does.
+#: After a switch of the main screen Windows is busy with its windows and taskbars for some seconds (seven to
+#: nine on a PC with four screens and twenty windows), and programs get to it later still. Begin and end give
+#: Windows $SwitchPause milliseconds and then ask each window once, as soon as Windows itself has dealt with
+#: it (Untouched, in the compiled part). What is left is the listener's: begin, which has the TV waiting, looks
+#: again until every window is there or the listener is up ($ReadyPath), and for $LookFor at most. At the end
+#: the listener is up already, so one look does.
 $SwitchPause = 150
 $LookFor = 1500
-#: The listener looks for windows that are not on the shown screen: at once, then every 0.4 s for the first
-#: twelve seconds (Windows, or a tool that arranges windows, may pull one back whenever the taskbars change),
-#: then every $FollowLater milliseconds, for windows that open on another screen.
-$FollowLooks = @(0) + (@(400) * 30)
+#: The listener looks for windows that are not on the shown screen: at once, then four times a second for the
+#: first twelve seconds (Windows, or a tool that arranges windows, may pull one back whenever the taskbars
+#: change), then every $FollowLater milliseconds, for windows that open on another screen.
+$FollowLooks = @(0) + (@(250) * 48)
 $FollowLater = 2000
 if ($env:FROGTV_SCREENS_SETTLE) {   # tests only: other gaps, or "off" for none of those first looks
     $FollowLooks = @($env:FROGTV_SCREENS_SETTLE -split ',' | Where-Object { $_ -match '^\d+$' } | ForEach-Object { [int]$_ })
@@ -75,7 +76,7 @@ $ListenTick = 500
 #: $AfterLeast and until every window has been in its place for $AfterCalm, but no longer than $AfterLongest.
 #: The stream's listener does this (it runs already, so nothing has to start), beside the end itself, which
 #: Sunshine waits for and which stays short.
-$AfterEvery = 400
+$AfterEvery = 250
 $AfterLeast = 6000
 $AfterCalm = 2500
 $AfterLongest = 20000
@@ -139,9 +140,10 @@ namespace FrogTVScreens
         public int Moved;                             // windows that were asked to move (-1: no such screen)
         public int Total;                             // windows that were looked at
         public int Away;                              // windows that were not there yet at the last look
+        public int Waiting;                           // windows that Windows itself had not dealt with yet, so that they were not asked
         public int Gone;                              // windows that have been closed since they were noted
         public string[] Names = new string[0];        // the windows that were asked, for the log
-        public string[] Busy = new string[0];         // programs that did not answer, so that their windows were not asked yet
+        public string[] Busy = new string[0];         // windows that were asked and were not there yet at the last look
         public string[] Refused = new string[0];      // "program (why)": windows that Windows would not let this program move
         public long[] RefusedHandles = new long[0];
         public string[] ByHand = new string[0];       // windows that the person is moving: they are left where they are put
@@ -233,6 +235,9 @@ namespace FrogTVScreens
             public POINT pt;
         }
 
+        [StructLayout(LayoutKind.Sequential)]
+        struct LASTINPUTINFO { public uint cbSize; public uint dwTime; }
+
         delegate bool EnumWindowsProc(IntPtr hwnd, IntPtr data);
         delegate bool MonitorEnumProc(IntPtr monitor, IntPtr dc, ref RECT rect, IntPtr data);
 
@@ -298,6 +303,8 @@ namespace FrogTVScreens
         static extern IntPtr GetProp(IntPtr hwnd, string name);
         [DllImport("user32.dll")]
         static extern short GetAsyncKeyState(int key);
+        [DllImport("user32.dll")]
+        static extern bool GetLastInputInfo(ref LASTINPUTINFO info);
         [DllImport("dwmapi.dll")]
         static extern int DwmGetWindowAttribute(IntPtr hwnd, int attribute, out int value, int size);
         [DllImport("user32.dll")]
@@ -344,7 +351,8 @@ namespace FrogTVScreens
         const uint PROCESS_QUERY_LIMITED_INFORMATION = 0x1000;
         const uint MONITOR_DEFAULTTONULL = 0;
         public const int MaxAsks = 9;         // how often one window is asked over to the shown screen
-        public static int AskAgain = 800;     // milliseconds before a maximised window is asked a second time (see Due)
+        public static int AskAgain = 2000;    // milliseconds of quiet before a maximised window is asked a second time (see Due)
+        public static int CalmFor = 2000;     // milliseconds without a change of the screens or taskbars that count as calm
         const int PATH_BYTES = 72;            // sizeof(DISPLAYCONFIG_PATH_INFO)
         const int MODE_BYTES = 64;            // sizeof(DISPLAYCONFIG_MODE_INFO)
         const int MODE_ID = 4;                //   .id
@@ -375,6 +383,7 @@ namespace FrogTVScreens
         const int SW_SHOWMINNOACTIVE = 7;
         const int SW_SHOWNOACTIVATE = 4;
         const int SW_MAXIMIZE = 3;
+        const int SW_SHOWMAXIMIZED = 3;
         const uint SWP_NOSIZE = 0x1;
         const uint SWP_NOMOVE = 0x2;
         const uint SWP_NOZORDER = 0x4;
@@ -603,6 +612,15 @@ namespace FrogTVScreens
         {
             Aware();
             if (Stands(gdi, x, y, 0)) return "ok";
+            Remember();
+            string said = Arrange(gdi, x, y);
+            switched = Clock();
+            if (!said.EndsWith("ok", StringComparison.Ordinal)) before.Clear();   // nothing has moved
+            return said;
+        }
+
+        static string Arrange(string[] gdi, int[] x, int[] y)
+        {
             StringBuilder said = new StringBuilder();
             for (int round = 0; round < 2; round++)
             {
@@ -635,6 +653,32 @@ namespace FrogTVScreens
                 said.Append("screen by screen: " + (problem.Length > 0 ? problem : "Windows took it, but the screens did not move"));
             }
             return said.ToString();
+        }
+
+        //: Where the windows were right before the screens were moved, and when that was done. Windows 11 at
+        //: first leaves every window at its old coordinates, which may be on another screen now, and then puts
+        //: them back on their own screens one after the other, up to 2.8 s later on a busy PC. A window
+        //: that is asked before its turn is moved away again.
+        static Dictionary<long, RECT> before = new Dictionary<long, RECT>();
+        static long switched;
+        const int TurnWithin = 4000;          // milliseconds after which a window has had its turn in any case
+
+        static void Remember()
+        {
+            before.Clear();
+            foreach (IntPtr hwnd in AppWindows())
+            {
+                RECT rect;
+                if (!IsIconic(hwnd) && GetWindowRect(hwnd, out rect)) before[hwnd.ToInt64()] = rect;
+            }
+        }
+
+        //: True while Windows has not got to this window yet since the screens moved.
+        static bool Untouched(Win now)
+        {
+            RECT rect;
+            return now.State != 1 && before.Count > 0 && Clock() - switched < TurnWithin &&
+                   before.TryGetValue(now.Handle, out rect) && Same(rect, Where(now));
         }
 
         //: Make this screen the main one, keeping the screens where they are relative to each other.
@@ -1025,21 +1069,32 @@ namespace FrogTVScreens
         //: What the helper knows of one window it may ask to move. A request stays with the window's program
         //: until the program gets to it, so asking a busy program again and again only makes its windows jump
         //: back and forth later, once for every request: a real PC's log showed a program doing that eight
-        //: times. So a window is asked when its program answers, and then given time (Due).
+        //: times. That a program answers a message does not help either: such a message overtakes the
+        //: requests that wait. So every window is asked once, at once, and again only when its program has
+        //: plainly had its turn (Due).
         class Ask
         {
             public int Times;             // how often it has been asked
-            public long Tick;             // when it was asked last (GetTickCount64)
-            public int State;             // how it was then, and where
-            public RECT Rect;
-            public bool There;            // it has been seen in its place since it was asked last
+            public long Tick;             // when it was asked last (Clock)
+            public int State;             // how it was then
+            public bool Open;             // it has been asked and has not been seen in its place since
+            public int SeenState;         // how, and where, it was at the last look
+            public RECT SeenRect;
+            public long Changed;          // when it was last seen to change
+            public bool There;            // it was in its place at the last look
             public bool Seen;             // it has been seen in its place at all
+            public bool Pulled;           // it had come, was pulled away again and has not been asked since
+            public int Pulls;             // how often that has happened
+            public long PulledTick;       // when it last did
+            public bool Sized;            // its normal place has been put right after it was maximised again
             public bool Told;             // the log has been told that this window does not come
             public bool Person;           // the person is moving it: it is left alone
         }
 
         static Dictionary<string, Ask> asks = new Dictionary<string, Ask>();
         static List<string> stuck = new List<string>();
+
+        static long Clock() { return (long)GetTickCount64(); }
 
         static Ask AskOf(IntPtr hwnd)
         {
@@ -1056,60 +1111,103 @@ namespace FrogTVScreens
         static void Asked(Ask ask, Win now)
         {
             ask.Times++;
-            ask.Tick = (long)GetTickCount64();
+            ask.Tick = Clock();
             ask.State = now.State;
-            ask.Rect = Where(now);
+            ask.Open = true;
+            ask.Pulled = false;
             ask.There = false;
+            ask.SeenState = now.State;
+            ask.SeenRect = Where(now);
         }
 
-        //: True when it makes sense to ask this window (again). One that had come and was pulled away again
-        //: (by Windows, or by its program) is asked at once. One that has moved since it was asked, but not
-        //: to its place, gets a little time: its program is at work. One that has not moved at all gets more
-        //: time with every request: the last one may still be waiting for its program. A window that is not
-        //: maximised gets half of that: carrying out the same move twice does not show.
-        static bool Due(Ask ask, Win now)
+        static void Arrived(Ask ask)
         {
-            if (ask.Times == 0 || ask.There) return true;
-            bool still = now.State == ask.State && Same(Where(now), ask.Rect);
-            long wait = still ? (long)(now.State == 2 ? AskAgain : AskAgain / 2) << Math.Min(ask.Times - 1, 5) : (long)AskAgain * 3 / 4;
-            return (long)GetTickCount64() - ask.Tick >= wait;
+            ask.There = ask.Seen = true;
+            ask.Open = ask.Pulled = false;
         }
 
-        //: Whether the program a window belongs to answers now. All windows of one thread share the answer,
-        //: so a program with many windows is asked once per look (NewLook). This message does nothing.
-        static Dictionary<uint, bool> answers = new Dictionary<uint, bool>();
+        //: When a window of this thread, asked before, was last seen to change: the program is at work.
+        static Dictionary<uint, long> progress = new Dictionary<uint, long>();
 
-        static bool Answers(IntPtr hwnd)
+        static uint ThreadOf(IntPtr hwnd)
         {
             uint process;
-            uint thread = GetWindowThreadProcessId(hwnd, out process);
-            bool answer;
-            if (answers.TryGetValue(thread, out answer)) return answer;
+            return GetWindowThreadProcessId(hwnd, out process);
+        }
+
+        //: To be called for every window at every look.
+        static void Watch(IntPtr hwnd, Ask ask, Win now)
+        {
+            if (ask.Times > 0 && (now.State != ask.SeenState || !Same(Where(now), ask.SeenRect)))
+                progress[ThreadOf(hwnd)] = ask.Changed = Clock();
+            ask.SeenState = now.State;
+            ask.SeenRect = Where(now);
+        }
+
+        //: True when it makes sense to ask this window (again). "nearly": it is on its screen the way it
+        //: should be, only its size or place is off, as when its program has adapted it to that screen's
+        //: scaling; "maximised": that is how it is to be. In every other case it is asked again only once
+        //: nothing has moved in its program for two seconds, longer with every request, and the program
+        //: answers. Those two seconds are for a maximised window, which is seen to jump when it is asked
+        //: twice; the same move twice does not show with any other window, so half a second does there.
+        //: One that had come and was pulled away is asked at once the first time. When that happens again,
+        //: or when FancyZones keeps it in a zone, whatever pulls it does so whenever a taskbar comes or
+        //: goes: then it is asked when the screens have been calm for two seconds.
+        static bool Due(IntPtr hwnd, Ask ask, Win now, bool maximised, bool nearly)
+        {
+            if (ask.Times == 0) return true;
+            long clock = Clock();
+            if (ask.Pulled)
+                return (ask.Pulls == 1 && !InZone(hwnd)) || clock - screensChanged >= CalmFor || clock - ask.PulledTick >= 3L * CalmFor;
+            if (nearly && ask.Changed >= ask.Tick) return clock - ask.Changed >= 200;
+            long last;
+            if (!progress.TryGetValue(ThreadOf(hwnd), out last) || last < ask.Tick) last = ask.Tick;
+            long wait = (long)(maximised || now.State == 2 || ask.State == 2 ? AskAgain : AskAgain / 4) << Math.Min(ask.Times - 1, 3);
+            return clock - last >= wait && Answers(hwnd);
+        }
+
+        //: Whether the program a window belongs to answers now. This message does nothing.
+        static bool Answers(IntPtr hwnd)
+        {
             UIntPtr result;
-            answer = SendMessageTimeout(hwnd, WM_NULL, UIntPtr.Zero, IntPtr.Zero, SMTO_ABORTIFHUNG, AnswerWait, out result) != IntPtr.Zero;
-            // Not allowed to ask: then Windows refuses the move as well, and says why.
-            if (!answer && Marshal.GetLastWin32Error() == ERROR_ACCESS_DENIED) answer = true;
-            answers[thread] = answer;
-            return answer;
+            return SendMessageTimeout(hwnd, WM_NULL, UIntPtr.Zero, IntPtr.Zero, SMTO_ABORTIFHUNG, AnswerWait, out result) != IntPtr.Zero;
         }
 
         //: Whether the person is dragging something, or holds the Windows key (which moves windows with the
         //: arrow keys): a window that leaves its place meanwhile goes where the person wants it.
         static bool handsOn;
+        //: When the screens or their taskbars were last seen to change, and how they were then.
+        static long screensChanged;
+        static string screensWere = "";
 
-        static void NewLook()
+        static void NewLook(List<MonitorData> monitors)
         {
-            answers.Clear();
             handsOn = false;
             foreach (int key in new int[] { VK_LBUTTON, VK_LWIN, VK_RWIN })
                 if ((GetAsyncKeyState(key) & 0x8000) != 0) handsOn = true;
+            StringBuilder screens = new StringBuilder();
+            foreach (MonitorData monitor in monitors)
+                screens.Append(monitor.Gdi).Append(monitor.Bounds.Left).Append(',').Append(monitor.Bounds.Top).Append(':')
+                       .Append(monitor.Work.Left).Append(',').Append(monitor.Work.Top).Append(',')
+                       .Append(monitor.Work.Right).Append(',').Append(monitor.Work.Bottom).Append(';');
+            if (screens.ToString() == screensWere) return;
+            screensWere = screens.ToString();
+            screensChanged = Clock();
         }
 
-        //: True when this window, which is not in its place, is not to be asked in this look.
-        static bool NotNow(Ask ask, Win now)
+        //: True when this window, which is not in its place, is not to be asked in this look. "settling":
+        //: one that leaves its place now does not do so because the person wants it.
+        static bool NotNow(IntPtr hwnd, Ask ask, Win now, bool settling, bool maximised, bool nearly)
         {
-            if (handsOn && ask.There) ask.Person = true;
-            return ask.Person || !Due(ask, now);
+            if (handsOn && (ask.There || ask.Pulled)) ask.Person = true;
+            if (ask.There && ask.Times > 0 && settling)
+            {
+                ask.Pulled = true;
+                ask.Pulls++;
+                ask.PulledTick = Clock();
+            }
+            ask.There = false;
+            return ask.Person || !Due(hwnd, ask, now, maximised, nearly);
         }
 
         //: The state above in a form that another helper can take over: end and begin pass it on to the
@@ -1117,13 +1215,18 @@ namespace FrogTVScreens
         public static string[] Notes()
         {
             List<string> notes = new List<string>();
+            if (before.Count > 0) notes.Add("switched," + switched);
+            foreach (KeyValuePair<long, RECT> item in before)
+                notes.Add(string.Join(",", new string[] { "before", item.Key.ToString(), item.Value.Left.ToString(), item.Value.Top.ToString(),
+                    item.Value.Right.ToString(), item.Value.Bottom.ToString() }));
             foreach (KeyValuePair<string, Ask> item in asks)
             {
                 Ask ask = item.Value;
                 if (ask.Times == 0) continue;
                 notes.Add(string.Join(",", new string[] { item.Key, ask.Times.ToString(), ask.Tick.ToString(), ask.State.ToString(),
-                    ask.Rect.Left.ToString(), ask.Rect.Top.ToString(), ask.Rect.Right.ToString(), ask.Rect.Bottom.ToString(),
-                    ask.There ? "1" : "0", ask.Told ? "1" : "0" }));
+                    ask.SeenState.ToString(), ask.SeenRect.Left.ToString(), ask.SeenRect.Top.ToString(),
+                    ask.SeenRect.Right.ToString(), ask.SeenRect.Bottom.ToString(), ask.Open ? "1" : "0", ask.Pulls.ToString(),
+                    ask.Told ? "1" : "0" }));
             }
             return notes.ToArray();
         }
@@ -1131,18 +1234,24 @@ namespace FrogTVScreens
         public static void TakeNotes(string[] notes)
         {
             asks.Clear();
+            before.Clear();
             foreach (string note in notes)
             {
                 string[] parts = (note ?? "").Split(',');
-                if (parts.Length != 10) continue;
+                if (parts[0] == "switched") switched = long.Parse(parts[1]);
+                if (parts[0] == "before")
+                    before[long.Parse(parts[1])] = Rect(int.Parse(parts[2]), int.Parse(parts[3]), int.Parse(parts[4]), int.Parse(parts[5]));
+                if (parts.Length != 12) continue;
                 Ask ask = new Ask();
                 ask.Times = int.Parse(parts[1]);
                 ask.Tick = long.Parse(parts[2]);
                 ask.State = int.Parse(parts[3]);
-                ask.Rect = Rect(int.Parse(parts[4]), int.Parse(parts[5]), int.Parse(parts[6]), int.Parse(parts[7]));
-                ask.There = parts[8] == "1";
-                ask.Seen = ask.There;
-                ask.Told = parts[9] == "1";
+                ask.SeenState = int.Parse(parts[4]);
+                ask.SeenRect = Rect(int.Parse(parts[5]), int.Parse(parts[6]), int.Parse(parts[7]), int.Parse(parts[8]));
+                ask.Open = parts[9] == "1";
+                ask.There = ask.Seen = !ask.Open;
+                ask.Pulls = int.Parse(parts[10]);
+                ask.Told = parts[11] == "1";
                 asks[parts[0]] = ask;
             }
         }
@@ -1178,9 +1287,8 @@ namespace FrogTVScreens
         }
 
         //: Bring every app window to this screen, and look again until all of them are there, for so many
-        //: milliseconds at most. Windows of programs that do not answer by then are asked all the same
-        //: ("busyToo"), or left to the listener, which has written this file ("ready") when it can take over.
-        public static Moves Gather(string gdi, int milliseconds, bool busyToo, string ready)
+        //: milliseconds at most, or until the listener can take over: then it has written this file ("ready").
+        public static Moves Gather(string gdi, int milliseconds, string ready)
         {
             Aware();
             asks.Clear();
@@ -1190,10 +1298,10 @@ namespace FrogTVScreens
             List<string> refused = new List<string>();
             List<IntPtr> order = null;
             MonitorData target = null;
-            long until = (long)GetTickCount64() + milliseconds;
+            long until = Clock() + milliseconds;
             while (true)
             {
-                bool last = (long)GetTickCount64() >= until;
+                bool last = Clock() >= until;
                 List<MonitorData> monitors = Monitors();
                 target = Named(monitors, gdi);
                 if (target == null)
@@ -1209,8 +1317,8 @@ namespace FrogTVScreens
                     moves.Total = now.Count;
                 }
                 busy.Clear();
-                moves.Away = 0;
-                NewLook();
+                moves.Away = moves.Waiting = 0;
+                NewLook(monitors);
                 List<Win> due = new List<Win>();
                 foreach (IntPtr hwnd in now)
                 {
@@ -1218,17 +1326,23 @@ namespace FrogTVScreens
                     try { win = Read(hwnd, origin); } catch (Exception) { }
                     if (win == null) continue;
                     Ask ask = AskOf(hwnd);
-                    if (string.Equals(win.Monitor, target.Gdi, StringComparison.OrdinalIgnoreCase))
+                    Watch(hwnd, ask, win);
+                    if (Untouched(win))
                     {
-                        ask.There = ask.Seen = true;
+                        moves.Waiting++;
+                        moves.Away++;
                         continue;
                     }
-                    bool notNow = NotNow(ask, win);
+                    if (string.Equals(win.Monitor, target.Gdi, StringComparison.OrdinalIgnoreCase))
+                    {
+                        Arrived(ask);
+                        continue;
+                    }
+                    bool notNow = NotNow(hwnd, ask, win, true, false, false);
                     if (ask.Times >= MaxAsks || ask.Person) continue;
                     moves.Away++;
-                    if (notNow) continue;
-                    if (Answers(hwnd) || (last && busyToo && ask.Times == 0)) due.Add(win);
-                    else if (ask.Times == 0) busy.Add(NameOf(hwnd));
+                    if (ask.Times > 0) busy.Add(NameOf(hwnd));
+                    if (!notNow) due.Add(win);
                 }
                 AskOver(due, target, monitors, origin, order, moves, names, refused);
                 if (moves.Away == 0 || last || (ready.Length > 0 && System.IO.File.Exists(ready))) break;
@@ -1244,14 +1358,15 @@ namespace FrogTVScreens
 
         //: The app windows that are not on this screen and can be asked over now. While things settle after
         //: the switch that is every such window: Windows and some programs put windows back for a moment.
-        //: Later it is only a window that has never been on this screen (it opened somewhere else); one
-        //: that was here and is somewhere else now was put there by the person. No window is asked more
-        //: than MaxAsks times.
+        //: Later it is only a window that has never been on this screen (it opened somewhere else), or that
+        //: was on its way already; one that was here and is somewhere else now was put there by the person.
+        //: No window is asked more than MaxAsks times.
         public static long[] Strays(string gdi, bool settling)
         {
             Aware();
-            NewLook();
-            POINT origin = WorkspaceOrigin(Monitors());
+            List<MonitorData> monitors = Monitors();
+            NewLook(monitors);
+            POINT origin = WorkspaceOrigin(monitors);
             List<long> strays = new List<long>();
             foreach (IntPtr hwnd in AppWindows())
             {
@@ -1259,9 +1374,11 @@ namespace FrogTVScreens
                 try { win = Read(hwnd, origin); } catch (Exception) { }
                 if (win == null || win.Monitor.Length == 0) continue;
                 Ask ask = AskOf(hwnd);
+                Watch(hwnd, ask, win);
+                if (Untouched(win)) continue;
                 if (string.Equals(win.Monitor, gdi, StringComparison.OrdinalIgnoreCase))
                 {
-                    ask.There = ask.Seen = true;
+                    Arrived(ask);
                     continue;
                 }
                 if (ask.Times >= MaxAsks)
@@ -1270,9 +1387,9 @@ namespace FrogTVScreens
                     ask.Told = true;
                     continue;
                 }
-                if (NotNow(ask, win)) continue;
-                if (!settling && ask.Seen) continue;
-                if (Answers(hwnd)) strays.Add(win.Handle);
+                if (NotNow(hwnd, ask, win, settling, false, false)) continue;
+                if (!settling && ask.Seen && !ask.Pulled && !ask.Open) continue;   // still on its way from when things settled
+                strays.Add(win.Handle);
             }
             return strays.ToArray();
         }
@@ -1347,16 +1464,46 @@ namespace FrogTVScreens
                 bool topmost = Topmost(order[i]);
                 IntPtr front = IntPtr.Zero;   // none: this one is to be in front
                 for (int j = i - 1; j >= 0 && front == IntPtr.Zero; j--)
-                {
-                    bool answer;
-                    uint process;
-                    if (!IsWindow(order[j]) || Topmost(order[j]) != topmost) continue;   // behind a topmost one it would become one
-                    if (answers.TryGetValue(GetWindowThreadProcessId(order[j], out process), out answer) && !answer) continue;
-                    front = order[j];
-                }
+                    if (IsWindow(order[j]) && Topmost(order[j]) == topmost) front = order[j];   // behind a topmost one it would become one
                 SetWindowPos(order[i], front, 0, 0, 0, 0,
                              SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_ASYNCWINDOWPOS);
             }
+        }
+
+        static int orders;
+
+        //: Whether these windows stand in this order (first = on top), as they were noted. If not, they are
+        //: asked to, up to three times: busy programs carry out the requests of the end out of turn. Not
+        //: when somebody has used the keyboard or the mouse for the last so many milliseconds: then the
+        //: order is theirs.
+        public static bool InOrder(Win[] saved, int milliseconds)
+        {
+            Aware();
+            List<IntPtr> order = new List<IntPtr>();
+            foreach (Win win in saved)
+                if (win.State != 1 && IsSame(new IntPtr(win.Handle), win)) order.Add(new IntPtr(win.Handle));
+            List<IntPtr> now = new List<IntPtr>();
+            foreach (IntPtr hwnd in AppWindows())
+                if (order.Contains(hwnd)) now.Add(hwnd);
+            List<IntPtr> wrong = new List<IntPtr>();
+            foreach (bool topmost in new bool[] { true, false })      // the ones that are always on top are a stack of their own
+            {
+                List<IntPtr> wanted = order.FindAll(delegate(IntPtr hwnd) { return Topmost(hwnd) == topmost; });
+                List<IntPtr> are = now.FindAll(delegate(IntPtr hwnd) { return Topmost(hwnd) == topmost; });
+                for (int i = 0; i < wanted.Count && i < are.Count; i++)
+                {
+                    if (wanted[i] == are[i]) continue;
+                    wrong.AddRange(wanted.GetRange(i, wanted.Count - i));
+                    break;
+                }
+            }
+            if (wrong.Count == 0 || orders >= 3) return true;
+            LASTINPUTINFO input = new LASTINPUTINFO();
+            input.cbSize = (uint)Marshal.SizeOf(typeof(LASTINPUTINFO));
+            if (GetLastInputInfo(ref input) && unchecked((uint)GetTickCount64() - input.dwTime) < milliseconds) return true;
+            orders++;
+            Restack(order, wrong);
+            return false;
         }
 
         //: How far the window's screen has moved since the window was noted. Places are kept relative to
@@ -1419,6 +1566,24 @@ namespace FrogTVScreens
             return done;
         }
 
+        //: A maximised window that is in its place again: put right the place it has when it is no longer
+        //: maximised, if that is off. Its program may have changed that for the scaling of the screens on
+        //: its way. This does not show. True when the window was asked.
+        static bool PutNormal(Win saved, Win now, List<MonitorData> monitors, POINT origin)
+        {
+            RECT normal = NormalNow(saved, Moved(saved, monitors), origin);
+            if (Same(Normal(now), normal)) return false;
+            WINDOWPLACEMENT placement = NewPlacement();
+            placement.flags = saved.Flags;
+            placement.showCmd = SW_SHOWMAXIMIZED;
+            placement.ptMinPosition.X = saved.MinX;
+            placement.ptMinPosition.Y = saved.MinY;
+            placement.ptMaxPosition.X = saved.MaxX;
+            placement.ptMaxPosition.Y = saved.MaxY;
+            placement.rcNormalPosition = normal;
+            return Place(new IntPtr(saved.Handle), placement, false);
+        }
+
         //: True when the window is where it was noted: same state, same screen, same place on that screen.
         //: "Exactly" also asks for its normal place, which shows only when it is no longer minimised,
         //: maximised or snapped.
@@ -1435,9 +1600,7 @@ namespace FrogTVScreens
         //: Put windows back as they were noted ("saved": the one on top first), and look again until all of
         //: them are there, for so many milliseconds at most (0: one look). The first time after a stream
         //: ("first") every window's normal place and the order of all windows are put back as well.
-        //: Windows of programs that do not answer by the last look are asked all the same ("busyToo"), or
-        //: left to the next call.
-        public static Moves PutBack(Win[] saved, int milliseconds, bool first, bool busyToo)
+        public static Moves PutBack(Win[] saved, int milliseconds, bool first)
         {
             Aware();
             if (first) asks.Clear();
@@ -1451,17 +1614,17 @@ namespace FrogTVScreens
             List<IntPtr> order = new List<IntPtr>();
             foreach (Win win in saved) order.Add(new IntPtr(win.Handle));
             bool stacked = !first;
-            long until = (long)GetTickCount64() + milliseconds;
+            long until = Clock() + milliseconds;
             while (true)
             {
-                bool last = (long)GetTickCount64() >= until;
+                bool last = Clock() >= until;
                 List<MonitorData> monitors = Monitors();
                 POINT origin = WorkspaceOrigin(monitors);
                 List<IntPtr> stack = new List<IntPtr>();
-                moves.Away = moves.Gone = 0;
+                moves.Away = moves.Waiting = moves.Gone = 0;
                 busy.Clear();
                 byHand.Clear();
-                NewLook();
+                NewLook(monitors);
                 for (int i = saved.Length - 1; i >= 0; i--)   // the lowest one first: the top one ends on top
                 {
                     try
@@ -1474,25 +1637,34 @@ namespace FrogTVScreens
                             continue;
                         }
                         Ask ask = AskOf(order[i]);
-                        if (At(saved[i], now, monitors, origin, first && ask.Times == 0))
+                        Watch(order[i], ask, now);
+                        if (Untouched(now))
                         {
-                            ask.There = ask.Seen = true;
-                            if (!stacked) stack.Add(order[i]);
+                            moves.Waiting++;
+                            moves.Away++;
                             continue;
                         }
-                        bool notNow = NotNow(ask, now);
+                        if (At(saved[i], now, monitors, origin, first && ask.Times == 0))
+                        {
+                            Arrived(ask);
+                            if (!stacked) stack.Add(order[i]);
+                            if (saved[i].State == 2 && ask.Times > 0 && !ask.Sized && Clock() - ask.Changed >= 500)
+                            {
+                                ask.Sized = true;
+                                if (PutNormal(saved[i], now, monitors, origin)) stack.Add(order[i]);
+                            }
+                            continue;
+                        }
+                        bool notNow = NotNow(order[i], ask, now, true, saved[i].State == 2, now.State == saved[i].State &&
+                                             string.Equals(now.Monitor, saved[i].Monitor, StringComparison.OrdinalIgnoreCase));
                         if (ask.Person)
                         {
                             byHand.Add(NameOf(order[i]));
                             continue;
                         }
                         moves.Away++;
+                        if (ask.Times > 0) busy.Add(NameOf(order[i]));
                         if (notNow || ask.Times >= MaxAsks) continue;
-                        if (!Answers(order[i]) && !(last && busyToo && ask.Times == 0))
-                        {
-                            if (ask.Times == 0) busy.Add(NameOf(order[i]));
-                            continue;
-                        }
                         string where = Whereabouts(saved[i], now, monitors);
                         if (Return(saved[i], now, monitors, origin))
                         {
@@ -1562,6 +1734,11 @@ namespace FrogTVScreens
             return now == null ? saved.ClassName + ": gone" : Whereabouts(saved, now, monitors);
         }
 
+        static bool InZone(IntPtr hwnd)
+        {
+            return GetProp(hwnd, "FancyZones_zones") != IntPtr.Zero || GetProp(hwnd, "FancyZones_zones_max128") != IntPtr.Zero;
+        }
+
         //: For the log: programs whose windows PowerToys' FancyZones keeps in its zones. It can be set to
         //: put them back there whenever the screens or the taskbars change, against what the helper asks.
         public static string[] Zoned()
@@ -1569,7 +1746,7 @@ namespace FrogTVScreens
             List<string> names = new List<string>();
             foreach (IntPtr hwnd in AppWindows())
             {
-                if (GetProp(hwnd, "FancyZones_zones") == IntPtr.Zero && GetProp(hwnd, "FancyZones_zones_max128") == IntPtr.Zero) continue;
+                if (!InZone(hwnd)) continue;
                 string name = NameOf(hwnd);
                 if (!names.Contains(name)) names.Add(name);
             }
@@ -1644,7 +1821,9 @@ function Import-Native {
         if (Test-Path $dll) { Add-Type -Path $dll -ErrorAction Stop }
         else { Add-Type -TypeDefinition $NativeSource -Language CSharp -ErrorAction Stop }
     }
-    if ($env:FROGTV_SCREENS_AGAIN) { [FrogTVScreens.Screens]::AskAgain = [int]$env:FROGTV_SCREENS_AGAIN }   # tests only
+    if ($env:FROGTV_SCREENS_AGAIN) {   # tests only
+        [FrogTVScreens.Screens]::AskAgain = [FrogTVScreens.Screens]::CalmFor = [int]$env:FROGTV_SCREENS_AGAIN
+    }
 }
 
 function Save-Json($Data, [string]$Path) {
@@ -1821,14 +2000,15 @@ function Undo-Session($State, [bool]$Windows) {
     # Each window goes back to its place on its own screen, wherever that screen stands now.
     $wins = [FrogTVScreens.Win[]]@($saved | ForEach-Object { Copy-Win $_ })
     $running = $check -and $check.id -eq [string]$State.session   # the listener does the check: it is up
-    $pass = [FrogTVScreens.Screens]::PutBack($wins, $(if ($running) { 0 } else { $LookFor }), $true, ($null -eq $check))
+    $pass = [FrogTVScreens.Screens]::PutBack($wins, $(if ($running) { 0 } else { $LookFor }), $true)
     if ($check) {   # so that the check does not ask again what has just been asked
         $check | Add-Member -NotePropertyName asks -NotePropertyValue @([FrogTVScreens.Screens]::Notes()) -Force
         Save-Json $check $AfterPath
     }
-    $done = $pass.Total - $pass.Gone - @($pass.Refused).Count - @($pass.Busy).Count
+    $done = $pass.Total - $pass.Gone - $pass.Waiting - @($pass.Refused).Count
     $text = "put back $done of $($pass.Total) windows, $($pass.Moved) of them had to move"
-    if (@($pass.Busy).Count -gt 0) { $text += "; $(@($pass.Busy).Count) busy, left to the check: " + (Join-Names $pass.Busy) }
+    if (@($pass.Busy).Count -gt 0) { $text += "; $(@($pass.Busy).Count) not there yet: " + (Join-Names $pass.Busy) }
+    if ($pass.Waiting -gt 0) { $text += "; $($pass.Waiting) left to the check, because Windows is not done with them" }
     if ($pass.Gone -gt 0) { $text += "; $($pass.Gone) closed since the stream began" }
     if (@($pass.Refused).Count -gt 0) { $text += "; could not place $(@($pass.Refused).Count): " + (Join-Names $pass.Refused) }
     Write-Log $text
@@ -1952,7 +2132,7 @@ function Invoke-Begin {
         }
         $switched = $timing.Elapsed.TotalSeconds
         $timing.Restart()
-        $moves = [FrogTVScreens.Screens]::Gather([FrogTVScreens.Screens]::PrimaryGdi(), $LookFor, ($null -eq $listener), $ReadyPath)
+        $moves = [FrogTVScreens.Screens]::Gather([FrogTVScreens.Screens]::PrimaryGdi(), $LookFor, $ReadyPath)
         $state.asks = @([FrogTVScreens.Screens]::Notes())   # so that the listener does not ask again what has just been asked
         Save-Json $state $StatePath
         Write-Log (("showing screen {0} ({1}; {2}); moved {3} of {4} windows" -f $Screen, $target.Gdi, $how, $moves.Moved, $moves.Total) +
@@ -1995,12 +2175,13 @@ function Invoke-End {
     }
 }
 
-# For the log: the windows that are not there yet, and the ones that Windows would not let this program move,
+# For the log: the windows that were asked and are not there yet, and the ones that Windows would not let this program move,
 # and why.
 function Get-RefusedText($Moves) {
     $text = ''
     $busy = @($Moves.Busy)
-    if ($busy.Count -gt 0) { $text += "; $($busy.Count) busy, to be asked later: " + (Join-Names $busy) }
+    if ($busy.Count -gt 0) { $text += "; $($busy.Count) not there yet: " + (Join-Names $busy) }
+    if ($Moves.Waiting -gt 0) { $text += "; $($Moves.Waiting) to be asked when Windows is done with them" }
     $refused = @($Moves.Refused)
     if ($refused.Count -gt 0) { $text += "; could not move $($refused.Count): " + (Join-Names $refused) }
     return $text
@@ -2026,7 +2207,7 @@ function Invoke-Gather {
         $state = Read-Json $StatePath
         if ($Session -and (-not $state -or [string]$state.session -ne $Session)) { return }   # the stream has just ended
         if ($state) { Add-Windows $state; Save-Json $state $StatePath }
-        $moves = [FrogTVScreens.Screens]::Gather([FrogTVScreens.Screens]::PrimaryGdi(), $LookFor, $true, '')
+        $moves = [FrogTVScreens.Screens]::Gather([FrogTVScreens.Screens]::PrimaryGdi(), $LookFor, '')
         Write-Log ("brought $($moves.Moved) of $($moves.Total) windows to the main screen" + (Get-RefusedText $moves))
     } finally {
         Unlock-Session $lock
@@ -2090,7 +2271,9 @@ function Invoke-Settle {
         try {
             $now = Read-Json $AfterPath
             if (-not $now -or [string]$now.id -ne $Session) { return }
-            $pass = [FrogTVScreens.Screens]::PutBack([FrogTVScreens.Win[]]$wins, 0, $false, $last)
+            $pass = [FrogTVScreens.Screens]::PutBack([FrogTVScreens.Win[]]$wins, 0, $false)
+            # Once all are back, the one that was on top is to be on top again.
+            if ($pass.Away -eq 0 -and $wins.Count -gt 0 -and -not [FrogTVScreens.Screens]::InOrder([FrogTVScreens.Win[]]$wins, [int]$at)) { $away = $at }
         } finally {
             Unlock-Session $lock
         }
