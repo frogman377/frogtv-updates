@@ -14,7 +14,7 @@
 # It talks only to this PC (localhost) and to the FrogTV box on your network.
 
 $ErrorActionPreference = 'Stop'
-$FrogTV = if ($env:FROGTV_URL) { $env:FROGTV_URL } else { 'https://raw.githubusercontent.com/frogman377/frogtv-updates/5cb9d36f17af4d968da6be9c7eb226140b05e7b9/pc' }
+$FrogTV = if ($env:FROGTV_URL) { $env:FROGTV_URL } else { 'https://raw.githubusercontent.com/frogman377/frogtv-updates/58db748adc3025ca9fa8e429a73a9b11a4d9827c/pc' }
 $Only = if ($env:FROGTV_ONLY) { $env:FROGTV_ONLY } else { 'screens' }
 if ($Only -notmatch '^[a-z]+$') { $Only = '' }
 $Sunshine = if ($env:SUNSHINE_URL) { $env:SUNSHINE_URL } else { 'https://localhost:47990' }
@@ -23,7 +23,7 @@ $StateDir = if ($env:FROGTV_STATE_DIR) { $env:FROGTV_STATE_DIR } else { Join-Pat
 $LoginFile = Join-Path $StateDir 'sunshine-login.txt'
 
 function Say([string]$Text) { Write-Host ''; Write-Host $Text }
-function Stop-Here([string]$Text) { Write-Host ''; Write-Host "Sorry: $Text" -ForegroundColor Yellow; throw 'FrogTV set-up stopped.' }
+function Stop-Here([string]$Text) { Write-Host ''; Write-Host "Sorry: $Text" -ForegroundColor Yellow; throw 'FrogTV setup stopped.' }
 function Ask([string]$Question) { if ($env:FROGTV_ANSWER) { return $env:FROGTV_ANSWER }; return (Read-Host $Question) }
 
 # Runs curl and returns @{ Code = <http status>; Body = <text> }. JSON goes through a file,
@@ -114,7 +114,7 @@ if (-not $login -or (Invoke-Curl "$Sunshine/api/config" $login).Code -ne '200') 
         Say "Sunshine's settings page had no login yet. One was created and saved for next time."
     } else {
         Say "Sunshine's settings page already has a login. Please type it (it stays on this PC)."
-        $user = Read-Host 'Sunshine user name'
+        $user = Read-Host 'Sunshine username'
         $secure = Read-Host 'Sunshine password' -AsSecureString
         $pass = [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure))
         $login = "$user`:$pass"
@@ -171,7 +171,7 @@ if ($Only -ne 'screens') {
             }
         } elseif ($state -eq 'paired') {
             Say "Done. `"$thisName`" is now in the Remote Desktop list on $BoxName."
-            Say 'Tip: to use it away from home too, install Tailscale on this PC and switch on "Use away from home" on the TV.'
+            Say 'Tip: to use it away from home too, install Tailscale on this PC and turn on "Use when you''re away from home" on the TV.'
             break
         } elseif ($state -eq 'denied') {
             Stop-Here 'the request was not allowed on the TV.'
