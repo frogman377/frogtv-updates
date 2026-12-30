@@ -54,6 +54,12 @@
    "changes": [
     {
      "text": [
+      "A movie or episode that stops after a long pause now picks up where you left off on its own."
+     ],
+     "version": "0.3.10"
+    },
+    {
+     "text": [
       "Watch Together works with a friend who has no FrogTV box: scan the code on the TV, send the link, and they watch along in a web browser.",
       "In the Watch Together waiting room, OK now starts the movie right away."
      ],
@@ -82,20 +88,14 @@
       "Press Quality while a movie or show plays and pick a lower one if it keeps stopping to load. It goes on where it was."
      ],
      "version": "0.3.2"
-    },
-    {
-     "text": [
-      "Tells the Discover page which titles are on your watchlist."
-     ],
-     "version": "0.3.1"
     }
    ],
-   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.3.9.zip",
+   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.3.10.zip",
    "id": "plugin.video.frogflix",
    "install": false,
-   "sha256": "7012eed0812f3270309596dfe24abf88d847b14eaa5dc79ac59b1c196ec47dc8",
-   "size": 228941,
-   "version": "0.3.9"
+   "sha256": "404b4aa7f947e74d1cbbd283a67b9964b38123adb617ad1607191f463ae5dc92",
+   "size": 230591,
+   "version": "0.3.10"
   },
   {
    "changes": [
@@ -237,6 +237,12 @@
    "changes": [
     {
      "text": [
+      "After a skip, the picture goes on right away instead of standing still for a few seconds."
+     ],
+     "version": "8.0.0~beta20+frogtv.23"
+    },
+    {
+     "text": [
       "YouTube is less likely to stop playing with a message about a bot. If it still happens, the screen now tells you what to do."
      ],
      "version": "8.0.0~beta20+frogtv.22"
@@ -264,20 +270,14 @@
       "New Subscriptions page: small channel icons, Most relevant, then new videos by date, four across. Subscriptions is 2nd in the menu. Shorts are off; Settings, General turns them on."
      ],
      "version": "8.0.0~beta20+frogtv.18"
-    },
-    {
-     "text": [
-      "The app saves your YouTube account more safely, so starting a video can't sign you out."
-     ],
-     "version": "8.0.0~beta20+frogtv.17"
     }
    ],
-   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.22.zip",
+   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.23.zip",
    "id": "plugin.video.youtube",
    "install": false,
-   "sha256": "77d05654c429a631c33ba9f4e5340f045827c4b6baa523a79e4440c8352d6b66",
-   "size": 911734,
-   "version": "8.0.0~beta20+frogtv.22"
+   "sha256": "8a07ad68daa241a66541812691582c51945f066f0538256fd5bd638c24071168",
+   "size": 912559,
+   "version": "8.0.0~beta20+frogtv.23"
   },
   {
    "changes": [
@@ -1173,6 +1173,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-29T21:11:05Z",
- "serial": 196
+ "published": "2026-12-30T18:35:19Z",
+ "serial": 197
 }
