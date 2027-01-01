@@ -517,6 +517,12 @@
    "changes": [
     {
      "text": [
+      "What's new tells about the volume for every app."
+     ],
+     "version": "0.1.22"
+    },
+    {
+     "text": [
       "A new page shows how to watch with a friend, also under What's new."
      ],
      "version": "0.1.21"
@@ -544,20 +550,14 @@
       "Help and What's new tell you what to do when a video keeps stopping to load."
      ],
      "version": "0.1.17"
-    },
-    {
-     "text": [
-      "What's new shows the Discover page and opens it for you."
-     ],
-     "version": "0.1.16"
     }
    ],
-   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.21.zip",
+   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.22.zip",
    "id": "script.frogtv.help",
    "install": true,
-   "sha256": "f6352f1567d8f3fc6a6044eec2250a9bf929ecb86665aec0875e3b1acc71d142",
-   "size": 341734,
-   "version": "0.1.21"
+   "sha256": "460f4bcf3f207c5257086d5213baadde5d195da95860d212cecb910f9d09819b",
+   "size": 348713,
+   "version": "0.1.22"
   },
   {
    "changes": [
@@ -673,6 +673,12 @@
    "changes": [
     {
      "text": [
+      "Tells the rest of FrogTV how far a sound system on HDMI is turned up, so the menu sounds can get softer as it goes up."
+     ],
+     "version": "0.1.25"
+    },
+    {
+     "text": [
       "The colors follow the theme you choose in Settings, Appearance."
      ],
      "version": "0.1.24"
@@ -700,20 +706,14 @@
       "The Menu, OK and Channel buttons work on more Bluetooth remotes."
      ],
      "version": "0.1.20"
-    },
-    {
-     "text": [
-      "With a mouse, every page has a Back button and every pop-up has a close button."
-     ],
-     "version": "0.1.19"
     }
    ],
-   "file": "zips/script.frogtv.remote/script.frogtv.remote-0.1.24.zip",
+   "file": "zips/script.frogtv.remote/script.frogtv.remote-0.1.25.zip",
    "id": "script.frogtv.remote",
    "install": false,
-   "sha256": "c3db0d33ce624097860597ac6733fc5aff9d221ece7148fd1a8ec5549eaa5989",
-   "size": 137899,
-   "version": "0.1.24"
+   "sha256": "8fdd5234930409ba87f08600b1c0f5892249be6bfa0f923f7a1a197a3975d08c",
+   "size": 140850,
+   "version": "0.1.25"
   },
   {
    "changes": [
@@ -847,6 +847,12 @@
    "changes": [
     {
      "text": [
+      "Search finds App volume and Menu sounds."
+     ],
+     "version": "0.1.17"
+    },
+    {
+     "text": [
       "Search finds the page that links your phone with YouTube."
      ],
      "version": "0.1.16"
@@ -875,23 +881,23 @@
       "Search finds the Themes and colors page."
      ],
      "version": "0.1.12"
-    },
-    {
-     "text": [
-      "Search finds the mouse speed setting."
-     ],
-     "version": "0.1.11"
     }
    ],
-   "file": "zips/script.frogtv.search/script.frogtv.search-0.1.16.zip",
+   "file": "zips/script.frogtv.search/script.frogtv.search-0.1.17.zip",
    "id": "script.frogtv.search",
    "install": true,
-   "sha256": "a540b5d459701b5e1a5e5ae26cb28fff49ce984857c6dc2f96c8cf28ee26ccbe",
-   "size": 54458,
-   "version": "0.1.16"
+   "sha256": "0e591edf8325dec2e2711a1cab61671d1283a8d1f97a2e81786aa1a3413befc7",
+   "size": 54665,
+   "version": "0.1.17"
   },
   {
    "changes": [
+    {
+     "text": [
+      "Each app can have its own volume, and the box sets it automatically while that app plays. YouTube, Twitch and Kick start a little lower. Menu sounds get softer the higher the sound system is turned up."
+     ],
+     "version": "0.2.40"
+    },
     {
      "text": [
       "If the Wi-Fi doesn't come back after the box was asleep, FrogTV now reconnects it within seconds."
@@ -921,20 +927,14 @@
       "On Android boxes such as the SHIELD: a stuck FrogTV app can be restarted from the home screen."
      ],
      "version": "0.2.32"
-    },
-    {
-     "text": [
-      "Android boxes: leaving an app takes you straight to the home screen."
-     ],
-     "version": "0.2.30"
     }
    ],
-   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.39.zip",
+   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.40.zip",
    "id": "script.frogtv.setup",
    "install": true,
-   "sha256": "def38cdbf7e53585782a0686427ec2800e9e1e69afe8aa7f2121407102cd47eb",
-   "size": 252816,
-   "version": "0.2.39"
+   "sha256": "da524950c1f5ac668432083791c00e3798803a3bd5bff1018935503af16306f0",
+   "size": 263801,
+   "version": "0.2.40"
   },
   {
    "android": true,
@@ -1110,6 +1110,12 @@
    "changes": [
     {
      "text": [
+      "New page in Settings, under Apps: App volume. Turn down an app that is louder than the rest, or the menu sounds. While a video plays, the new Volume button in the player controls does the same."
+     ],
+     "version": "0.4.47"
+    },
+    {
+     "text": [
       "Settings, Report a problem has a switch for remembering the last 2 minutes of the screen."
      ],
      "version": "0.4.46"
@@ -1137,20 +1143,14 @@
       "On Android boxes such as the SHIELD: with an older home screen app, the Kodi tile leads to FrogTV Settings. Press OK there."
      ],
      "version": "0.4.41"
-    },
-    {
-     "text": [
-      "Android boxes: one home page, and Settings has a button for the box's own settings. All boxes: a switch for automatic error reports under Settings, Report a problem."
-     ],
-     "version": "0.4.40"
     }
    ],
-   "file": "zips/skin.frogtv/skin.frogtv-0.4.46.zip",
+   "file": "zips/skin.frogtv/skin.frogtv-0.4.47.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "bb2d338063dc100498007f8cfe337df8d6aec323dfa29dd7f42325473f73c35e",
-   "size": 6652489,
-   "version": "0.4.46"
+   "sha256": "4873dbc68652fbb38d9e49fbf490b70ba4ea3804e53c5897c911b012529e159c",
+   "size": 6654680,
+   "version": "0.4.47"
   }
  ],
  "channel": "dev",
@@ -1173,6 +1173,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2027-01-01T05:27:55Z",
- "serial": 201
+ "published": "2027-01-01T06:19:30Z",
+ "serial": 202
 }
