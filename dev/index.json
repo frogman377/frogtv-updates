@@ -54,6 +54,12 @@
    "changes": [
     {
      "text": [
+      "Watch Together invite links are short now: frogtv.stream and the code, easy to type or read out to a friend."
+     ],
+     "version": "0.3.11"
+    },
+    {
+     "text": [
       "A movie or episode that stops after a long pause now picks up where you left off on its own."
      ],
      "version": "0.3.10"
@@ -82,20 +88,14 @@
       "On Android boxes such as the SHIELD: Continue watching and Recently added can now show on the home screen. They appear once the box's home screen app is updated too."
      ],
      "version": "0.3.3"
-    },
-    {
-     "text": [
-      "Press Quality while a movie or show plays and pick a lower one if it keeps stopping to load. It goes on where it was."
-     ],
-     "version": "0.3.2"
     }
    ],
-   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.3.10.zip",
+   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.3.11.zip",
    "id": "plugin.video.frogflix",
    "install": false,
-   "sha256": "404b4aa7f947e74d1cbbd283a67b9964b38123adb617ad1607191f463ae5dc92",
-   "size": 230591,
-   "version": "0.3.10"
+   "sha256": "befbe64ce101c995bd59931af7108cf848e2dae50d59789c3977c0534cbbac98",
+   "size": 230567,
+   "version": "0.3.11"
   },
   {
    "changes": [
@@ -1173,6 +1173,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-30T18:35:19Z",
- "serial": 197
+ "published": "2027-01-01T02:38:58Z",
+ "serial": 198
 }
