@@ -719,6 +719,12 @@
    "changes": [
     {
      "text": [
+      "On the page for adding a computer, the Copy button works in browsers with an ad blocker. The line to paste is new and shorter, and the page says what to do if nothing pastes."
+     ],
+     "version": "0.3.25"
+    },
+    {
+     "text": [
       "On the page for adding a computer, the Copy button no longer says Copied when the browser blocked it. The line is then selected, and the page says which keys copy it."
      ],
      "version": "0.3.24"
@@ -746,20 +752,14 @@
       "Hold Back for 1.5 seconds to leave Remote Desktop."
      ],
      "version": "0.3.20"
-    },
-    {
-     "text": [
-      "The colors follow the theme you choose in Settings, Appearance."
-     ],
-     "version": "0.3.19"
     }
    ],
-   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.24.zip",
+   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.25.zip",
    "id": "script.frogtv.remotedesktop",
    "install": false,
-   "sha256": "0643e2c138dfd618eed69f8824344e4fb971b8de3b7d3ba31cd0c999b46fb6c3",
-   "size": 845399,
-   "version": "0.3.24"
+   "sha256": "9985b1d2eb2e6239ff198d7dcbafb38018f657e7d8787cde43df6fd5cf4f5b22",
+   "size": 846043,
+   "version": "0.3.25"
   },
   {
    "android": true,
@@ -1173,6 +1173,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2027-01-01T03:48:59Z",
- "serial": 199
+ "published": "2027-01-01T04:07:44Z",
+ "serial": 200
 }
