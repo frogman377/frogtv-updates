@@ -237,6 +237,12 @@
    "changes": [
     {
      "text": [
+      "Videos that YouTube limits to adults now play when you're signed in to YouTube. Now and then one takes half a minute to start. If one can't play, the screen tells you why and what to do."
+     ],
+     "version": "8.0.0~beta20+frogtv.24"
+    },
+    {
+     "text": [
       "After a skip, the picture goes on right away instead of standing still for a few seconds."
      ],
      "version": "8.0.0~beta20+frogtv.23"
@@ -264,20 +270,14 @@
       "The videos on the Subscriptions page are bigger and fill the whole width of the screen."
      ],
      "version": "8.0.0~beta20+frogtv.19"
-    },
-    {
-     "text": [
-      "New Subscriptions page: small channel icons, Most relevant, then new videos by date, four across. Subscriptions is 2nd in the menu. Shorts are off; Settings, General turns them on."
-     ],
-     "version": "8.0.0~beta20+frogtv.18"
     }
    ],
-   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.23.zip",
+   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.24.zip",
    "id": "plugin.video.youtube",
    "install": false,
-   "sha256": "8a07ad68daa241a66541812691582c51945f066f0538256fd5bd638c24071168",
-   "size": 912559,
-   "version": "8.0.0~beta20+frogtv.23"
+   "sha256": "a699fbf079b3fd1b7cec7daff1cf6642932a4fc4254562be304ee267f8d924f4",
+   "size": 916733,
+   "version": "8.0.0~beta20+frogtv.24"
   },
   {
    "changes": [
@@ -1064,6 +1064,12 @@
    "changes": [
     {
      "text": [
+      "Updates can now bring parts of the player that are made for one kind of box. Nothing changes on the screen."
+     ],
+     "version": "0.1.30"
+    },
+    {
+     "text": [
       "An update no longer replaces a newer version that is already on the box."
      ],
      "version": "0.1.29"
@@ -1091,20 +1097,14 @@
       "Android boxes can now get new FrogTV apps automatically."
      ],
      "version": "0.1.25"
-    },
-    {
-     "text": [
-      "Settings, Updates opens the What's new page too."
-     ],
-     "version": "0.1.24"
     }
    ],
-   "file": "zips/service.frogtv.update/service.frogtv.update-0.1.29.zip",
+   "file": "zips/service.frogtv.update/service.frogtv.update-0.1.30.zip",
    "id": "service.frogtv.update",
    "install": false,
-   "sha256": "9846205cd63e48238f50a4dc483456e1451d8a3d5646397747b58bcaed2f96c7",
-   "size": 62889,
-   "version": "0.1.29"
+   "sha256": "edbcbe7742bef796b13f555809d0b3b40a4fc762daf6ec002200a291a2b52482",
+   "size": 64487,
+   "version": "0.1.30"
   },
   {
    "changes": [
@@ -1173,6 +1173,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2027-01-01T07:04:58Z",
- "serial": 240
+ "published": "2027-01-01T14:19:41Z",
+ "serial": 241
 }
