@@ -719,6 +719,12 @@
    "changes": [
     {
      "text": [
+      "On the page for adding a computer, the Copy button no longer says Copied when the browser blocked it. The line is then selected, and the page says which keys copy it."
+     ],
+     "version": "0.3.24"
+    },
+    {
+     "text": [
       "Choosing a PC's screen: the PC's windows settle sooner and come back in the right size. To get this, run the one line on that PC once more."
      ],
      "version": "0.3.23"
@@ -746,20 +752,14 @@
       "The colors follow the theme you choose in Settings, Appearance."
      ],
      "version": "0.3.19"
-    },
-    {
-     "text": [
-      "Clearer wording on every screen."
-     ],
-     "version": "0.3.18"
     }
    ],
-   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.23.zip",
+   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.24.zip",
    "id": "script.frogtv.remotedesktop",
    "install": false,
-   "sha256": "7024305746b4311d0d0598c4f5c2f03b6fa41019056032ef34be9f32566205b8",
-   "size": 844398,
-   "version": "0.3.23"
+   "sha256": "0643e2c138dfd618eed69f8824344e4fb971b8de3b7d3ba31cd0c999b46fb6c3",
+   "size": 845399,
+   "version": "0.3.24"
   },
   {
    "android": true,
@@ -1173,6 +1173,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2027-01-01T02:38:58Z",
- "serial": 198
+ "published": "2027-01-01T03:48:59Z",
+ "serial": 199
 }
