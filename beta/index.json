@@ -54,6 +54,18 @@
    "changes": [
     {
      "text": [
+      "Watch Together invite links are short now: frogtv.stream and the code, easy to type or read out to a friend."
+     ],
+     "version": "0.3.11"
+    },
+    {
+     "text": [
+      "A movie or episode that stops after a long pause now picks up where you left off on its own."
+     ],
+     "version": "0.3.10"
+    },
+    {
+     "text": [
       "Watch Together works with a friend who has no FrogTV box: scan the code on the TV, send the link, and they watch along in a web browser.",
       "In the Watch Together waiting room, OK now starts the movie right away."
      ],
@@ -76,26 +88,14 @@
       "On Android boxes such as the SHIELD: Continue watching and Recently added can now show on the home screen. They appear once the box's home screen app is updated too."
      ],
      "version": "0.3.3"
-    },
-    {
-     "text": [
-      "Press Quality while a movie or show plays and pick a lower one if it keeps stopping to load. It goes on where it was."
-     ],
-     "version": "0.3.2"
-    },
-    {
-     "text": [
-      "Tells the Discover page which titles are on your watchlist."
-     ],
-     "version": "0.3.1"
     }
    ],
-   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.3.9.zip",
+   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.3.11.zip",
    "id": "plugin.video.frogflix",
    "install": false,
-   "sha256": "7012eed0812f3270309596dfe24abf88d847b14eaa5dc79ac59b1c196ec47dc8",
-   "size": 228941,
-   "version": "0.3.9"
+   "sha256": "befbe64ce101c995bd59931af7108cf848e2dae50d59789c3977c0534cbbac98",
+   "size": 230567,
+   "version": "0.3.11"
   },
   {
    "changes": [
@@ -237,6 +237,12 @@
    "changes": [
     {
      "text": [
+      "After a skip, the picture goes on right away instead of standing still for a few seconds."
+     ],
+     "version": "8.0.0~beta20+frogtv.23"
+    },
+    {
+     "text": [
       "YouTube is less likely to stop playing with a message about a bot. If it still happens, the screen now tells you what to do."
      ],
      "version": "8.0.0~beta20+frogtv.22"
@@ -264,20 +270,14 @@
       "New Subscriptions page: small channel icons, Most relevant, then new videos by date, four across. Subscriptions is 2nd in the menu. Shorts are off; Settings, General turns them on."
      ],
      "version": "8.0.0~beta20+frogtv.18"
-    },
-    {
-     "text": [
-      "The app saves your YouTube account more safely, so starting a video can't sign you out."
-     ],
-     "version": "8.0.0~beta20+frogtv.17"
     }
    ],
-   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.22.zip",
+   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.23.zip",
    "id": "plugin.video.youtube",
    "install": false,
-   "sha256": "77d05654c429a631c33ba9f4e5340f045827c4b6baa523a79e4440c8352d6b66",
-   "size": 911734,
-   "version": "8.0.0~beta20+frogtv.22"
+   "sha256": "8a07ad68daa241a66541812691582c51945f066f0538256fd5bd638c24071168",
+   "size": 912559,
+   "version": "8.0.0~beta20+frogtv.23"
   },
   {
    "changes": [
@@ -317,6 +317,12 @@
    "changes": [
     {
      "text": [
+      "The browser and the Desktop now fit TVs that cut off the edges of the picture. In the Desktop, the screen stays on while a video plays, and the picture no longer freezes after 10 seconds."
+     ],
+     "version": "0.1.20"
+    },
+    {
+     "text": [
       "Hold Back for 1.5 seconds to leave the browser, so a long press no longer closes it by accident."
      ],
      "version": "0.1.19"
@@ -344,20 +350,14 @@
       "The volume bar shows over the browser."
      ],
      "version": "0.1.15"
-    },
-    {
-     "text": [
-      "A \"Back to FrogTV\" button for the mouse."
-     ],
-     "version": "0.1.14"
     }
    ],
-   "file": "zips/script.frogtv.browser/script.frogtv.browser-0.1.19.zip",
+   "file": "zips/script.frogtv.browser/script.frogtv.browser-0.1.20.zip",
    "id": "script.frogtv.browser",
    "install": true,
-   "sha256": "db54b54dd9040caa1d06777bce38e7221be2f7c8cdc85228b5181502c9f3525d",
-   "size": 81664,
-   "version": "0.1.19"
+   "sha256": "523ed3d308786d78506409ca95cb272e11fc759a1b39534e676c325dd9f1b895",
+   "size": 86477,
+   "version": "0.1.20"
   },
   {
    "changes": [
@@ -379,6 +379,12 @@
    "changes": [
     {
      "text": [
+      "The Desktop's Programs menu has \"Fit the picture to your TV\", for TVs that cut off the edges."
+     ],
+     "version": "0.1.8"
+    },
+    {
+     "text": [
       "Clearer wording on every screen."
      ],
      "version": "0.1.7"
@@ -396,12 +402,12 @@
      "version": "0.1.5"
     }
    ],
-   "file": "zips/script.frogtv.desktop/script.frogtv.desktop-0.1.7.zip",
+   "file": "zips/script.frogtv.desktop/script.frogtv.desktop-0.1.8.zip",
    "id": "script.frogtv.desktop",
    "install": true,
-   "sha256": "dec2ba6c829669f2988d192061818c766d994302d9c30764c7037c36da69fa11",
-   "size": 131793,
-   "version": "0.1.7"
+   "sha256": "a02f6a4fdad1ccebbfd3888e00a961d88798dcbf05e4e02f387113fcb12d3495",
+   "size": 132933,
+   "version": "0.1.8"
   },
   {
    "changes": [
@@ -511,6 +517,12 @@
    "changes": [
     {
      "text": [
+      "What's new tells about the volume for every app."
+     ],
+     "version": "0.1.22"
+    },
+    {
+     "text": [
       "A new page shows how to watch with a friend, also under What's new."
      ],
      "version": "0.1.21"
@@ -538,20 +550,14 @@
       "Help and What's new tell you what to do when a video keeps stopping to load."
      ],
      "version": "0.1.17"
-    },
-    {
-     "text": [
-      "What's new shows the Discover page and opens it for you."
-     ],
-     "version": "0.1.16"
     }
    ],
-   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.21.zip",
+   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.22.zip",
    "id": "script.frogtv.help",
    "install": true,
-   "sha256": "f6352f1567d8f3fc6a6044eec2250a9bf929ecb86665aec0875e3b1acc71d142",
-   "size": 341734,
-   "version": "0.1.21"
+   "sha256": "460f4bcf3f207c5257086d5213baadde5d195da95860d212cecb910f9d09819b",
+   "size": 348713,
+   "version": "0.1.22"
   },
   {
    "changes": [
@@ -667,6 +673,12 @@
    "changes": [
     {
      "text": [
+      "Tells the rest of FrogTV how far a sound system on HDMI is turned up, so the menu sounds can get softer as it goes up."
+     ],
+     "version": "0.1.25"
+    },
+    {
+     "text": [
       "The colors follow the theme you choose in Settings, Appearance."
      ],
      "version": "0.1.24"
@@ -694,23 +706,41 @@
       "The Menu, OK and Channel buttons work on more Bluetooth remotes."
      ],
      "version": "0.1.20"
-    },
-    {
-     "text": [
-      "With a mouse, every page has a Back button and every pop-up has a close button."
-     ],
-     "version": "0.1.19"
     }
    ],
-   "file": "zips/script.frogtv.remote/script.frogtv.remote-0.1.24.zip",
+   "file": "zips/script.frogtv.remote/script.frogtv.remote-0.1.25.zip",
    "id": "script.frogtv.remote",
    "install": false,
-   "sha256": "c3db0d33ce624097860597ac6733fc5aff9d221ece7148fd1a8ec5549eaa5989",
-   "size": 137899,
-   "version": "0.1.24"
+   "sha256": "8fdd5234930409ba87f08600b1c0f5892249be6bfa0f923f7a1a197a3975d08c",
+   "size": 140850,
+   "version": "0.1.25"
   },
   {
    "changes": [
+    {
+     "text": [
+      "When the TV shows one screen of a PC, maximized windows move there without opening on the wrong screen first, and windows no longer swell for a moment on a screen that is scaled to 150%."
+     ],
+     "version": "0.3.27"
+    },
+    {
+     "text": [
+      "The volume buttons work while the TV shows a computer or a game, and the volume bar shows over its picture. A keyboard's volume keys work too."
+     ],
+     "version": "0.3.26"
+    },
+    {
+     "text": [
+      "On the page for adding a computer, the Copy button works in browsers with an ad blocker. The line to paste is new and shorter, and the page says what to do if nothing pastes."
+     ],
+     "version": "0.3.25"
+    },
+    {
+     "text": [
+      "On the page for adding a computer, the Copy button no longer says Copied when the browser blocked it. The line is then selected, and the page says which keys copy it."
+     ],
+     "version": "0.3.24"
+    },
     {
      "text": [
       "Choosing a PC's screen: the PC's windows settle sooner and come back in the right size. To get this, run the one line on that PC once more."
@@ -722,38 +752,14 @@
       "When you show a computer, the TV asks where the sound should play. Choose the computer during a call, and its headphones and microphone stay as they are."
      ],
      "version": "0.3.22"
-    },
-    {
-     "text": [
-      "When you choose which screen of a PC to show, the PC's windows move once and no longer jump back and forth. Run the PC's one line on that PC again to get this."
-     ],
-     "version": "0.3.21"
-    },
-    {
-     "text": [
-      "Hold Back for 1.5 seconds to leave Remote Desktop."
-     ],
-     "version": "0.3.20"
-    },
-    {
-     "text": [
-      "The colors follow the theme you choose in Settings, Appearance."
-     ],
-     "version": "0.3.19"
-    },
-    {
-     "text": [
-      "Clearer wording on every screen."
-     ],
-     "version": "0.3.18"
     }
    ],
-   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.23.zip",
+   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.27.zip",
    "id": "script.frogtv.remotedesktop",
    "install": false,
-   "sha256": "7024305746b4311d0d0598c4f5c2f03b6fa41019056032ef34be9f32566205b8",
-   "size": 844398,
-   "version": "0.3.23"
+   "sha256": "7dad4333a9cda24c76c493913d417d2cc0c860e7e485c9de43fedbe476883f31",
+   "size": 868328,
+   "version": "0.3.27"
   },
   {
    "android": true,
@@ -841,6 +847,12 @@
    "changes": [
     {
      "text": [
+      "Search finds App volume and Menu sounds."
+     ],
+     "version": "0.1.17"
+    },
+    {
+     "text": [
       "Search finds the page that links your phone with YouTube."
      ],
      "version": "0.1.16"
@@ -869,23 +881,23 @@
       "Search finds the Themes and colors page."
      ],
      "version": "0.1.12"
-    },
-    {
-     "text": [
-      "Search finds the mouse speed setting."
-     ],
-     "version": "0.1.11"
     }
    ],
-   "file": "zips/script.frogtv.search/script.frogtv.search-0.1.16.zip",
+   "file": "zips/script.frogtv.search/script.frogtv.search-0.1.17.zip",
    "id": "script.frogtv.search",
    "install": true,
-   "sha256": "a540b5d459701b5e1a5e5ae26cb28fff49ce984857c6dc2f96c8cf28ee26ccbe",
-   "size": 54458,
-   "version": "0.1.16"
+   "sha256": "0e591edf8325dec2e2711a1cab61671d1283a8d1f97a2e81786aa1a3413befc7",
+   "size": 54665,
+   "version": "0.1.17"
   },
   {
    "changes": [
+    {
+     "text": [
+      "Each app can have its own volume, and the box sets it automatically while that app plays. YouTube, Twitch and Kick start a little lower. Menu sounds get softer the higher the sound system is turned up."
+     ],
+     "version": "0.2.40"
+    },
     {
      "text": [
       "If the Wi-Fi doesn't come back after the box was asleep, FrogTV now reconnects it within seconds."
@@ -915,20 +927,14 @@
       "On Android boxes such as the SHIELD: a stuck FrogTV app can be restarted from the home screen."
      ],
      "version": "0.2.32"
-    },
-    {
-     "text": [
-      "Android boxes: leaving an app takes you straight to the home screen."
-     ],
-     "version": "0.2.30"
     }
    ],
-   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.39.zip",
+   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.40.zip",
    "id": "script.frogtv.setup",
    "install": true,
-   "sha256": "def38cdbf7e53585782a0686427ec2800e9e1e69afe8aa7f2121407102cd47eb",
-   "size": 252816,
-   "version": "0.2.39"
+   "sha256": "da524950c1f5ac668432083791c00e3798803a3bd5bff1018935503af16306f0",
+   "size": 263801,
+   "version": "0.2.40"
   },
   {
    "android": true,
@@ -1104,6 +1110,12 @@
    "changes": [
     {
      "text": [
+      "New page in Settings, under Apps: App volume. Turn down an app that is louder than the rest, or the menu sounds. While a video plays, the new Volume button in the player controls does the same."
+     ],
+     "version": "0.4.47"
+    },
+    {
+     "text": [
       "Settings, Report a problem has a switch for remembering the last 2 minutes of the screen."
      ],
      "version": "0.4.46"
@@ -1131,20 +1143,14 @@
       "On Android boxes such as the SHIELD: with an older home screen app, the Kodi tile leads to FrogTV Settings. Press OK there."
      ],
      "version": "0.4.41"
-    },
-    {
-     "text": [
-      "Android boxes: one home page, and Settings has a button for the box's own settings. All boxes: a switch for automatic error reports under Settings, Report a problem."
-     ],
-     "version": "0.4.40"
     }
    ],
-   "file": "zips/skin.frogtv/skin.frogtv-0.4.46.zip",
+   "file": "zips/skin.frogtv/skin.frogtv-0.4.47.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "bb2d338063dc100498007f8cfe337df8d6aec323dfa29dd7f42325473f73c35e",
-   "size": 6652489,
-   "version": "0.4.46"
+   "sha256": "4873dbc68652fbb38d9e49fbf490b70ba4ea3804e53c5897c911b012529e159c",
+   "size": 6654680,
+   "version": "0.4.47"
   }
  ],
  "channel": "beta",
@@ -1167,6 +1173,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-29T21:09:27Z",
- "serial": 232
+ "published": "2027-01-01T07:04:58Z",
+ "serial": 240
 }

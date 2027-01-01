@@ -20,6 +20,25 @@
    "changes": [
     {
      "text": [
+      "Watch Together invite links are short now: frogtv.stream and the code, easy to type or read out to a friend."
+     ],
+     "version": "0.3.11"
+    },
+    {
+     "text": [
+      "A movie or episode that stops after a long pause now picks up where you left off on its own."
+     ],
+     "version": "0.3.10"
+    },
+    {
+     "text": [
+      "Watch Together works with a friend who has no FrogTV box: scan the code on the TV, send the link, and they watch along in a web browser.",
+      "In the Watch Together waiting room, OK now starts the movie right away."
+     ],
+     "version": "0.3.9"
+    },
+    {
+     "text": [
       "Collections show the titles that aren't on Frogflix yet the first time you open them, not only the second time."
      ],
      "version": "0.3.7"
@@ -35,32 +54,14 @@
       "On Android boxes such as the SHIELD: Continue watching and Recently added can now show on the home screen. They appear once the box's home screen app is updated too."
      ],
      "version": "0.3.3"
-    },
-    {
-     "text": [
-      "Press Quality while a movie or show plays and pick a lower one if it keeps stopping to load. It goes on where it was."
-     ],
-     "version": "0.3.2"
-    },
-    {
-     "text": [
-      "Tells the Discover page which titles are on your watchlist."
-     ],
-     "version": "0.3.1"
-    },
-    {
-     "text": [
-      "The new Discover page can put titles on your watchlist and take them off again."
-     ],
-     "version": "0.3.0"
     }
    ],
-   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.3.7.zip",
+   "file": "zips/plugin.video.frogflix/plugin.video.frogflix-0.3.11.zip",
    "id": "plugin.video.frogflix",
    "install": false,
-   "sha256": "916a49e3905982f0f5271e3684d00b05b539bd1d41375894cd48237c8eb86bcf",
-   "size": 158829,
-   "version": "0.3.7"
+   "sha256": "befbe64ce101c995bd59931af7108cf848e2dae50d59789c3977c0534cbbac98",
+   "size": 230567,
+   "version": "0.3.11"
   },
   {
    "file": "zips/plugin.video.frogtv.news/plugin.video.frogtv.news-0.2.7.zip",
@@ -182,6 +183,12 @@
    "changes": [
     {
      "text": [
+      "After a skip, the picture goes on right away instead of standing still for a few seconds."
+     ],
+     "version": "8.0.0~beta20+frogtv.23"
+    },
+    {
+     "text": [
       "YouTube is less likely to stop playing with a message about a bot. If it still happens, the screen now tells you what to do."
      ],
      "version": "8.0.0~beta20+frogtv.22"
@@ -209,20 +216,14 @@
       "New Subscriptions page: small channel icons, Most relevant, then new videos by date, four across. Subscriptions is 2nd in the menu. Shorts are off; Settings, General turns them on."
      ],
      "version": "8.0.0~beta20+frogtv.18"
-    },
-    {
-     "text": [
-      "The app saves your YouTube account more safely, so starting a video can't sign you out."
-     ],
-     "version": "8.0.0~beta20+frogtv.17"
     }
    ],
-   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.22.zip",
+   "file": "zips/plugin.video.youtube/plugin.video.youtube-8.0.0~beta20+frogtv.23.zip",
    "id": "plugin.video.youtube",
    "install": false,
-   "sha256": "77d05654c429a631c33ba9f4e5340f045827c4b6baa523a79e4440c8352d6b66",
-   "size": 911734,
-   "version": "8.0.0~beta20+frogtv.22"
+   "sha256": "8a07ad68daa241a66541812691582c51945f066f0538256fd5bd638c24071168",
+   "size": 912559,
+   "version": "8.0.0~beta20+frogtv.23"
   },
   {
    "changes": [
@@ -262,6 +263,12 @@
    "changes": [
     {
      "text": [
+      "The browser and the Desktop now fit TVs that cut off the edges of the picture. In the Desktop, the screen stays on while a video plays, and the picture no longer freezes after 10 seconds."
+     ],
+     "version": "0.1.20"
+    },
+    {
+     "text": [
       "Hold Back for 1.5 seconds to leave the browser, so a long press no longer closes it by accident."
      ],
      "version": "0.1.19"
@@ -289,20 +296,14 @@
       "The volume bar shows over the browser."
      ],
      "version": "0.1.15"
-    },
-    {
-     "text": [
-      "A \"Back to FrogTV\" button for the mouse."
-     ],
-     "version": "0.1.14"
     }
    ],
-   "file": "zips/script.frogtv.browser/script.frogtv.browser-0.1.19.zip",
+   "file": "zips/script.frogtv.browser/script.frogtv.browser-0.1.20.zip",
    "id": "script.frogtv.browser",
    "install": true,
-   "sha256": "db54b54dd9040caa1d06777bce38e7221be2f7c8cdc85228b5181502c9f3525d",
-   "size": 81664,
-   "version": "0.1.19"
+   "sha256": "523ed3d308786d78506409ca95cb272e11fc759a1b39534e676c325dd9f1b895",
+   "size": 86477,
+   "version": "0.1.20"
   },
   {
    "file": "zips/script.frogtv.busy/script.frogtv.busy-0.1.7.zip",
@@ -313,12 +314,38 @@
    "version": "0.1.7"
   },
   {
-   "file": "zips/script.frogtv.desktop/script.frogtv.desktop-0.1.7.zip",
+   "changes": [
+    {
+     "text": [
+      "The Desktop's Programs menu has \"Fit the picture to your TV\", for TVs that cut off the edges."
+     ],
+     "version": "0.1.8"
+    },
+    {
+     "text": [
+      "Clearer wording on every screen."
+     ],
+     "version": "0.1.7"
+    },
+    {
+     "text": [
+      "Hold Back for a second to leave the Desktop."
+     ],
+     "version": "0.1.6"
+    },
+    {
+     "text": [
+      "The Desktop opens in about 4 seconds, closes in 1, and has sound."
+     ],
+     "version": "0.1.5"
+    }
+   ],
+   "file": "zips/script.frogtv.desktop/script.frogtv.desktop-0.1.8.zip",
    "id": "script.frogtv.desktop",
    "install": true,
-   "sha256": "dec2ba6c829669f2988d192061818c766d994302d9c30764c7037c36da69fa11",
-   "size": 131793,
-   "version": "0.1.7"
+   "sha256": "a02f6a4fdad1ccebbfd3888e00a961d88798dcbf05e4e02f387113fcb12d3495",
+   "size": 132933,
+   "version": "0.1.8"
   },
   {
    "changes": [
@@ -365,6 +392,12 @@
    "changes": [
     {
      "text": [
+      "A problem report can show a video of the last 2 minutes of the screen. The keyboard, the Web browser and the Desktop are never in it, and it goes out only if you press Send."
+     ],
+     "version": "0.2.10"
+    },
+    {
+     "text": [
       "Updating an app no longer causes an automatic error report."
      ],
      "version": "0.2.9"
@@ -392,20 +425,14 @@
       "Clearer wording on every screen."
      ],
      "version": "0.2.4"
-    },
-    {
-     "text": [
-      "After a crash, the TV asks for a report once, not at every start."
-     ],
-     "version": "0.2.3"
     }
    ],
-   "file": "zips/script.frogtv.feedback/script.frogtv.feedback-0.2.9.zip",
+   "file": "zips/script.frogtv.feedback/script.frogtv.feedback-0.2.10.zip",
    "id": "script.frogtv.feedback",
    "install": true,
-   "sha256": "b85b5da338c1ea18c054a7511b40ac2289700905e4a0f648e4a23f52f7e8f792",
-   "size": 111330,
-   "version": "0.2.9"
+   "sha256": "b62dd800155130c4cf127d9e2eb3ef19881928b7b78b47e8922aa15883da6350",
+   "size": 847886,
+   "version": "0.2.10"
   },
   {
    "file": "zips/script.frogtv.gamestream/script.frogtv.gamestream-0.1.2.zip",
@@ -418,6 +445,12 @@
   {
    "android": true,
    "changes": [
+    {
+     "text": [
+      "A new page shows how to watch with a friend, also under What's new."
+     ],
+     "version": "0.1.21"
+    },
     {
      "text": [
       "A new page shows how to send YouTube videos from your phone to the TV."
@@ -447,20 +480,14 @@
       "What's new shows the Discover page and opens it for you."
      ],
      "version": "0.1.16"
-    },
-    {
-     "text": [
-      "What's new shows how to complete a collection in Frogflix."
-     ],
-     "version": "0.1.15"
     }
    ],
-   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.20.zip",
+   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.21.zip",
    "id": "script.frogtv.help",
    "install": true,
-   "sha256": "1f1b984888806b0f72fc2f1b8df9fa2e937c981fc97683d59eda2e657192023f",
-   "size": 340971,
-   "version": "0.1.20"
+   "sha256": "f6352f1567d8f3fc6a6044eec2250a9bf929ecb86665aec0875e3b1acc71d142",
+   "size": 341734,
+   "version": "0.1.21"
   },
   {
    "changes": [
@@ -598,6 +625,12 @@
    "changes": [
     {
      "text": [
+      "Problem reports now always include the part of a crash log that says what went wrong."
+     ],
+     "version": "0.1.7"
+    },
+    {
+     "text": [
       "Reports from Android boxes say more about what went wrong."
      ],
      "version": "0.1.6"
@@ -615,12 +648,12 @@
      "version": "0.1.4"
     }
    ],
-   "file": "zips/script.frogtv.report/script.frogtv.report-0.1.6.zip",
+   "file": "zips/script.frogtv.report/script.frogtv.report-0.1.7.zip",
    "id": "script.frogtv.report",
    "install": true,
-   "sha256": "e9b935f597ff6d582a877c7ad565ffc586cf4f9f1bbf8267d75b7fa722c64f8d",
-   "size": 32204,
-   "version": "0.1.6"
+   "sha256": "3c9cd0877dc3e0904164775ce65fae634354bd2ab58da2f42de4ba55ea6256fe",
+   "size": 31561,
+   "version": "0.1.7"
   },
   {
    "changes": [
@@ -720,6 +753,18 @@
    "changes": [
     {
      "text": [
+      "If the Wi-Fi doesn't come back after the box was asleep, FrogTV now reconnects it within seconds."
+     ],
+     "version": "0.2.39"
+    },
+    {
+     "text": [
+      "YouTube and other videos no longer start with sound over a black screen. Restart FrogTV once to get the full effect: most videos then start without the TV going black at all."
+     ],
+     "version": "0.2.38"
+    },
+    {
+     "text": [
       "On Android TV boxes, Back while a movie loads now takes you home without freezing FrogTV."
      ],
      "version": "0.2.37"
@@ -741,26 +786,14 @@
       "Android boxes: leaving an app takes you straight to the home screen."
      ],
      "version": "0.2.30"
-    },
-    {
-     "text": [
-      "On Android boxes such as the SHIELD, hold Back to go to the FrogTV home screen. In a video, Up and Down now show the controls."
-     ],
-     "version": "0.2.29"
-    },
-    {
-     "text": [
-      "You can switch Frogflix to another Plex account: Settings, Apps, Frogflix login, Use a different account. If you stop halfway, the old account stays signed in."
-     ],
-     "version": "0.2.28"
     }
    ],
-   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.37.zip",
+   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.39.zip",
    "id": "script.frogtv.setup",
    "install": true,
-   "sha256": "e35805ec6831e10ee35e1274dd510fc2554ffc74aa1975ca3719858f9164f204",
-   "size": 248597,
-   "version": "0.2.37"
+   "sha256": "def38cdbf7e53585782a0686427ec2800e9e1e69afe8aa7f2121407102cd47eb",
+   "size": 252816,
+   "version": "0.2.39"
   },
   {
    "android": true,
@@ -908,6 +941,12 @@
    "changes": [
     {
      "text": [
+      "Settings, Report a problem has a switch for remembering the last 2 minutes of the screen."
+     ],
+     "version": "0.4.46"
+    },
+    {
+     "text": [
       "The arrows on the remote reach the view button on Frogflix's collection pages."
      ],
      "version": "0.4.45"
@@ -935,20 +974,14 @@
       "Android boxes: one home page, and Settings has a button for the box's own settings. All boxes: a switch for automatic error reports under Settings, Report a problem."
      ],
      "version": "0.4.40"
-    },
-    {
-     "text": [
-      "The player controls have a new Quality button. The choice of every video app is also on one page: Settings, Apps, Video quality."
-     ],
-     "version": "0.4.38"
     }
    ],
-   "file": "zips/skin.frogtv/skin.frogtv-0.4.45.zip",
+   "file": "zips/skin.frogtv/skin.frogtv-0.4.46.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "7cd01fc74732422d6df88e244b124f3ce7de71f49148a0899217422d55ddbcd0",
-   "size": 6652330,
-   "version": "0.4.45"
+   "sha256": "bb2d338063dc100498007f8cfe337df8d6aec323dfa29dd7f42325473f73c35e",
+   "size": 6652489,
+   "version": "0.4.46"
   }
  ],
  "channel": "test",
@@ -963,6 +996,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2026-12-29T16:53:52Z",
- "serial": 18
+ "published": "2027-01-01T04:40:00Z",
+ "serial": 19
 }
