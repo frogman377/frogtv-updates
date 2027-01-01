@@ -719,6 +719,12 @@
    "changes": [
     {
      "text": [
+      "The volume buttons work while the TV shows a computer or a game, and the volume bar shows over its picture. A keyboard's volume keys work too."
+     ],
+     "version": "0.3.26"
+    },
+    {
+     "text": [
       "On the page for adding a computer, the Copy button works in browsers with an ad blocker. The line to paste is new and shorter, and the page says what to do if nothing pastes."
      ],
      "version": "0.3.25"
@@ -746,20 +752,14 @@
       "When you choose which screen of a PC to show, the PC's windows move once and no longer jump back and forth. Run the PC's one line on that PC again to get this."
      ],
      "version": "0.3.21"
-    },
-    {
-     "text": [
-      "Hold Back for 1.5 seconds to leave Remote Desktop."
-     ],
-     "version": "0.3.20"
     }
    ],
-   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.25.zip",
+   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.26.zip",
    "id": "script.frogtv.remotedesktop",
    "install": false,
-   "sha256": "9985b1d2eb2e6239ff198d7dcbafb38018f657e7d8787cde43df6fd5cf4f5b22",
-   "size": 846043,
-   "version": "0.3.25"
+   "sha256": "97106fe0a30569ce99960559502a83ec53691d73ebf1ce4c219b7d8afac4aa13",
+   "size": 865262,
+   "version": "0.3.26"
   },
   {
    "android": true,
@@ -1173,6 +1173,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2027-01-01T04:07:45Z",
- "serial": 237
+ "published": "2027-01-01T05:27:56Z",
+ "serial": 238
 }
