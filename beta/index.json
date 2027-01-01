@@ -719,6 +719,12 @@
    "changes": [
     {
      "text": [
+      "When the TV shows one screen of a PC, maximized windows move there without opening on the wrong screen first, and windows no longer swell for a moment on a screen that is scaled to 150%."
+     ],
+     "version": "0.3.27"
+    },
+    {
+     "text": [
       "The volume buttons work while the TV shows a computer or a game, and the volume bar shows over its picture. A keyboard's volume keys work too."
      ],
      "version": "0.3.26"
@@ -746,20 +752,14 @@
       "When you show a computer, the TV asks where the sound should play. Choose the computer during a call, and its headphones and microphone stay as they are."
      ],
      "version": "0.3.22"
-    },
-    {
-     "text": [
-      "When you choose which screen of a PC to show, the PC's windows move once and no longer jump back and forth. Run the PC's one line on that PC again to get this."
-     ],
-     "version": "0.3.21"
     }
    ],
-   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.26.zip",
+   "file": "zips/script.frogtv.remotedesktop/script.frogtv.remotedesktop-0.3.27.zip",
    "id": "script.frogtv.remotedesktop",
    "install": false,
-   "sha256": "97106fe0a30569ce99960559502a83ec53691d73ebf1ce4c219b7d8afac4aa13",
-   "size": 865262,
-   "version": "0.3.26"
+   "sha256": "7dad4333a9cda24c76c493913d417d2cc0c860e7e485c9de43fedbe476883f31",
+   "size": 868328,
+   "version": "0.3.27"
   },
   {
    "android": true,
@@ -1173,6 +1173,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2027-01-01T06:19:30Z",
- "serial": 239
+ "published": "2027-01-01T07:04:58Z",
+ "serial": 240
 }
