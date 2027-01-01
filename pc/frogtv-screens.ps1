@@ -41,7 +41,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 #: The Remote Desktop version this file came with; the log says it, so that a log tells which helper wrote it.
-$HelperVersion = '0.3.23'
+$HelperVersion = '0.3.27'
 $Here = if ($PSScriptRoot) { $PSScriptRoot } else { Join-Path $env:ProgramData 'FrogTV' }
 $UserDir = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'FrogTV'
 if ($env:FROGTV_SCREENS_USER_DIR) { $UserDir = $env:FROGTV_SCREENS_USER_DIR }
@@ -320,6 +320,14 @@ namespace FrogTVScreens
         [DllImport("user32.dll")]
         static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
         [DllImport("user32.dll")]
+        static extern uint GetDpiForWindow(IntPtr hwnd);
+        [DllImport("user32.dll")]
+        static extern IntPtr GetWindowDpiAwarenessContext(IntPtr hwnd);
+        [DllImport("user32.dll")]
+        static extern int GetAwarenessFromDpiAwarenessContext(IntPtr context);
+        [DllImport("shcore.dll")]
+        static extern int GetDpiForMonitor(IntPtr monitor, int kind, out uint dpiX, out uint dpiY);
+        [DllImport("user32.dll")]
         static extern bool SetProcessDPIAware();
         [DllImport("kernel32.dll")]
         static extern ulong GetTickCount64();
@@ -353,6 +361,8 @@ namespace FrogTVScreens
         public const int MaxAsks = 9;         // how often one window is asked over to the shown screen
         public static int AskAgain = 2000;    // milliseconds of quiet before a maximised window is asked a second time (see Due)
         public static int CalmFor = 2000;     // milliseconds without a change of the screens or taskbars that count as calm
+        const int DownWait = 2000;            // milliseconds a window that is being put down may stand where it stood (see Due)
+        const int ScaleWait = 1500;           // milliseconds a program gets to adapt a window to its screen's scaling (see Due)
         const int PATH_BYTES = 72;            // sizeof(DISPLAYCONFIG_PATH_INFO)
         const int MODE_BYTES = 64;            // sizeof(DISPLAYCONFIG_MODE_INFO)
         const int MODE_ID = 4;                //   .id
@@ -421,6 +431,7 @@ namespace FrogTVScreens
             public RECT Work;
             public string Gdi = "";
             public bool Primary;
+            public int Dpi;               // its scaling: 96 is 100%, 144 is 150%; 0 when Windows does not say
         }
 
         //: Coordinates in real pixels, whatever the scaling of each screen.
@@ -747,7 +758,51 @@ namespace FrogTVScreens
             monitor.Work = info.rcWork;
             monitor.Gdi = info.szDevice ?? "";
             monitor.Primary = (info.dwFlags & MONITORINFOF_PRIMARY) != 0;
+            monitor.Dpi = DpiOf(handle);
             return monitor;
+        }
+
+        static bool noScaling;            // this Windows has no calls that tell a screen's or a window's scaling
+
+        static int DpiOf(IntPtr monitor)
+        {
+            if (noScaling) return 0;
+            try
+            {
+                uint x, y;
+                return GetDpiForMonitor(monitor, 0, out x, out y) == 0 ? (int)x : 0;
+            }
+            catch (Exception) { noScaling = true; }
+            return 0;
+        }
+
+        //: How many times bigger its program will make this window once it stands on that screen. A program
+        //: that follows the scaling of each screen resizes its window for the new screen some time after the
+        //: window has arrived: on a real PC with one screen at 150% every window that came back to it stood
+        //: there one and a half times too big for up to a second (1 Jan 2027). 1 when it will not, or when
+        //: Windows does not say.
+        static double Growth(IntPtr hwnd, MonitorData to)
+        {
+            if (noScaling || to == null || to.Dpi <= 0) return 1;
+            try
+            {
+                if (GetAwarenessFromDpiAwarenessContext(GetWindowDpiAwarenessContext(hwnd)) != 2) return 1;
+                uint dpi = GetDpiForWindow(hwnd);
+                if (dpi == 0 || dpi == (uint)to.Dpi) return 1;
+                double growth = (double)to.Dpi / dpi;
+                return growth < 0.4 || growth > 2.5 ? 1 : growth;
+            }
+            catch (Exception) { noScaling = true; }
+            return 1;
+        }
+
+        //: The same corner, the size that many times smaller.
+        static RECT Shrunk(RECT rect, double by)
+        {
+            RECT shrunk = rect;
+            shrunk.Right = rect.Left + (int)Math.Round((rect.Right - rect.Left) / by);
+            shrunk.Bottom = rect.Top + (int)Math.Round((rect.Bottom - rect.Top) / by);
+            return shrunk;
         }
 
         //: Window placements count from the main screen's work area, not from its corner.
@@ -969,12 +1024,10 @@ namespace FrogTVScreens
 
         //: The requests below are left with the window's program, which carries them out when it gets to
         //: it: the helper never waits for a program that is busy or stuck.
-        static bool Place(IntPtr hwnd, WINDOWPLACEMENT placement, bool maximise)
+        static bool Place(IntPtr hwnd, WINDOWPLACEMENT placement)
         {
             placement.flags = (placement.flags & WPF_RESTORETOMAXIMIZED) | WPF_ASYNCWINDOWPLACEMENT;
-            bool done = Answered(SetWindowPlacement(hwnd, ref placement));
-            if (maximise && done) ShowWindowAsync(hwnd, SW_MAXIMIZE);
-            return done;
+            return Answered(SetWindowPlacement(hwnd, ref placement));
         }
 
         static bool PlaceAt(IntPtr hwnd, RECT goal)
@@ -1003,6 +1056,8 @@ namespace FrogTVScreens
                    Math.Abs(a.Right - b.Right) <= 2 && Math.Abs(a.Bottom - b.Bottom) <= 2;
         }
 
+        static bool SameScreen(string a, string b) { return string.Equals(a, b, StringComparison.OrdinalIgnoreCase); }
+
         static MonitorData Named(List<MonitorData> monitors, string gdi)
         {
             foreach (MonitorData monitor in monitors)
@@ -1010,7 +1065,22 @@ namespace FrogTVScreens
             return null;
         }
 
-        //: Ask a window over to that screen. False when Windows refused.
+        //: A maximised window goes to another screen in steps, and each step is asked for only when the
+        //: window shows that the one before has been carried out: it is put down with its normal place on
+        //: the new screen (step 1), moved there if that is not where it came down (2), and maximised there
+        //: (3). Until 0.3.23 the helper asked for "put down over there" and "maximise" in one go. On a real
+        //: PC (1 Jan 2027) Windows, still busy with its own tidying after the change of the screens, put its
+        //: own idea of the normal place back between the request and the program's getting to it: Excel, a
+        //: browser and an editor came down on the screen they were on and were maximised there again, and
+        //: the helper saw no reason to ask again for seconds.
+        static int Step(int wanted, Win now, bool there)
+        {
+            if (wanted != 2) return 0;
+            if (now.State != 0) return 1;
+            return there ? 3 : 2;
+        }
+
+        //: Ask a window over to that screen: the step that is due for it now. False when Windows refused.
         static bool MoveTo(Win win, MonitorData target, List<MonitorData> monitors, POINT origin)
         {
             IntPtr hwnd = new IntPtr(win.Handle);
@@ -1020,9 +1090,8 @@ namespace FrogTVScreens
             GetWindowPlacement(hwnd, ref placement);
             RECT normal = Shift(placement.rcNormalPosition, origin.X, origin.Y);
             placement.rcNormalPosition = Shift(Fit(normal, source.Work, target.Work), -origin.X, -origin.Y);
-            // A maximised window is first put down, not maximised, on the new screen and then maximised there.
             placement.showCmd = win.State == 1 ? SW_SHOWMINNOACTIVE : SW_SHOWNOACTIVATE;
-            return Place(hwnd, placement, win.State == 2);
+            return Place(hwnd, placement);
         }
 
         static Dictionary<uint, string> programs = new Dictionary<uint, string>();
@@ -1086,9 +1155,14 @@ namespace FrogTVScreens
             public bool Pulled;           // it had come, was pulled away again and has not been asked since
             public int Pulls;             // how often that has happened
             public long PulledTick;       // when it last did
-            public bool Sized;            // its normal place has been put right after it was maximised again
+            public int Sized;             // how often its normal place has been put right after it was maximised again
             public bool Told;             // the log has been told that this window does not come
             public bool Person;           // the person is moving it: it is left alone
+            public RECT Rect;             // where it was when it was asked last
+            public int Step;              // which step of a maximised window's way that was (see Step), 0: none
+            public bool Max;              // it was maximised when it was asked over, and is to be again over there
+            public bool Scaled;           // it was asked to a size that its program is to make bigger or smaller,
+            public RECT Wanted;           //   and to this place
         }
 
         static Dictionary<string, Ask> asks = new Dictionary<string, Ask>();
@@ -1117,7 +1191,9 @@ namespace FrogTVScreens
             ask.Pulled = false;
             ask.There = false;
             ask.SeenState = now.State;
-            ask.SeenRect = Where(now);
+            ask.SeenRect = ask.Rect = Where(now);
+            ask.Step = 0;
+            ask.Scaled = false;
         }
 
         static void Arrived(Ask ask)
@@ -1153,12 +1229,29 @@ namespace FrogTVScreens
         //: One that had come and was pulled away is asked at once the first time. When that happens again,
         //: or when FancyZones keeps it in a zone, whatever pulls it does so whenever a taskbar comes or
         //: goes: then it is asked when the screens have been calm for two seconds.
-        static bool Due(IntPtr hwnd, Ask ask, Win now, bool maximised, bool nearly)
+        //: "step": the step of a maximised window's way that is due now (see Step). The next step is asked
+        //: for as soon as the window shows that the one before is done. A window that is being put down is
+        //: for a moment no longer maximised and still stands where it stood, for up to 1.3 s on a real PC:
+        //: that is not yet the step done.
+        //: A window that was asked to a size its program is to adapt to the screen's scaling (see Growth)
+        //: is given a second and a half to do so before its size is put right.
+        static bool Due(IntPtr hwnd, Ask ask, Win now, bool maximised, bool nearly, int step)
         {
             if (ask.Times == 0) return true;
             long clock = Clock();
+            long moved = Math.Max(ask.Changed, ask.Tick);
+            if (ask.Step >= 1 && step > ask.Step)
+                return !(ask.Step == 1 && Same(Where(now), ask.Rect) && clock - moved < DownWait);
             if (ask.Pulled)
                 return (ask.Pulls == 1 && !InZone(hwnd)) || clock - screensChanged >= CalmFor || clock - ask.PulledTick >= 3L * CalmFor;
+            if (nearly && ask.Scaled && SameSize(Where(now), ask.Wanted))
+            {
+                // Windows' own file manager is busy with the taskbars after a switch, and adapts its windows only
+                // when it is done with them (5.6 s after the move on a real PC, 1.9 s after the last taskbar).
+                if (string.Equals(NameOf(hwnd), "explorer", StringComparison.OrdinalIgnoreCase))
+                    return clock - moved >= 6L * CalmFor || (clock - moved >= ScaleWait && clock - screensChanged >= 3L * CalmFor / 2);
+                return clock - moved >= ScaleWait;
+            }
             if (nearly && ask.Changed >= ask.Tick) return clock - ask.Changed >= 200;
             long last;
             if (!progress.TryGetValue(ThreadOf(hwnd), out last) || last < ask.Tick) last = ask.Tick;
@@ -1197,7 +1290,7 @@ namespace FrogTVScreens
 
         //: True when this window, which is not in its place, is not to be asked in this look. "settling":
         //: one that leaves its place now does not do so because the person wants it.
-        static bool NotNow(IntPtr hwnd, Ask ask, Win now, bool settling, bool maximised, bool nearly)
+        static bool NotNow(IntPtr hwnd, Ask ask, Win now, bool settling, bool maximised, bool nearly, int step)
         {
             if (handsOn && (ask.There || ask.Pulled)) ask.Person = true;
             if (ask.There && ask.Times > 0 && settling)
@@ -1207,7 +1300,25 @@ namespace FrogTVScreens
                 ask.PulledTick = Clock();
             }
             ask.There = false;
-            return ask.Person || !Due(hwnd, ask, now, maximised, nearly);
+            return ask.Person || !Due(hwnd, ask, now, maximised, nearly, step);
+        }
+
+        static bool SameSize(RECT a, RECT b)
+        {
+            return Math.Abs((a.Right - a.Left) - (b.Right - b.Left)) <= 2 && Math.Abs((a.Bottom - a.Top) - (b.Bottom - b.Top)) <= 2;
+        }
+
+        //: A window that was maximised, has been put down and stands on the screen it was asked to: it is
+        //: maximised there (step 3). True when it has still to be maximised: asked now, or already.
+        static bool Rise(IntPtr hwnd, Ask ask, Win now, List<IntPtr> raised)
+        {
+            if (!ask.Max || now.State != 0 || ask.Person || ask.Times >= MaxAsks) return false;
+            if (!Due(hwnd, ask, now, true, false, 3)) return true;
+            if (!Answered(ShowWindowAsync(hwnd, SW_MAXIMIZE))) return false;
+            Asked(ask, now);
+            ask.Step = 3;
+            raised.Add(hwnd);
+            return true;
         }
 
         //: The state above in a form that another helper can take over: end and begin pass it on to the
@@ -1226,7 +1337,9 @@ namespace FrogTVScreens
                 notes.Add(string.Join(",", new string[] { item.Key, ask.Times.ToString(), ask.Tick.ToString(), ask.State.ToString(),
                     ask.SeenState.ToString(), ask.SeenRect.Left.ToString(), ask.SeenRect.Top.ToString(),
                     ask.SeenRect.Right.ToString(), ask.SeenRect.Bottom.ToString(), ask.Open ? "1" : "0", ask.Pulls.ToString(),
-                    ask.Told ? "1" : "0" }));
+                    ask.Told ? "1" : "0", ask.Step.ToString(), ask.Max ? "1" : "0", ask.Rect.Left.ToString(), ask.Rect.Top.ToString(),
+                    ask.Rect.Right.ToString(), ask.Rect.Bottom.ToString(), ask.Sized.ToString(), ask.Scaled ? "1" : "0",
+                    ask.Wanted.Left.ToString(), ask.Wanted.Top.ToString(), ask.Wanted.Right.ToString(), ask.Wanted.Bottom.ToString() }));
             }
             return notes.ToArray();
         }
@@ -1241,7 +1354,7 @@ namespace FrogTVScreens
                 if (parts[0] == "switched") switched = long.Parse(parts[1]);
                 if (parts[0] == "before")
                     before[long.Parse(parts[1])] = Rect(int.Parse(parts[2]), int.Parse(parts[3]), int.Parse(parts[4]), int.Parse(parts[5]));
-                if (parts.Length != 12) continue;
+                if (parts.Length != 24) continue;
                 Ask ask = new Ask();
                 ask.Times = int.Parse(parts[1]);
                 ask.Tick = long.Parse(parts[2]);
@@ -1252,6 +1365,12 @@ namespace FrogTVScreens
                 ask.There = ask.Seen = !ask.Open;
                 ask.Pulls = int.Parse(parts[10]);
                 ask.Told = parts[11] == "1";
+                ask.Step = int.Parse(parts[12]);
+                ask.Max = parts[13] == "1";
+                ask.Rect = Rect(int.Parse(parts[14]), int.Parse(parts[15]), int.Parse(parts[16]), int.Parse(parts[17]));
+                ask.Sized = int.Parse(parts[18]);
+                ask.Scaled = parts[19] == "1";
+                ask.Wanted = Rect(int.Parse(parts[20]), int.Parse(parts[21]), int.Parse(parts[22]), int.Parse(parts[23]));
                 asks[parts[0]] = ask;
             }
         }
@@ -1271,7 +1390,9 @@ namespace FrogTVScreens
                 try { done = MoveTo(windows[i], target, monitors, origin); } catch (Exception) { continue; }
                 if (done)
                 {
+                    if (windows[i].State == 2) ask.Max = true;
                     Asked(ask, windows[i]);
+                    ask.Step = Step(ask.Max ? 2 : 0, windows[i], false);
                     if (windows[i].State != 0) raised.Add(hwnd);
                     if (!again) moves.Moved++;
                     names.Add(NameOf(hwnd));
@@ -1299,9 +1420,15 @@ namespace FrogTVScreens
             List<IntPtr> order = null;
             MonitorData target = null;
             long until = Clock() + milliseconds;
+            List<long> slow = new List<long>();   // the windows that were not there yet when the time was up
+            bool over = false;
             while (true)
             {
-                bool last = Clock() >= until;
+                bool last = Clock() >= until || (ready.Length > 0 && System.IO.File.Exists(ready));
+                // After that only a maximised window between two steps of its way is still seen to (Stepping).
+                bool overtime = over;
+                over = last;
+                if (!overtime) slow.Clear();
                 List<MonitorData> monitors = Monitors();
                 target = Named(monitors, gdi);
                 if (target == null)
@@ -1320,6 +1447,7 @@ namespace FrogTVScreens
                 moves.Away = moves.Waiting = 0;
                 NewLook(monitors);
                 List<Win> due = new List<Win>();
+                List<IntPtr> raised = new List<IntPtr>();
                 foreach (IntPtr hwnd in now)
                 {
                     Win win = null;
@@ -1333,20 +1461,40 @@ namespace FrogTVScreens
                         moves.Away++;
                         continue;
                     }
-                    if (string.Equals(win.Monitor, target.Gdi, StringComparison.OrdinalIgnoreCase))
+                    if (SameScreen(win.Monitor, target.Gdi))
                     {
+                        if (Rise(hwnd, ask, win, raised))
+                        {
+                            moves.Away++;
+                            busy.Add(NameOf(hwnd));
+                            continue;
+                        }
+                        if (win.State != 0) ask.Max = false;
                         Arrived(ask);
                         continue;
                     }
-                    bool notNow = NotNow(hwnd, ask, win, true, false, false);
+                    if (overtime && ask.Step == 0)
+                    {
+                        if (ask.Times >= MaxAsks || ask.Person) continue;
+                        moves.Away++;
+                        if (slow.Contains(hwnd.ToInt64())) busy.Add(NameOf(hwnd));
+                        continue;
+                    }
+                    bool notNow = NotNow(hwnd, ask, win, true, false, false, Step(ask.Max || win.State == 2 ? 2 : 0, win, false));
                     if (ask.Times >= MaxAsks || ask.Person) continue;
                     moves.Away++;
-                    if (ask.Times > 0) busy.Add(NameOf(hwnd));
+                    if (ask.Times > 0)
+                    {
+                        busy.Add(NameOf(hwnd));
+                        if (!overtime) slow.Add(hwnd.ToInt64());
+                    }
                     if (!notNow) due.Add(win);
                 }
+                Restack(order, raised);
                 AskOver(due, target, monitors, origin, order, moves, names, refused);
-                if (moves.Away == 0 || last || (ready.Length > 0 && System.IO.File.Exists(ready))) break;
-                Thread.Sleep(LookPause);
+                bool stepping = Stepping();
+                if (moves.Away == 0 || (last && !stepping)) break;
+                Thread.Sleep(stepping ? StepPause : LookPause);
             }
             moves.Names = names.ToArray();
             moves.Busy = busy.ToArray();
@@ -1355,6 +1503,20 @@ namespace FrogTVScreens
         }
 
         const int LookPause = 100;            // milliseconds between two looks of Gather and PutBack
+        const int StepPause = 15;             //   and while a maximised window is between two steps of its way
+        const int StepWatch = 400;            // milliseconds a step is watched that closely,
+        const int StepLast = 60;              //   the last one, after which nothing more is to be asked
+
+        //: True while a maximised window is between two steps of its way (see Step) and the last one was
+        //: asked for a moment ago: the next look comes sooner then, so that a window whose program is quick
+        //: is not seen put down for longer than a picture or two.
+        public static bool Stepping()
+        {
+            long clock = Clock();
+            foreach (Ask ask in asks.Values)
+                if (ask.Step >= 1 && ask.Open && clock - ask.Tick < (ask.Step == 3 ? StepLast : StepWatch)) return true;
+            return false;
+        }
 
         //: The app windows that are not on this screen and can be asked over now. While things settle after
         //: the switch that is every such window: Windows and some programs put windows back for a moment.
@@ -1368,7 +1530,9 @@ namespace FrogTVScreens
             NewLook(monitors);
             POINT origin = WorkspaceOrigin(monitors);
             List<long> strays = new List<long>();
-            foreach (IntPtr hwnd in AppWindows())
+            List<IntPtr> order = AppWindows();
+            List<IntPtr> raised = new List<IntPtr>();
+            foreach (IntPtr hwnd in order)
             {
                 Win win = null;
                 try { win = Read(hwnd, origin); } catch (Exception) { }
@@ -1376,8 +1540,10 @@ namespace FrogTVScreens
                 Ask ask = AskOf(hwnd);
                 Watch(hwnd, ask, win);
                 if (Untouched(win)) continue;
-                if (string.Equals(win.Monitor, gdi, StringComparison.OrdinalIgnoreCase))
+                if (SameScreen(win.Monitor, gdi))
                 {
+                    if (Rise(hwnd, ask, win, raised)) continue;
+                    if (win.State != 0) ask.Max = false;
                     Arrived(ask);
                     continue;
                 }
@@ -1387,10 +1553,11 @@ namespace FrogTVScreens
                     ask.Told = true;
                     continue;
                 }
-                if (NotNow(hwnd, ask, win, settling, false, false)) continue;
+                if (NotNow(hwnd, ask, win, settling, false, false, Step(ask.Max || win.State == 2 ? 2 : 0, win, false))) continue;
                 if (!settling && ask.Seen && !ask.Pulled && !ask.Open) continue;   // still on its way from when things settled
                 strays.Add(win.Handle);
             }
+            Restack(order, raised);
             return strays.ToArray();
         }
 
@@ -1542,17 +1709,40 @@ namespace FrogTVScreens
             return (int)process == saved.ProcessId && ClassOf(hwnd) == saved.ClassName;
         }
 
+        //: What Return has just asked for, for the window's Ask: a size that the window's program is to
+        //: adapt to the screen's scaling, and where.
+        static bool scaled;
+        static RECT wanted;
+
         //: Ask a window ("now": as it is) back to exactly how it was, with no more than that takes: a window
-        //: that is put down and maximised once more is seen to jump. False when Windows refused.
+        //: that is put down and maximised once more is seen to jump. For one that was maximised it is the
+        //: step that is due now (see Step). A window that goes to a screen with another scaling is asked to
+        //: the size that its program will turn into the right one (see Growth), so that it does not stand
+        //: there too big first. False when Windows refused.
         static bool Return(Win saved, Win now, List<MonitorData> monitors, POINT origin)
         {
             IntPtr hwnd = new IntPtr(saved.Handle);
             POINT moved = Moved(saved, monitors);
             RECT normal = NormalNow(saved, moved, origin);
+            bool there = SameScreen(now.Monitor, saved.Monitor);
+            scaled = false;
+            if (saved.State == 2 && now.State == 0 && there) return Answered(ShowWindowAsync(hwnd, SW_MAXIMIZE));
             bool ready = now.State == 0 && Same(Normal(now), normal);   // its normal place is right already
             if (ready && saved.State == 0) return PlaceAt(hwnd, Shift(Where(saved), moved.X, moved.Y));
-            if (ready && saved.State == 2 && string.Equals(now.Monitor, saved.Monitor, StringComparison.OrdinalIgnoreCase))
-                return Answered(ShowWindowAsync(hwnd, SW_MAXIMIZE));
+            RECT goal = normal;
+            MonitorData home = Named(monitors, saved.Monitor);
+            double growth = saved.State == 1 || there || saved.Snapped ? 1 : Growth(hwnd, home);
+            if (growth != 1)
+            {
+                RECT shrunk = Shift(Shrunk(normal, growth), origin.X, origin.Y);
+                if (MonitorFromRect(ref shrunk, MONITOR_DEFAULTTONEAREST) == home.Handle)   // else it would not arrive
+                {
+                    goal = Shrunk(normal, growth);
+                    scaled = true;
+                    wanted = shrunk;
+                }
+            }
+            if (saved.State == 2 && now.State == 0) return PlaceAt(hwnd, Shift(goal, origin.X, origin.Y));
             WINDOWPLACEMENT placement = NewPlacement();
             placement.flags = saved.Flags;
             placement.showCmd = saved.State == 1 ? SW_SHOWMINNOACTIVE : SW_SHOWNOACTIVATE;
@@ -1560,8 +1750,8 @@ namespace FrogTVScreens
             placement.ptMinPosition.Y = saved.MinY;
             placement.ptMaxPosition.X = saved.MaxX;
             placement.ptMaxPosition.Y = saved.MaxY;
-            placement.rcNormalPosition = normal;
-            bool done = Place(hwnd, placement, saved.State == 2);
+            placement.rcNormalPosition = goal;
+            bool done = Place(hwnd, placement);
             if (done && saved.Snapped) PlaceAt(hwnd, Shift(Where(saved), moved.X, moved.Y));
             return done;
         }
@@ -1581,20 +1771,22 @@ namespace FrogTVScreens
             placement.ptMaxPosition.X = saved.MaxX;
             placement.ptMaxPosition.Y = saved.MaxY;
             placement.rcNormalPosition = normal;
-            return Place(new IntPtr(saved.Handle), placement, false);
+            return Place(new IntPtr(saved.Handle), placement);
         }
 
         //: True when the window is where it was noted: same state, same screen, same place on that screen.
         //: "Exactly" also asks for its normal place, which shows only when it is no longer minimised,
-        //: maximised or snapped.
+        //: maximised or snapped. A minimised window's screen is the one its normal place is on: on a real
+        //: PC Windows put its own idea of that place back a second after the helper's, and the window would
+        //: have opened on another screen than before (1 Jan 2027).
         static bool At(Win saved, Win now, List<MonitorData> monitors, POINT origin, bool exactly)
         {
             if (now.State != saved.State) return false;
             POINT moved = Moved(saved, monitors);
             if (exactly && !Same(Normal(now), NormalNow(saved, moved, origin))) return false;
-            if (saved.State == 1 || saved.Monitor.Length == 0 || now.Monitor.Length == 0) return true;
-            if (!string.Equals(now.Monitor, saved.Monitor, StringComparison.OrdinalIgnoreCase)) return false;
-            return saved.State == 2 || saved.MonitorX == int.MinValue || Same(Where(now), Shift(Where(saved), moved.X, moved.Y));
+            if (saved.Monitor.Length == 0 || now.Monitor.Length == 0) return true;
+            if (!SameScreen(now.Monitor, saved.Monitor)) return false;
+            return saved.State != 0 || saved.MonitorX == int.MinValue || Same(Where(now), Shift(Where(saved), moved.X, moved.Y));
         }
 
         //: Put windows back as they were noted ("saved": the one on top first), and look again until all of
@@ -1615,9 +1807,14 @@ namespace FrogTVScreens
             foreach (Win win in saved) order.Add(new IntPtr(win.Handle));
             bool stacked = !first;
             long until = Clock() + milliseconds;
+            List<long> slow = new List<long>();   // as in Gather
+            bool over = false;
             while (true)
             {
                 bool last = Clock() >= until;
+                bool overtime = over;
+                over = last;
+                if (!overtime) slow.Clear();
                 List<MonitorData> monitors = Monitors();
                 POINT origin = WorkspaceOrigin(monitors);
                 List<IntPtr> stack = new List<IntPtr>();
@@ -1648,28 +1845,45 @@ namespace FrogTVScreens
                         {
                             Arrived(ask);
                             if (!stacked) stack.Add(order[i]);
-                            if (saved[i].State == 2 && ask.Times > 0 && !ask.Sized && Clock() - ask.Changed >= 500)
+                            // Once half a second after it was maximised, and once more when the screens have come
+                            // to rest: Windows may give it its own idea of that place again until then.
+                            if (saved[i].State == 2 && ask.Times > 0 && ask.Sized < 2 && Clock() - ask.Changed >= 500 &&
+                                (ask.Sized == 0 || Clock() - screensChanged >= CalmFor) && PutNormal(saved[i], now, monitors, origin))
                             {
-                                ask.Sized = true;
-                                if (PutNormal(saved[i], now, monitors, origin)) stack.Add(order[i]);
+                                ask.Sized++;
+                                stack.Add(order[i]);
                             }
                             continue;
                         }
+                        if (overtime && ask.Step == 0 && !ask.Person)
+                        {
+                            moves.Away++;
+                            if (slow.Contains(saved[i].Handle)) busy.Add(NameOf(order[i]));
+                            continue;
+                        }
+                        int step = Step(saved[i].State, now, SameScreen(now.Monitor, saved[i].Monitor));
                         bool notNow = NotNow(order[i], ask, now, true, saved[i].State == 2, now.State == saved[i].State &&
-                                             string.Equals(now.Monitor, saved[i].Monitor, StringComparison.OrdinalIgnoreCase));
+                                             SameScreen(now.Monitor, saved[i].Monitor), step);
                         if (ask.Person)
                         {
                             byHand.Add(NameOf(order[i]));
                             continue;
                         }
                         moves.Away++;
-                        if (ask.Times > 0) busy.Add(NameOf(order[i]));
+                        if (ask.Times > 0)
+                        {
+                            busy.Add(NameOf(order[i]));
+                            if (!overtime) slow.Add(saved[i].Handle);
+                        }
                         if (notNow || ask.Times >= MaxAsks) continue;
                         string where = Whereabouts(saved[i], now, monitors);
                         if (Return(saved[i], now, monitors, origin))
                         {
                             if (first && ask.Times > 0) moves.Moved--;   // counted already
                             Asked(ask, now);
+                            ask.Step = step;
+                            ask.Scaled = scaled;
+                            ask.Wanted = wanted;
                             stack.Add(order[i]);
                             moves.Moved++;
                             names.Add(where);
@@ -1685,8 +1899,9 @@ namespace FrogTVScreens
                 }
                 Restack(order, stack);
                 stacked = true;
-                if (moves.Away == 0 || last) break;
-                Thread.Sleep(LookPause);
+                bool stepping = Stepping();
+                if (moves.Away == 0 || (last && !stepping)) break;
+                Thread.Sleep(stepping ? StepPause : LookPause);
             }
             moves.Names = names.ToArray();
             moves.Busy = busy.ToArray();
@@ -2218,6 +2433,17 @@ function Invoke-Gather {
 # the switch, later only windows that opened on another screen. Each is noted first, as it is, so that
 # the end of the stream can put it back.
 function Invoke-Follow([bool]$Settling) {
+    Invoke-FollowOnce $Settling
+    # A maximised window that has just been put down is looked at again at once, so that it is not seen
+    # like that for long.
+    $watch = [Diagnostics.Stopwatch]::StartNew()
+    while ([FrogTVScreens.Screens]::Stepping() -and $watch.ElapsedMilliseconds -lt 1500) {
+        Start-Sleep -Milliseconds 20
+        Invoke-FollowOnce $Settling
+    }
+}
+
+function Invoke-FollowOnce([bool]$Settling) {
     # Which screen is shown is asked for again whenever the listener checks its stream (Invoke-Listen).
     if (-not $script:Shown) { $script:Shown = [string][FrogTVScreens.Screens]::PrimaryGdi() }
     $main = $script:Shown
@@ -2263,7 +2489,8 @@ function Invoke-Settle {
     $away = 0          # when a window was last seen out of its place
     $wait = 100
     do {
-        Start-Sleep -Milliseconds $wait
+        # Sooner while a maximised window is between two steps of its way back.
+        Start-Sleep -Milliseconds $(if ([FrogTVScreens.Screens]::Stepping()) { 20 } else { $wait })
         $wait = $AfterEvery
         $at = $clock.ElapsedMilliseconds
         $last = $at -ge $AfterLongest
