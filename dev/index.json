@@ -517,6 +517,12 @@
    "changes": [
     {
      "text": [
+      "The Bluetooth help page says how to restart Bluetooth."
+     ],
+     "version": "0.1.23"
+    },
+    {
+     "text": [
       "What's new tells about the volume for every app."
      ],
      "version": "0.1.22"
@@ -544,20 +550,14 @@
       "On Android boxes such as the SHIELD: Help and What's new are here too, with answers that fit the box."
      ],
      "version": "0.1.18"
-    },
-    {
-     "text": [
-      "Help and What's new tell you what to do when a video keeps stopping to load."
-     ],
-     "version": "0.1.17"
     }
    ],
-   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.22.zip",
+   "file": "zips/script.frogtv.help/script.frogtv.help-0.1.23.zip",
    "id": "script.frogtv.help",
    "install": true,
-   "sha256": "460f4bcf3f207c5257086d5213baadde5d195da95860d212cecb910f9d09819b",
-   "size": 348713,
-   "version": "0.1.22"
+   "sha256": "434ab161d2d118c03ff5b30b229d9251a977062b9a5834f33ba332185871dd12",
+   "size": 348733,
+   "version": "0.1.23"
   },
   {
    "changes": [
@@ -894,6 +894,12 @@
    "changes": [
     {
      "text": [
+      "Bluetooth keyboards, mice and remotes keep working after the box wakes from a long sleep. New on the Bluetooth page: Restart Bluetooth, for a device that stopped responding."
+     ],
+     "version": "0.2.41"
+    },
+    {
+     "text": [
       "Each app can have its own volume, and the box sets it automatically while that app plays. YouTube, Twitch and Kick start a little lower. Menu sounds get softer the higher the sound system is turned up."
      ],
      "version": "0.2.40"
@@ -921,20 +927,14 @@
       "If the Wi-Fi looks connected but nothing gets through, the box now reconnects automatically."
      ],
      "version": "0.2.33"
-    },
-    {
-     "text": [
-      "On Android boxes such as the SHIELD: a stuck FrogTV app can be restarted from the home screen."
-     ],
-     "version": "0.2.32"
     }
    ],
-   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.40.zip",
+   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.41.zip",
    "id": "script.frogtv.setup",
    "install": true,
-   "sha256": "da524950c1f5ac668432083791c00e3798803a3bd5bff1018935503af16306f0",
-   "size": 263801,
-   "version": "0.2.40"
+   "sha256": "66368c2761dee9acebcd0abf110ffe88956fb1df3c92b9c393851e44238f5919",
+   "size": 268940,
+   "version": "0.2.41"
   },
   {
    "android": true,
@@ -1243,6 +1243,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2027-01-01T14:19:40Z",
- "serial": 204
+ "published": "2027-01-01T22:55:42Z",
+ "serial": 205
 }
