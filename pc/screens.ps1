@@ -14,7 +14,7 @@
 # It talks only to this PC (localhost) and to the FrogTV box on your network.
 
 $ErrorActionPreference = 'Stop'
-$FrogTV = if ($env:FROGTV_URL) { $env:FROGTV_URL } else { 'https://raw.githubusercontent.com/frogman377/frogtv-updates/af91ca907e73327334a7f91e3d5e6cae3a1ef9b8/pc' }
+$FrogTV = if ($env:FROGTV_URL) { $env:FROGTV_URL } else { 'https://raw.githubusercontent.com/frogman377/frogtv-updates/26229965c84fdbf620ab8c05d844b25851363a92/pc' }
 $Only = if ($env:FROGTV_ONLY) { $env:FROGTV_ONLY } else { 'screens' }
 if ($Only -notmatch '^[a-z]+$') { $Only = '' }
 $Sunshine = if ($env:SUNSHINE_URL) { $env:SUNSHINE_URL } else { 'https://localhost:47990' }
