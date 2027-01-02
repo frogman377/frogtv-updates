@@ -673,6 +673,12 @@
    "changes": [
     {
      "text": [
+      "The volume bar for a receiver or sound bar is ready about two seconds after FrogTV starts again, for example after Remote Desktop. Before, a volume press in the first 25 seconds showed nothing."
+     ],
+     "version": "0.1.26"
+    },
+    {
+     "text": [
       "Tells the rest of FrogTV how far a sound system on HDMI is turned up, so the menu sounds can get softer as it goes up."
      ],
      "version": "0.1.25"
@@ -700,20 +706,14 @@
       "When the TV plays the sound instead of your sound system, the volume bar says so and tells you what to do."
      ],
      "version": "0.1.21"
-    },
-    {
-     "text": [
-      "The Menu, OK and Channel buttons work on more Bluetooth remotes."
-     ],
-     "version": "0.1.20"
     }
    ],
-   "file": "zips/script.frogtv.remote/script.frogtv.remote-0.1.25.zip",
+   "file": "zips/script.frogtv.remote/script.frogtv.remote-0.1.26.zip",
    "id": "script.frogtv.remote",
    "install": false,
-   "sha256": "8fdd5234930409ba87f08600b1c0f5892249be6bfa0f923f7a1a197a3975d08c",
-   "size": 140850,
-   "version": "0.1.25"
+   "sha256": "282a716b5fc823e0f1f2086234ebcc171068f2ce11903b72ce6c8daca2f84366",
+   "size": 142316,
+   "version": "0.1.26"
   },
   {
    "changes": [
@@ -1242,6 +1242,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2027-01-02T00:03:04Z",
- "serial": 206
+ "published": "2027-01-02T00:41:35Z",
+ "serial": 207
 }
