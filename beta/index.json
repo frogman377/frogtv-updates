@@ -673,6 +673,12 @@
    "changes": [
     {
      "text": [
+      "The volume bar for a receiver or sound bar also shows when you change the volume with the TV's remote, or with a universal remote set up as the TV's. The remote must point toward the FrogTV box too."
+     ],
+     "version": "0.1.27"
+    },
+    {
+     "text": [
       "The volume bar for a receiver or sound bar is ready about two seconds after FrogTV starts again, for example after Remote Desktop. Before, a volume press in the first 25 seconds showed nothing."
      ],
      "version": "0.1.26"
@@ -700,20 +706,14 @@
       "Clearer wording on every screen."
      ],
      "version": "0.1.22"
-    },
-    {
-     "text": [
-      "When the TV plays the sound instead of your sound system, the volume bar says so and tells you what to do."
-     ],
-     "version": "0.1.21"
     }
    ],
-   "file": "zips/script.frogtv.remote/script.frogtv.remote-0.1.26.zip",
+   "file": "zips/script.frogtv.remote/script.frogtv.remote-0.1.27.zip",
    "id": "script.frogtv.remote",
    "install": false,
-   "sha256": "282a716b5fc823e0f1f2086234ebcc171068f2ce11903b72ce6c8daca2f84366",
-   "size": 142316,
-   "version": "0.1.26"
+   "sha256": "1eca35303d24701715b8078a76a88d49a8767489e74d602c62957d4f0db0f2f3",
+   "size": 146019,
+   "version": "0.1.27"
   },
   {
    "changes": [
@@ -1172,6 +1172,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2027-01-02T00:41:35Z",
- "serial": 244
+ "published": "2027-01-02T01:18:30Z",
+ "serial": 245
 }
