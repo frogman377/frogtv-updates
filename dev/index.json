@@ -1109,6 +1109,12 @@
    "changes": [
     {
      "text": [
+      "The sound of the intro that plays when FrogTV starts is half as loud as before."
+     ],
+     "version": "0.4.50"
+    },
+    {
+     "text": [
       "Nothing looks different. Boxes that keep Android no longer write an error into their log each time the player's own home page passes by."
      ],
      "version": "0.4.49"
@@ -1136,20 +1142,14 @@
       "The arrows on the remote reach the view button on Frogflix's collection pages."
      ],
      "version": "0.4.45"
-    },
-    {
-     "text": [
-      "The screen between two videos now stays for as long as the next one needs to load."
-     ],
-     "version": "0.4.44"
     }
    ],
-   "file": "zips/skin.frogtv/skin.frogtv-0.4.49.zip",
+   "file": "zips/skin.frogtv/skin.frogtv-0.4.50.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "9d03594c1165f642eb6c5607ae1e0a20e7ee2c885490fc00eb21ac6d35b9e0b9",
-   "size": 6657039,
-   "version": "0.4.49"
+   "sha256": "da6d7ba7869410f87854b5b285db6d70ca52f43fc467e28fc421d3697b0ac88a",
+   "size": 6650006,
+   "version": "0.4.50"
   }
  ],
  "builds": [
@@ -1242,6 +1242,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2027-01-02T03:35:35Z",
- "serial": 209
+ "published": "2027-01-02T03:36:41Z",
+ "serial": 210
 }
