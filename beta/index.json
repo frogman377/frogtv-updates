@@ -847,6 +847,12 @@
    "changes": [
     {
      "text": [
+      "A row of results in Search no longer ends with a More tile that did nothing."
+     ],
+     "version": "0.1.18"
+    },
+    {
+     "text": [
       "Search finds App volume and Menu sounds."
      ],
      "version": "0.1.17"
@@ -874,21 +880,14 @@
       "Search finds the What's new page."
      ],
      "version": "0.1.13"
-    },
-    {
-     "text": [
-      "The colors follow the theme you choose in Settings, Appearance.",
-      "Search finds the Themes and colors page."
-     ],
-     "version": "0.1.12"
     }
    ],
-   "file": "zips/script.frogtv.search/script.frogtv.search-0.1.17.zip",
+   "file": "zips/script.frogtv.search/script.frogtv.search-0.1.18.zip",
    "id": "script.frogtv.search",
    "install": true,
-   "sha256": "0e591edf8325dec2e2711a1cab61671d1283a8d1f97a2e81786aa1a3413befc7",
-   "size": 54665,
-   "version": "0.1.17"
+   "sha256": "b662729d909c456a009c463e9668ff59a019d30d0910ddac9f5689acbb887846",
+   "size": 54674,
+   "version": "0.1.18"
   },
   {
    "changes": [
@@ -1110,6 +1109,12 @@
    "changes": [
     {
      "text": [
+      "The More tile at the end of a Frogflix row now opens the whole list: all top rated movies or shows, or all movies with the newest first."
+     ],
+     "version": "0.4.48"
+    },
+    {
+     "text": [
       "New page in Settings, under Apps: App volume. Turn down an app that is louder than the rest, or the menu sounds. While a video plays, the new Volume button in the player controls does the same."
      ],
      "version": "0.4.47"
@@ -1137,20 +1142,14 @@
       "On Android boxes such as the SHIELD: Settings has a Remotes card. It shows how to use your phone as a remote."
      ],
      "version": "0.4.42"
-    },
-    {
-     "text": [
-      "On Android boxes such as the SHIELD: with an older home screen app, the Kodi tile leads to FrogTV Settings. Press OK there."
-     ],
-     "version": "0.4.41"
     }
    ],
-   "file": "zips/skin.frogtv/skin.frogtv-0.4.47.zip",
+   "file": "zips/skin.frogtv/skin.frogtv-0.4.48.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "4873dbc68652fbb38d9e49fbf490b70ba4ea3804e53c5897c911b012529e159c",
-   "size": 6654680,
-   "version": "0.4.47"
+   "sha256": "4cf28b60651b1576d067a62d6a91a5125645018ac78565bbf4a7bbeeccc28a2f",
+   "size": 6656729,
+   "version": "0.4.48"
   }
  ],
  "channel": "beta",
@@ -1173,6 +1172,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2027-01-01T22:55:42Z",
- "serial": 242
+ "published": "2027-01-02T00:03:04Z",
+ "serial": 243
 }
