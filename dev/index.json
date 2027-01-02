@@ -893,6 +893,12 @@
    "changes": [
     {
      "text": [
+      "On boxes that keep Android, Back now closes the on-screen keyboard and holding Back deletes a letter, as on boxes with the FrogTV system. Before, Back didn't close the keyboard."
+     ],
+     "version": "0.2.42"
+    },
+    {
+     "text": [
       "Bluetooth keyboards, mice and remotes keep working after the box wakes from a long sleep. New on the Bluetooth page: Restart Bluetooth, for a device that stopped responding."
      ],
      "version": "0.2.41"
@@ -920,20 +926,14 @@
       "On Android TV boxes, Back while a movie loads now takes you home without freezing FrogTV."
      ],
      "version": "0.2.37"
-    },
-    {
-     "text": [
-      "If the Wi-Fi looks connected but nothing gets through, the box now reconnects automatically."
-     ],
-     "version": "0.2.33"
     }
    ],
-   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.41.zip",
+   "file": "zips/script.frogtv.setup/script.frogtv.setup-0.2.42.zip",
    "id": "script.frogtv.setup",
    "install": true,
-   "sha256": "66368c2761dee9acebcd0abf110ffe88956fb1df3c92b9c393851e44238f5919",
-   "size": 268940,
-   "version": "0.2.41"
+   "sha256": "2df8beaa4a5af113e014318d6c0088b7d8d86610c57726f1b65ed8f3d24341c2",
+   "size": 269146,
+   "version": "0.2.42"
   },
   {
    "android": true,
@@ -1109,6 +1109,12 @@
    "changes": [
     {
      "text": [
+      "Nothing looks different. Boxes that keep Android no longer write an error into their log each time the player's own home page passes by."
+     ],
+     "version": "0.4.49"
+    },
+    {
+     "text": [
       "The More tile at the end of a Frogflix row now opens the whole list: all top rated movies or shows, or all movies with the newest first."
      ],
      "version": "0.4.48"
@@ -1136,20 +1142,14 @@
       "The screen between two videos now stays for as long as the next one needs to load."
      ],
      "version": "0.4.44"
-    },
-    {
-     "text": [
-      "On Android boxes such as the SHIELD: Settings has a Remotes card. It shows how to use your phone as a remote."
-     ],
-     "version": "0.4.42"
     }
    ],
-   "file": "zips/skin.frogtv/skin.frogtv-0.4.48.zip",
+   "file": "zips/skin.frogtv/skin.frogtv-0.4.49.zip",
    "id": "skin.frogtv",
    "install": false,
-   "sha256": "4cf28b60651b1576d067a62d6a91a5125645018ac78565bbf4a7bbeeccc28a2f",
-   "size": 6656729,
-   "version": "0.4.48"
+   "sha256": "9d03594c1165f642eb6c5607ae1e0a20e7ee2c885490fc00eb21ac6d35b9e0b9",
+   "size": 6657039,
+   "version": "0.4.49"
   }
  ],
  "builds": [
@@ -1242,6 +1242,6 @@
    "version": "1.0.6"
   }
  ],
- "published": "2027-01-02T01:18:30Z",
- "serial": 208
+ "published": "2027-01-02T03:35:35Z",
+ "serial": 209
 }
