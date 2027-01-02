@@ -44,8 +44,10 @@
        until the box has installed the newer ones, untouched. "-Action updates" does only this, at any later time.
   What was switched off is written on the box (/data/local/tmp/frogtv-launcher-off.txt), so undo works from any PC.
 
-  "-Action test" checks a box that is set up, in 10 to 15 minutes, and changes nothing on it: it presses every tile
-  of the home screen the way a remote does, times what opens, takes a picture of each page and goes back; it opens
+  "-Action test" checks a box that is set up, in 10 to 15 minutes. It installs nothing and changes no setting: it
+  presses every tile of the home screen the way a remote does, times what opens, takes a picture of each page and
+  goes back (the tile of an app that Android put away to save space is named, not pressed: a press makes Google
+  Play download the app again); it opens
   FrogTV's other apps, plays a silent five-second video, and reads the box's numbers (start times, memory, Wi-Fi,
   free storage), FrogTV's versions against the update channel, and the logs for errors and crashes. The report is a
   folder next to this script (report.txt, report.json, pictures, logs) and the same as one zip.
@@ -1299,20 +1301,55 @@ function Get-UpdateList([string]$Folder) {
     return $null
 }
 
+function Compare-AddonVersion([string]$A, [string]$B) {
+    # -1, 0 or 1, the way Kodi orders add-on versions (Debian's rule): digits by their value, "~" before the end and
+    # before everything else, letters before other signs. So 1.2.1+matrix.4 is newer than 1.2.1, and 8.0.0~beta20 is
+    # older than 8.0.0.
+    $i = 0; $j = 0
+    while ($i -lt $A.Length -or $j -lt $B.Length) {
+        while (($i -lt $A.Length -and -not [char]::IsDigit($A[$i])) -or ($j -lt $B.Length -and -not [char]::IsDigit($B[$j]))) {
+            $oa = 0; $ob = 0
+            if ($i -lt $A.Length -and -not [char]::IsDigit($A[$i])) {
+                $c = $A[$i]; $i++
+                if ($c -eq [char]'~') { $oa = -1 } elseif ([char]::IsLetter($c)) { $oa = [int]$c } else { $oa = [int]$c + 256 }
+            }
+            if ($j -lt $B.Length -and -not [char]::IsDigit($B[$j])) {
+                $c = $B[$j]; $j++
+                if ($c -eq [char]'~') { $ob = -1 } elseif ([char]::IsLetter($c)) { $ob = [int]$c } else { $ob = [int]$c + 256 }
+            }
+            if ($oa -lt $ob) { return -1 }
+            if ($oa -gt $ob) { return 1 }
+        }
+        $na = ""; while ($i -lt $A.Length -and [char]::IsDigit($A[$i])) { $na += $A[$i]; $i++ }
+        $nb = ""; while ($j -lt $B.Length -and [char]::IsDigit($B[$j])) { $nb += $B[$j]; $j++ }
+        $na = $na.TrimStart("0"); $nb = $nb.TrimStart("0")
+        if ($na.Length -lt $nb.Length) { return -1 }
+        if ($na.Length -gt $nb.Length) { return 1 }
+        $c = [string]::CompareOrdinal($na, $nb)
+        if ($c -lt 0) { return -1 }
+        if ($c -gt 0) { return 1 }
+    }
+    return 0
+}
+
 function Get-Behind($List) {
-    # FrogTV's apps on the box whose version is not the list's, by id; $null when Kodi does not answer
+    # FrogTV's apps on the box that are older than the list's (Behind) or newer (Ahead), by id; $null when Kodi does
+    # not answer. Only an older one is something to wait for: the box never takes an older version from its channel,
+    # and Kodi's own add-on library raises a few shared parts by itself (on a real onn. the QR code part stood at
+    # 1.2.1+matrix.4 against the list's 1.2.1, and "not the same" had the update watch wait for nothing).
     $r = Invoke-Kodi "Addons.GetAddons" @{ properties = @("name", "version") } 10
     if (-not ($r -and $r.result.addons)) { return $null }
     $there = @{}
     foreach ($a in $r.result.addons) { $there[$a.addonid] = $a }
-    $behind = @{}
+    $behind = @{}; $ahead = @{}
     foreach ($entry in $List.addons) {
         $a = $there[$entry.id]
-        # (FrogTV Updates itself never goes back to an older version)
-        if ($a -and $entry.id -eq "service.frogtv.update" -and [version]$a.version -gt [version]$entry.version) { continue }
-        if ($a -and $a.version -ne $entry.version) { $behind[$entry.id] = @{ Name = $a.name; Have = $a.version; Want = $entry.version } }
+        if (-not $a) { continue }
+        $order = Compare-AddonVersion "$($a.version)" "$($entry.version)"
+        if ($order -lt 0) { $behind[$entry.id] = @{ Name = $a.name; Have = $a.version; Want = $entry.version } }
+        elseif ($order -gt 0) { $ahead[$entry.id] = @{ Name = $a.name; Have = $a.version; Want = $entry.version } }
     }
-    return @{ Behind = $behind; There = $there }
+    return @{ Behind = $behind; Ahead = $ahead; There = $there }
 }
 
 function Watch-Updates([string]$ChannelName, [int]$Minutes) {
@@ -1380,8 +1417,11 @@ function Get-BoxChannel {
 
 # ---------------------------------------------------------------- the box test (-Action test)
 # Presses every tile of the FrogTV home screen the way a remote does, times what opens, takes a picture of it, goes
-# back, and reads the box's numbers and logs. Nothing is installed or changed; Kodi is stopped once (to time a first
-# start) and a silent five-second video is played. Everything lands in a folder next to this script, and in one zip.
+# back, and reads the box's numbers and logs. It installs nothing and changes no setting; Kodi is stopped once (to time
+# a first start) and a silent five-second video is played. A tile is a button, though: the first run on a real onn.
+# pressed the tile of an app that Android had put away to save space ("archived"), and Google Play downloaded the app
+# again. Such tiles are found first and left alone (Get-ArchivedApp). Everything lands in a folder next to this
+# script, and in one zip.
 
 $script:t = @{ Folder = ""; Screens = ""; Logs = ""; Shot = 0; Rows = (New-Object System.Collections.ArrayList); Data = @{}; Started = (Get-Date); Cmd = 0 }
 $kodiHomeWindow = 10000
@@ -1391,6 +1431,50 @@ $testNames = @{   # FrogTV's apps inside Kodi that may have no tile on the first
     "script.frogtv.search" = "Search"; "script.frogtv.photos" = "Photos"; "script.frogtv.usb" = "USB drive"
     "script.frogtv.sleeptimer" = "Sleep timer"; "script.frogtv.help" = "Help"; "plugin.video.youtube" = "YouTube"
     "plugin.video.twitch" = "Twitch"; "plugin.video.kick" = "Kick"
+}
+
+$tileApps = @{   # a tile's name (letters and digits only) and the Android apps it can open, best first, as Catalog.java has them
+    "youtube" = @("com.teamsmart.videomanager.tv", "com.liskovsoft.smarttubetv.beta", "com.google.android.youtube.tv")
+    "livetv" = @("ar.tvplayer.tv", "com.google.android.tv"); "remotedesktop" = @("com.limelight")
+    "kick" = @("com.kick.mobile"); "twitch" = @("tv.twitch.android.app", "com.fgl27.twitch")
+    "spotify" = @("com.spotify.tv.android"); "jellyfin" = @("org.jellyfin.androidtv"); "emby" = @("tv.emby.embyatv")
+    "primevideo" = @("com.amazon.amazonvideo.livingroom"); "frogflix" = @("com.plexapp.android")
+    "retrogames" = @("com.retroarch.aarch64", "com.retroarch", "com.retroarch.ra32")
+    "webbrowser" = @("org.mozilla.firefox", "org.mozilla.tv.firefox", "com.android.chrome")
+    "netflix" = @("com.netflix.ninja"); "disney" = @("com.disney.disneyplus"); "max" = @("com.wbd.stream")
+    "hbomax" = @("com.wbd.stream"); "hulu" = @("com.hulu.livingroomplus"); "appletv" = @("com.apple.atve.androidtv.appletv")
+    "paramount" = @("com.cbs.ott"); "peacock" = @("com.peacocktv.peacockandroid"); "peacocktv" = @("com.peacocktv.peacockandroid")
+    "kodi" = @("org.xbmc.kodi"); "addapps" = @("com.android.vending")
+}
+
+function Get-ArchivedApps {
+    # Apps that Android put away to save space: the app's data stays, its program is gone, and what is left answers a
+    # press on the tile by having Google Play download the program again. That stand-in is what the box names as the
+    # app's start page.
+    $found = @()
+    foreach ($kind in @("android.intent.category.LEANBACK_LAUNCHER", "android.intent.category.LAUNCHER")) {
+        $q = Get-BoxText "cmd package query-activities --brief -a android.intent.action.MAIN -c $kind 2>/dev/null | grep -i 'android\.archive\.'"
+        foreach ($line in ($q -split "`r?`n")) {
+            if ($line -match "^\s*([A-Za-z0-9_.]+)/" -and $found -notcontains $Matches[1]) { $found += $Matches[1] }
+        }
+    }
+    return $found
+}
+
+function Get-ArchivedApp([string]$TileName, [string[]]$Archived, [string[]]$Installed) {
+    # the put-away app that this tile would wake, or ""
+    if (-not $Archived -or -not $Archived.Count) { return "" }
+    $key = ($TileName.ToLower() -replace "[^a-z0-9]", "")
+    if ($tileApps.ContainsKey($key)) {
+        # the tile opens the first of its apps that is on the box
+        foreach ($app in $tileApps[$key]) {
+            if ($Installed -contains $app) { if ($Archived -contains $app) { return $app } else { return "" } }
+        }
+        return ""
+    }
+    # a tile of an app the home screen has no name for: the app's own name, which its address usually holds
+    if ($key.Length -ge 4) { foreach ($app in $Archived) { if (($app.ToLower() -replace "[^a-z0-9]", "").Contains($key)) { return $app } } }
+    return ""
 }
 
 function Add-Row([string]$Area, [string]$Name, [string]$Result, [string]$Value = "", [string]$Note = "") {
@@ -1781,7 +1865,8 @@ function Test-Box {
     $script:t.TileHeight = 130; $script:t.TileWidest = 960; $script:t.Enabled = @(); $script:t.KodiLogs = $null
     $utf8 = New-Object Text.UTF8Encoding($false)
     Write-Host "Testing the box. This takes 10 to 15 minutes and uses the TV: leave the remote alone until it says 'Box test:'."
-    Write-Host "Nothing is installed or changed. Kodi is stopped once, and a silent five-second video is played."
+    Write-Host "The test installs nothing and changes no setting. Each tile is pressed once, as with the remote; Kodi is"
+    Write-Host "stopped once, and a silent five-second video is played."
     $installed = Get-Packages ""
     $boxInfo = Get-BoxProfile $installed
 
@@ -1850,12 +1935,13 @@ function Test-Box {
     }
     Invoke-Check "The box" "Picture" {
         $size = Get-BoxText "wm size"
-        $d = Get-BoxText "dumpsys display | grep -m1 -E 'supportedHdrTypes|mSupportedHdrTypes'"
+        $d = Get-BoxText "dumpsys display | grep -o -i -E 'supportedHdrTypes=[^]]*]' | sort -u | head -6"
         $hdr = @()
-        if ($d -match "upportedHdrTypes=\[([0-9, ]*)\]") {
-            $kinds = @{ "1" = "Dolby Vision"; "2" = "HDR10"; "3" = "HLG"; "4" = "HDR10+" }
-            foreach ($k in ($Matches[1] -split ",")) { if ($kinds[$k.Trim()]) { $hdr += $kinds[$k.Trim()] } }
+        $kinds = @{ "1" = "Dolby Vision"; "2" = "HDR10"; "3" = "HLG"; "4" = "HDR10+" }
+        foreach ($m in [regex]::Matches($d, "upportedHdrTypes=\[([0-9, ]*)\]")) {
+            foreach ($k in ($m.Groups[1].Value -split ",")) { if ($kinds[$k.Trim()] -and $hdr -notcontains $kinds[$k.Trim()]) { $hdr += $kinds[$k.Trim()] } }
         }
+        $script:t.Data.box.hdr_as_the_box_says = ($d.Trim() -replace "\s+", " ")
         $px = ""; if ($size -match "(\d+x\d+)") { $px = $Matches[1] }
         $script:t.Data.box.screen = $px; $script:t.Data.box.hdr = $hdr
         $r = "info"; $note = ""
@@ -2017,16 +2103,25 @@ function Test-Box {
     $visited = @()
     $kodiTiles = @()
     $firstKodi = $true
+    $archived = @()
+    try { $archived = @(Get-ArchivedApps) } catch { $archived = @() }
+    $script:t.Data.archived = $archived
     if ($script:t.Data.tiles.Count) {
         for ($n = 0; $n -lt 35; $n++) {
             $tile = $null
             try { $tile = Move-ToTile $n } catch { $tile = $null }
             if (-not $tile -or $visited -contains $tile.Name) { break }   # past the last tile: the focus stays on it
             $visited += $tile.Name
+            $away = Get-ArchivedApp $tile.Name $archived $installed
+            if ($away) {
+                Add-Row "Tiles" $tile.Name "look" "not pressed: Android put this app away to save space" "a press on its tile makes Google Play download the app again ($away); press it when you want the app back, or take the tile off the home screen"
+                continue
+            }
             try {
                 Send-Key "23"   # OK
                 $opened = Wait-Opened 75
                 $how = ""
+                if ("$($opened.Front)" -match "android\.archive\.") { $how = "Android had put this app away to save space: the press made Google Play download it again" }
                 if ($opened.Kind -eq "kodi") {
                     $kodiTiles += $tile.Name
                     if ($firstKodi -and $haveKodi) {
@@ -2094,7 +2189,12 @@ function Test-Box {
                 $now = Get-Behind $list
                 if (-not $now) { Add-Row "FrogTV's apps" "Updates" "info" "channel $channelName; Kodi did not list its apps" ""; return }
                 $script:t.Data.channel_list = $list.serial
-                if (-not $now.Behind.Count) { Add-Row "FrogTV's apps" "Updates" "ok" "every app is the newest on $channelName (list $($list.serial))" "" }
+                if ($now.Ahead.Count) {
+                    $newer = @($now.Ahead.Keys | Sort-Object | ForEach-Object { "$_ $($now.Ahead[$_].Have) (the list has $($now.Ahead[$_].Want))" })
+                    $script:t.Data.ahead = $newer
+                    Add-Row "FrogTV's apps" "Newer than the update list" "info" ($newer -join ", ") "nothing to do: Kodi's own add-on library raised it, and the box never goes back to an older one"
+                }
+                if (-not $now.Behind.Count) { Add-Row "FrogTV's apps" "Updates" "ok" "no app is older than $channelName (list $($list.serial))" "" }
                 else {
                     $names = @($now.Behind.Keys | Sort-Object | ForEach-Object { "$_ $($now.Behind[$_].Have) -> $($now.Behind[$_].Want)" })
                     $script:t.Data.behind = $names
@@ -2144,6 +2244,19 @@ function Test-Box {
                     elseif ($app.Id -eq "frogtv.settings") { $command = "ActivateWindow(Settings)" }
                     # as the home screen does it: say what is coming, start from Kodi's own home, then the app
                     if (-not (Open-KodiFront (($app.Id -split '#')[0]))) { Add-Row "Apps without a tile on the first page" $app.Name "look" "Kodi did not come to the front" ""; continue }
+                    $was = Get-KodiWindow
+                    if ($was -and $was.Id -ne $kodiHomeWindow) {
+                        # a page that the step before left open would be taken for this app's page at once (the first
+                        # real run timed YouTube at 0.0 s that way): the word that an app is coming once more, as
+                        # the page before may have used it up, then Kodi's own home, then the app
+                        Send-KodiCommand "SetProperty(frogtv.opening,$(($app.Id -split '#')[0]),home)"
+                        Send-KodiCommand "ActivateWindow(Home)"
+                        for ($w = 0; $w -lt 20; $w++) {
+                            Start-Sleep -Milliseconds 250
+                            $was = Get-KodiWindow
+                            if ($was -and $was.Id -eq $kodiHomeWindow) { break }
+                        }
+                    }
                     Send-KodiCommandQuick $command
                     $opened = Wait-Opened 60
                     Test-OnePage "Apps without a tile on the first page" "$($app.Name) (in Kodi)" $opened "opened by its command, not from a tile"
